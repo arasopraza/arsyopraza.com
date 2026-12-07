@@ -12,6 +12,17 @@ export default defineConfig({
   site: config.site.base_url ? config.site.base_url : "http://examplesite.com",
   base: config.site.base_path ? config.site.base_path : "/",
   trailingSlash: config.site.trailing_slash ? "always" : "never",
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          api: "modern-compiler",
+          // @import is required here: main.scss imports partials inside @layer blocks, where @use isn't allowed
+          silenceDeprecations: ["import"],
+        },
+      },
+    },
+  },
   image: {
     service: {
       entrypoint: "astro/assets/services/sharp",
