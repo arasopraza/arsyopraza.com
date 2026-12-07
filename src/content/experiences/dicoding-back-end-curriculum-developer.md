@@ -3,6 +3,6 @@ title: "Back-End Curriculum Developer"
 company: "Dicoding"
 duration: "Aug 2023 - Oct 2025"
 icon: "/images/dicoding_logo.jpeg"
-description: "Designed and delivered impactful learning experiences empowering learners across all stages of their back-end development journey. Created comprehensive learning paths from beginner to advanced levels, built automated grading systems using Go and JavaScript improving scalability up to 92%, and developed workflows to automate repetitive tasks saving valuable man hours. Conducted research for high-quality course materials ensuring technical depth, and hosted live knowledge-sharing sessions on YouTube to strengthen the learning community."
-order: 2
+description: "Designed back-end learning paths from beginner to advanced, aligned with industry best practices. Built an automated grading system in Go and JavaScript that cut submission review time by 92%, and developed AI-powered automation that removed repetitive manual work for the team. Hosted live back-end knowledge-sharing sessions on Dicoding's YouTube channel."
+order: 3
 ---
