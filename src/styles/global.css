@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@fontsource-variable/inter";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --text: #111318;
+  --muted: #555b66;
+  --border: #e4e4e7;
+  --placeholder: #eeeeec;
+  --chip: #f1f1ef;
+  --accent: #7dd3fc;
+  --accent-text: #0369a1;
+  --on-accent: #0e1116;
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg: #0e1116;
+  --surface: #151a21;
+  --text: #f4f4f5;
+  --muted: #a1a6b0;
+  --border: #262c36;
+  --placeholder: #1f252e;
+  --chip: #262c36;
+  --accent-text: #7dd3fc;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-placeholder: var(--placeholder);
+  --color-chip: var(--chip);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-bg text-fg antialiased;
+  }
+  body {
+    @apply font-sans;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1200px] px-4 sm:px-8;
+}
+
+@utility h-section {
+  @apply font-display text-3xl font-bold tracking-tight sm:text-4xl;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold no-underline transition;
+}
+
+@utility btn-accent {
+  @apply bg-accent text-on-accent hover:brightness-110;
+}

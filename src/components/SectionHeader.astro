@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  href?: string;
+  linkLabel?: string;
+}
+const { title, href, linkLabel } = Astro.props;
+---
+
+<div class="mb-7 flex flex-wrap items-baseline justify-between gap-3">
+  <h2 class="h-section">{title}</h2>
+  {
+    href && (
+      <a href={href} class="font-semibold text-accent-fg no-underline hover:underline">
+        {linkLabel} →
+      </a>
+    )
+  }
+</div>

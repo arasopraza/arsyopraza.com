@@ -1,0 +1,136 @@
+---
+import Base from "@/layouts/Base.astro";
+import ContactBand from "@/components/ContactBand.astro";
+import { communityRoles } from "@/config/site";
+import { communityTypeLabel, getCommunity, monthYear, roleLabel } from "@/lib/content";
+
+const items = await getCommunity();
+const meetups = items.filter((i) => i.data.type === "meetup").length;
+const attendees = items.reduce((s, i) => s + (i.data.attendees ?? 0), 0);
+const stats = [
+  { value: meetups, label: "Meetups organised" },
+  { value: items.length - meetups, label: "Community events" },
+  { value: attendees, label: "Attendees in total" },
+].filter((s) => s.value > 0);
+const filters = [
+  ["all", "All"],
+  ["meetup", "Meetups"],
+  ["community-day", "Community Days"],
+  ["other", "Other"],
+].filter(([id]) => id === "all" || items.some((i) => i.data.type === id));
+---
+
+<Base
+  title="Community"
+  description="Arsy Opraza Akma's community work: AWS Community Builder, AWS User Group Leader, meetups and events organised."
+>
+  <section class="container-page pt-14">
+    <p class="mb-3 text-sm font-semibold text-accent-fg">Community</p>
+    <h1
+      class="max-w-[820px] font-display text-4xl leading-[1.05] font-bold tracking-tighter sm:text-[56px]"
+    >
+      Building the AWS developer community in Indonesia.
+    </h1>
+    <p class="mt-5 max-w-[640px] text-lg leading-relaxed text-muted">
+      Meetups and community events I've organised, co-organised or hosted.
+    </p>
+  </section>
+
+  <section class="container-page pt-12">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-6">
+      {
+        communityRoles.map((r) => (
+          <div class="rounded-[20px] border border-line bg-surface p-8">
+            {r.since && <div class="text-[13px] font-semibold text-accent-fg">Since {r.since}</div>}
+            <div class="mt-2 font-display text-[28px] font-bold">{r.title}</div>
+            {r.detail && <p class="mt-2.5 leading-relaxed text-muted">{r.detail}</p>}
+          </div>
+        ))
+      }
+    </div>
+    {
+      stats.length > 0 && (
+        <div class="mt-6 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-px overflow-hidden rounded-2xl border border-line bg-line">
+          {stats.map((s) => (
+            <div class="bg-bg px-6 py-5">
+              <div class="font-display text-4xl font-bold">{s.value.toLocaleString("en-US")}</div>
+              <div class="text-sm text-muted">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  {
+    items.length > 0 && (
+      <section class="container-page pt-18">
+        <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
+          <h2 class="h-section">Meetups &amp; events</h2>
+          {filters.length > 2 && (
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by type">
+              {filters.map(([id, label]) => (
+                <button
+                  type="button"
+                  data-filter={id}
+                  aria-pressed={id === "all" ? "true" : "false"}
+                  class="min-h-10 rounded-full border border-line px-3.5 py-2 text-[13px] font-semibold aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6" id="events">
+          {items.map((e) => {
+            const d = e.data;
+            const Tag = d.link ? "a" : "div";
+            return (
+              <Tag
+                href={d.link}
+                data-type={d.type}
+                class="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface no-underline"
+              >
+                {d.photo ? (
+                  <img src={d.photo} alt="" loading="lazy" class="h-45 w-full object-cover" />
+                ) : (
+                  <div class="h-45 bg-placeholder" aria-hidden="true" />
+                )}
+                <div class="flex flex-col gap-2 p-5">
+                  <div class="flex flex-wrap justify-between gap-2 text-[13px]">
+                    <span class="font-semibold text-accent-fg">{communityTypeLabel[d.type]}</span>
+                    <span class="text-muted">{monthYear(d.date)}</span>
+                  </div>
+                  <div class="font-display text-xl leading-snug font-bold">{d.title}</div>
+                  <div class="flex flex-wrap items-center gap-2 text-sm text-muted">
+                    <span class="rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold">
+                      {roleLabel[d.role]}
+                    </span>
+                    <span>
+                      {[d.city, d.attendees ? `${d.attendees} attendees` : null].filter(Boolean).join(" · ")}
+                    </span>
+                  </div>
+                </div>
+              </Tag>
+            );
+          })}
+        </div>
+      </section>
+    )
+  }
+
+  <ContactBand />
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const cards = document.querySelectorAll<HTMLElement>("#events [data-type]");
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const f = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      cards.forEach((c) => (c.hidden = f !== "all" && c.dataset.type !== f));
+    }),
+  );
+</script>

@@ -1,158 +1,140 @@
 ---
+import { Image } from "astro:assets";
+import profile from "@/assets/profile.webp";
 import Base from "@/layouts/Base.astro";
-import HeroSection from "@/layouts/components/HeroSection.astro";
-import SectionPreview from "@/layouts/components/SectionPreview.astro";
-import ExperienceCard from "@/layouts/components/ExperienceCard.astro";
-import ProjectCard from "@/layouts/components/ProjectCard.astro";
-import CertificationBadge from "@/layouts/components/CertificationBadge.astro";
-import TalkCard from "@/layouts/components/TalkCard.astro";
-import { getCollection } from "astro:content";
+import SectionHeader from "@/components/SectionHeader.astro";
+import StatsRow from "@/components/StatsRow.astro";
+import TalkCard from "@/components/TalkCard.astro";
+import CommunityRow from "@/components/CommunityRow.astro";
+import ClassCard from "@/components/ClassCard.astro";
+import ContactBand from "@/components/ContactBand.astro";
+import { communityRoles, site } from "@/config/site";
+import { getCommunity, getPosts, getTalks, getTeaching, monthYear } from "@/lib/content";
 
-// Hero section data
-const heroData = {
-  name: "Arsy Opraza Akma",
-  title: "AWS Community Builder | AWS User Group Leader | Engineer | Public Speaker | Mentor",
-  tagline:
-    "I’m a passionate software engineer but people call me, master of none. I have a keen interest in software engineering, cloud computing, and AI. I'm also an active public speaker and writer. Sharing my knowledge on software engineering and cloud at conference, meetups, and tech events, as well as through articles on my personal blog and other media.",
-  image: "/images/profile.webp",
-};
-
-// Fetch experiences sorted by order ascending, display first 3
-const allExperiences = await getCollection("experiences");
-const sortedExperiences = allExperiences.sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const displayedExperiences = sortedExperiences.slice(0, 3);
-
-// Fetch projects filtered by featured: true, display up to 4
-const allProjects = await getCollection("projects");
-const featuredProjects = allProjects
-  .filter((p) => p.data.featured)
-  .slice(0, 4);
-
-// Fetch all certifications
-const allCertifications = await getCollection("certifications");
-
-// Fetch talks sorted by date descending (undated last), display first 4
-const allTalks = await getCollection("talks");
-const sortedTalks = allTalks.sort((a, b) => {
-  if (!a.data.date && !b.data.date) return 0;
-  if (!a.data.date) return 1;
-  if (!b.data.date) return -1;
-  return b.data.date.getTime() - a.data.date.getTime();
-});
-const displayedTalks = sortedTalks.slice(0, 4);
+const talks = (await getTalks()).slice(0, 3);
+const community = (await getCommunity()).slice(0, 4);
+const { classes } = await getTeaching();
+const posts = (await getPosts()).slice(0, 3);
 ---
 
-<Base
-  title="Home"
-  meta_title="Arsy Opraza - Personal Website"
-  description="Portfolio of Arsy Opraza Akma — Software Engineer specializing in Backend and Cloud technologies, speaker, and educator."
-  image="/images/profile.webp"
->
-  <HeroSection
-    name={heroData.name}
-    title={heroData.title}
-    tagline={heroData.tagline}
-    image={heroData.image}
-  />
-
-  {displayedExperiences.length > 0 && (
-    <section class="relative bg-theme-light/50">
-      <div class="container">
-        <SectionPreview
-          title="Experiences"
-          viewAllUrl="/experiences"
-          showViewAll={allExperiences.length > 3}
+<Base>
+  <section class="container-page pt-4">
+    <div class="relative h-[600px] overflow-hidden rounded-3xl bg-[#1a1f27] text-[#f4f4f5]">
+      <Image
+        src={profile}
+        alt="Arsy speaking on stage at Badan Ekraf Developer Day 2025"
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 1200px) 1136px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 size-full object-cover object-[60%_40%]"
+      />
+      <div class="absolute inset-0 bg-[#0e1116]/60"></div>
+      <div class="absolute right-6 bottom-8 left-6 max-w-[820px] sm:right-12 sm:bottom-12 sm:left-12">
+        <p
+          class="mb-4 inline-block rounded-full border border-white/35 px-3 py-1.5 text-[13px] font-medium"
         >
-          <!-- Timeline line for desktop -->
-          <div class="relative md:pl-6 md:border-l-2 md:border-primary/20">
-            <div class="grid gap-5">
-              {displayedExperiences.map((exp) => (
-                <ExperienceCard
-                  icon={exp.data.icon}
-                  title={exp.data.title}
-                  company={exp.data.company}
-                  duration={exp.data.duration}
-                  description={exp.data.description}
-                />
-              ))}
+          {site.badges}
+        </p>
+        <h1
+          class="font-display text-4xl leading-[1.02] font-bold tracking-tighter sm:text-5xl lg:text-[64px]"
+        >
+          {site.headline}
+        </h1>
+        <p class="mt-5 flex items-center gap-2.5 text-base text-[#d4d6db]">
+          <span class="size-2 rounded-full bg-[#4ade80]" aria-hidden="true"></span>
+          {site.status}
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={`mailto:${site.email}`} class="btn btn-accent">Invite me to speak</a>
+          <a href={site.social.linkedin} class="btn border border-white/50 text-[#f4f4f5] hover:bg-white/10"
+            >Connect on LinkedIn</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page pt-12">
+    <StatsRow />
+  </section>
+
+  <section class="container-page pt-22">
+    <SectionHeader title="Recent stages" href="/talks" linkLabel="All talks" />
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+      {talks.map((t) => <TalkCard talk={t} />)}
+    </div>
+  </section>
+
+  <section class="container-page pt-22">
+    <SectionHeader title="Community" href="/community" linkLabel="All community work" />
+    <div class="flex flex-wrap gap-6">
+      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
+        {
+          communityRoles.map((r) => (
+            <div class="rounded-2xl border border-line bg-surface p-6">
+              {r.since && (
+                <div class="text-[13px] font-semibold text-accent-fg">Since {r.since}</div>
+              )}
+              <div class="mt-1.5 font-display text-[22px] font-bold">{r.title}</div>
+              {r.detail && <p class="mt-1.5 text-[15px] leading-normal text-muted">{r.detail}</p>}
             </div>
-          </div>
-        </SectionPreview>
+          ))
+        }
       </div>
-    </section>
-  )}
-
-  {displayedTalks.length > 0 && (
-    <section class="relative">
-      <div class="container">
-        <SectionPreview
-          title="Talks"
-          viewAllUrl="/talks"
-          showViewAll={allTalks.length > 4}
-        >
-          <div class="grid gap-6 sm:grid-cols-2">
-            {displayedTalks.map((talk) => (
-              <TalkCard
-                title={talk.data.title}
-                event_name={talk.data.event_name}
-                description={talk.data.description}
-                image={talk.data.image}
-                date={talk.data.date}
-                slides_url={talk.data.slides_url}
-                video_url={talk.data.video_url}
-              />
+      {
+        community.length > 0 && (
+          <div class="flex min-w-0 flex-[2_1_520px] flex-col border-t border-line">
+            {community.map((c) => (
+              <CommunityRow item={c} />
             ))}
           </div>
-        </SectionPreview>
-      </div>
-    </section>
-  )}
+        )
+      }
+    </div>
+  </section>
 
-  {featuredProjects.length > 0 && (
-    <section class="relative">
-      <div class="container">
-        <SectionPreview
-          title="Projects"
-          viewAllUrl="/projects"
-          showViewAll={allProjects.filter((p) => p.data.featured).length > 4}
-        >
-          <div class="grid gap-6 sm:grid-cols-2">
-            {featuredProjects.map((project) => (
-              <ProjectCard
-                title={project.data.title}
-                description={project.data.description}
-                link={project.data.link}
-                technologies={project.data.technologies}
-              />
-            ))}
-          </div>
-        </SectionPreview>
-      </div>
-    </section>
-  )}
+  {
+    classes.length > 0 && (
+      <section class="container-page pt-22">
+        <SectionHeader
+          title="Teaching & Training"
+          href="/teaching"
+          linkLabel="All classes and trainings"
+        />
+        <p class="-mt-5 mb-7 text-muted">
+          Classes and trainings I designed and delivered as part of my role at Dicoding.
+        </p>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-6">
+          {classes.slice(0, 4).map((c) => (
+            <ClassCard item={c} />
+          ))}
+        </div>
+      </section>
+    )
+  }
 
-  {allCertifications.length > 0 && (
-    <section class="relative bg-theme-light/50">
-      <div class="container">
-        <SectionPreview
-          title="Certifications"
-          viewAllUrl="/certifications"
-          showViewAll={false}
-        >
-          <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
-            {allCertifications.map((cert) => (
-              <CertificationBadge
-                title={cert.data.title}
-                icon={cert.data.icon}
-                organization={cert.data.organization}
-                credential_url={cert.data.credential_url}
-              />
-            ))}
-          </div>
-        </SectionPreview>
-      </div>
-    </section>
-  )}
+  <section class="container-page pt-22">
+    <SectionHeader title="Writing" href="/blog" linkLabel="All posts" />
+    <div class="flex flex-col border-t border-line">
+      {
+        posts.map((p) => (
+          <a
+            href={`/blog/${p.id}`}
+            class="group flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-5 no-underline"
+          >
+            <span class="flex-[0_0_110px] text-sm text-muted">{monthYear(p.data.date)}</span>
+            <span class="min-w-0 flex-[1_1_400px] font-display text-xl font-medium group-hover:underline">
+              {p.data.title}
+            </span>
+            <span class="rounded-md border border-line px-2 py-0.5 text-xs font-bold text-muted uppercase">
+              {p.data.lang}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <ContactBand />
 </Base>

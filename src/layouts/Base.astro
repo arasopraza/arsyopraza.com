@@ -1,181 +1,136 @@
 ---
-import TwSizeIndicator from "@/components/TwSizeIndicator.astro";
-import config from "@/config/config.json";
-import theme from "@/config/theme.json";
-import { plainify } from "@/lib/utils/textConverter";
-import Footer from "@/partials/Footer.astro";
-import Header from "@/partials/Header.astro";
-import "@/styles/main.scss";
-import { ViewTransitions } from "astro:transitions";
+import "@/styles/global.css";
+import { getCollection } from "astro:content";
+import { nav, site } from "@/config/site";
 
-// types for frontmatters
-export interface Props {
+interface Props {
   title?: string;
-  meta_title?: string;
   description?: string;
   image?: string;
-  noindex?: boolean;
-  canonical?: string;
 }
 
-// distructure frontmatters
-const { title, meta_title, description, image, noindex, canonical } =
+const { title, description = site.description, image = "/images/badan-ekraf-2025.jpg" } =
   Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · Engineer, speaker, educator`;
+const canonical = new URL(Astro.url.pathname, site.url);
+const ogImage = new URL(image, site.url);
+
+const hasTeaching = (await getCollection("teaching")).length > 0;
+const links = nav.filter((n) => n.needs !== "teaching" || hasTeaching);
+const path = Astro.url.pathname.replace(/\.html$/, "");
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- preload self-hosted font (Latin subset only) -->
-    <link
-      rel="preload"
-      href="/fonts/mulish-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-
-    <!-- inline @font-face declarations to avoid render-blocking external CSS -->
-    <style is:inline>
-      @font-face {
-        font-family: 'Mulish';
-        font-style: normal;
-        font-weight: 400 700;
-        font-display: swap;
-        src: url('/fonts/mulish-latin-ext.woff2') format('woff2');
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-      }
-      @font-face {
-        font-family: 'Mulish';
-        font-style: normal;
-        font-weight: 400 700;
-        font-display: swap;
-        src: url('/fonts/mulish-latin.woff2') format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      }
-      :root {
-        --font-primary: 'Mulish', sans-serif;
-      }
-    </style>
-
-    <!-- favicon -->
-    <link rel="shortcut icon" href={config.site.favicon} />
-
-    <!-- preload LCP image when provided -->
-    {image && (
-      <link
-        rel="preload"
-        as="image"
-        href={image}
-        type="image/webp"
-      />
-    )}
-    <!-- theme meta -->
-    <meta name="theme-name" content="bookworm-light-astro" />
-    <meta name="msapplication-TileColor" content="#000000" />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#fff"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#000"
-    />
-    <meta name="generator" content={Astro.generator} />
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-
-    <!-- responsive meta -->
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=5"
-    />
-
-    <!-- title -->
-    <title>
-      {plainify(meta_title ? meta_title : title ? title : config.site.title)}
-    </title>
-
-    <!-- canonical url -->
-    {canonical && <link rel="canonical" href={canonical} item-prop="url" />}
-
-    <!-- noindex robots -->
-    {noindex && <meta name="robots" content="noindex,nofollow" />}
-
-    <!-- meta-description -->
-    <meta
-      name="description"
-      content={plainify(
-        description ? description : config.metadata.meta_description,
-      )}
-    />
-
-    <ViewTransitions />
-
-    <!-- author from config.json -->
-    <meta name="author" content={config.metadata.meta_author} />
-
-    <!-- og-title -->
-    <meta
-      property="og:title"
-      content={plainify(
-        meta_title ? meta_title : title ? title : config.site.title,
-      )}
-    />
-
-    <!-- og-description -->
-    <meta
-      property="og:description"
-      content={plainify(
-        description ? description : config.metadata.meta_description,
-      )}
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/images/favicon.ico" />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content={`${config.site.base_url}/${Astro.url.pathname.replace("/", "")}`}
-    />
-
-    <!-- twitter-title -->
-    <meta
-      name="twitter:title"
-      content={plainify(
-        meta_title ? meta_title : title ? title : config.site.title,
-      )}
-    />
-
-    <!-- twitter-description -->
-    <meta
-      name="twitter:description"
-      content={plainify(
-        description ? description : config.metadata.meta_description,
-      )}
-    />
-
-    <!-- og-image -->
-    <meta
-      property="og:image"
-      content={`${config.site.base_url}${
-        image ? image : config.metadata.meta_image
-      }`}
-    />
-
-    <!-- twitter-image -->
-    <meta
-      name="twitter:image"
-      content={`${config.site.base_url}${
-        image ? image : config.metadata.meta_image
-      }`}
-    />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0e1116" />
+    <script is:inline>
+      (() => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch {}
+        const dark =
+          stored === "dark" ||
+          (stored !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
   </head>
-  <body>
-    <TwSizeIndicator />
-    <Header />
-    <main id="main-content" class="min-h-[60vh]">
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
+      >Skip to content</a
+    >
+    <header class="container-page flex flex-wrap items-center justify-between gap-4 py-6">
+      <a href="/" class="font-display text-xl font-bold no-underline">
+        {site.shortName}<span class="text-accent-fg">.</span>
+      </a>
+      <nav aria-label="Main" class="flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
+        {
+          links.map((l) => (
+            <a
+              href={l.href}
+              aria-current={isCurrent(l.href) ? "page" : undefined}
+              class:list={[
+                "no-underline transition hover:text-fg",
+                isCurrent(l.href) ? "font-semibold text-fg" : "text-muted",
+              ]}
+            >
+              {l.label}
+            </a>
+          ))
+        }
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+          class="inline-flex size-10 items-center justify-center rounded-full border border-line text-fg transition hover:border-muted"
+        >
+          <svg
+            class="hidden size-[18px] dark:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            ><circle cx="12" cy="12" r="4"></circle><path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+            ></path></svg
+          >
+          <svg
+            class="size-[18px] dark:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg
+          >
+        </button>
+        <a href="/#contact" class="btn btn-accent min-h-10 px-[18px] py-2.5">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="flex-1">
       <slot />
     </main>
-    <Footer />
+
+    <footer
+      class="container-page flex flex-wrap justify-between gap-4 pt-12 pb-14 text-sm text-muted"
+    >
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span class="flex flex-wrap gap-5">
+        <a href="/about" class="no-underline hover:text-fg">About</a>
+        <a href={site.social.linkedin} class="no-underline hover:text-fg">LinkedIn</a>
+        <a href={site.social.github} class="no-underline hover:text-fg">GitHub</a>
+        <a href={site.social.youtube} class="no-underline hover:text-fg">YouTube</a>
+      </span>
+    </footer>
+
+    <script is:inline>
+      document.getElementById("theme-toggle")?.addEventListener("click", () => {
+        const dark = document.documentElement.classList.toggle("dark");
+        try {
+          localStorage.setItem("theme", dark ? "dark" : "light");
+        } catch {}
+      });
+    </script>
   </body>
 </html>

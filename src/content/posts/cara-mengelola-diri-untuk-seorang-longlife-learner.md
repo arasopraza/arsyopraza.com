@@ -7,6 +7,7 @@ image: "/images/posts/plant.webp"
 categories: ["Self Development"]
 authors: ["Arsy Opraza"]
 tags: ["Personal Growth", "Personal Development"]
+lang: id
 draft: false
 ---
 

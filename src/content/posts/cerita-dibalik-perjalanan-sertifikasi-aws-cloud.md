@@ -5,6 +5,7 @@ date: 2024-07-14T00:00:00Z
 categories: ["Tech"]
 authors: ["Arsy Opraza"]
 tags: ["Cloud", "AWS"]
+lang: id
 draft: false
 ---
 

@@ -7,6 +7,7 @@ image: "/images/posts/docker-architecture.webp"
 categories: ["Tech"]
 authors: ["Arsy Opraza"]
 tags: ["Containers", "Containerization", "Docker"]
+lang: id
 draft: false
 ---
 

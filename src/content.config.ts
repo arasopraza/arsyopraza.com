@@ -1,0 +1,107 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const posts = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    date: z.coerce.date(),
+    image: z.string().optional(),
+    lang: z.enum(["en", "id"]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const talks = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/talks" }),
+  schema: z.object({
+    title: z.string().max(100),
+    event_name: z.string().max(100),
+    talk_title: z.string().max(160).optional(),
+    description: z.string().max(1000),
+    date: z.coerce.date(),
+    // Event poster / speaker card.
+    image: z.string(),
+    // Real stage photo; shown instead of the poster on cards when present.
+    photo: z.string().optional(),
+    slides_url: z.url().optional(),
+    video_url: z.url().optional(),
+  }),
+});
+
+const community = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/community" }),
+  schema: z.object({
+    title: z.string().max(120),
+    date: z.coerce.date(),
+    type: z.enum(["meetup", "community-day", "other"]),
+    role: z.enum(["organiser", "co-organiser", "MC"]),
+    city: z.string().max(60),
+    attendees: z.number().int().positive().optional(),
+    photo: z.string().optional(),
+    link: z.url().optional(),
+  }),
+});
+
+const teaching = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/teaching" }),
+  schema: z.object({
+    title: z.string().max(120),
+    kind: z.enum(["class", "training"]),
+    role: z.string().max(80),
+    org: z.literal("Dicoding"),
+    url: z.url().optional(),
+    learners: z.number().int().nonnegative(),
+    learners_as_of: z.coerce.date(),
+    // Trainings only, and only when the client has been publicly announced.
+    client: z.string().max(80).optional(),
+    format: z.string().max(60).optional(),
+    year: z.number().int(),
+    logo: z.string().optional(),
+  }),
+});
+
+const experiences = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/experiences" }),
+  schema: z.object({
+    title: z.string().max(100),
+    company: z.string().max(100),
+    duration: z.string().max(50),
+    icon: z.string(),
+    description: z.string().max(1000).optional(),
+    order: z.number().int().min(1),
+  }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  schema: z.object({
+    title: z.string().max(100),
+    description: z.string().max(500),
+    link: z.url(),
+    technologies: z.array(z.string().max(50)).max(20).optional(),
+    featured: z.boolean().default(false),
+  }),
+});
+
+const certifications = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/certifications" }),
+  schema: z.object({
+    title: z.string().max(100),
+    icon: z.string(),
+    organization: z.string().max(100).optional(),
+    credential_url: z.url().optional(),
+  }),
+});
+
+export const collections = {
+  posts,
+  talks,
+  community,
+  teaching,
+  experiences,
+  projects,
+  certifications,
+};

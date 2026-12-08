@@ -1,0 +1,19 @@
+---
+import { formatStat, getStats } from "@/lib/content";
+const stats = await getStats();
+---
+
+{
+  stats.length > 0 && (
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-px overflow-hidden rounded-[20px] border border-line bg-line">
+      {stats.map((s) => (
+        <div class="bg-surface p-7">
+          <div class="font-display text-4xl font-bold tracking-tight sm:text-[44px]">
+            {formatStat(s.value, s.rounded)}
+          </div>
+          <div class="mt-1 text-sm text-muted">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
