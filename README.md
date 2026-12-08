@@ -20,7 +20,7 @@ Everything lives in `src/content/` as markdown; schemas are in `src/content.conf
 | ---------------- | ------------------------------------------------------------------------------------------------------- |
 | `posts`          | Blog posts. `lang: en \| id` shows as a badge.                                                           |
 | `talks`          | `image` = event poster, optional `photo` = stage photo (preferred on cards), optional `talk_title`.     |
-| `community`      | Meetups and events: `type`, `role`, `city`, optional `attendees`, `photo`, `link`.                      |
+| `community`      | Meetups and events: `type`, `role`, `city`, optional `attendees`, `link`.                      |
 | `teaching`       | Classes and trainings built at Dicoding: `learners` + `learners_as_of`; `client` only if public.        |
 | `experiences`, `projects`, `certifications` | Shown on `/about`.                                                           |
 

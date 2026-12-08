@@ -37,10 +37,9 @@ const community = defineCollection({
     title: z.string().max(120),
     date: z.coerce.date(),
     type: z.enum(["meetup", "community-day", "other"]),
-    role: z.enum(["organiser", "co-organiser", "MC"]),
+    role: z.enum(["organizer", "co-organizer", "MC"]),
     city: z.string().max(60),
     attendees: z.number().int().positive().optional(),
-    photo: z.string().optional(),
     link: z.url().optional(),
   }),
 });

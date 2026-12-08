@@ -84,11 +84,11 @@ const posts = (await getPosts()).slice(0, 3);
       </div>
       {
         community.length > 0 && (
-          <div class="flex min-w-0 flex-[2_1_520px] flex-col border-t border-line">
+          <ul class="flex min-w-0 flex-[2_1_520px] flex-col self-start border-t border-line">
             {community.map((c) => (
               <CommunityRow item={c} />
             ))}
-          </div>
+          </ul>
         )
       }
     </div>

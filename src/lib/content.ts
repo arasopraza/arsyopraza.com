@@ -39,7 +39,7 @@ export async function getStats() {
   // Stats with a zero value are hidden until their data exists.
   return [
     { value: talks.length, label: "Talks given" },
-    { value: meetups, label: "Meetups organised" },
+    { value: meetups, label: "Meetups organized" },
     { value: learners, label: "Learners in classes I built", rounded: true },
     { value: certs.length, label: "Certifications" },
   ].filter((s) => s.value > 0);
@@ -65,8 +65,8 @@ export const talkHeading = (t: { data: { talk_title?: string; title: string } })
   t.data.talk_title ?? t.data.title;
 
 export const roleLabel: Record<string, string> = {
-  organiser: "Organiser",
-  "co-organiser": "Co-organiser",
+  organizer: "Organizer",
+  "co-organizer": "Co-organizer",
   MC: "MC",
 };
 

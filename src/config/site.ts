@@ -29,7 +29,10 @@ export const communityRoles: {
   detail?: string;
 }[] = [
   { title: "AWS Community Builder" },
-  { title: "AWS User Group Leader" },
+  {
+    title: "AWS User Group Leader",
+    detail: "Lead of AWS User Group Bandung · 670+ members on Meetup",
+  },
 ];
 
 export const nav = [
