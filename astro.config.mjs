@@ -1,67 +1,12 @@
-import mdx from "@astrojs/mdx";
-import react from "@astrojs/react";
-import tailwind from "@astrojs/tailwind";
-import AutoImport from "astro-auto-import";
+// @ts-check
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
-import remarkCollapse from "remark-collapse";
-import remarkToc from "remark-toc";
-import config from "./src/config/config.json";
 
-// https://astro.build/config
 export default defineConfig({
-  site: config.site.base_url ? config.site.base_url : "http://examplesite.com",
-  base: config.site.base_path ? config.site.base_path : "/",
-  trailingSlash: config.site.trailing_slash ? "always" : "never",
+  site: "https://arsyopraza.com",
+  trailingSlash: "never",
+  build: { format: "file" },
   vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          api: "modern-compiler",
-          // @import is required here: main.scss imports partials inside @layer blocks, where @use isn't allowed
-          silenceDeprecations: ["import"],
-        },
-      },
-    },
-  },
-  image: {
-    service: {
-      entrypoint: "astro/assets/services/sharp",
-    },
-  },
-  integrations: [
-    react(),
-    tailwind({
-      config: {
-        applyBaseStyles: false,
-      },
-    }),
-    AutoImport({
-      imports: [
-        "@/shortcodes/Button",
-        "@/shortcodes/Accordion",
-        "@/shortcodes/Notice",
-        "@/shortcodes/Video",
-        "@/shortcodes/Youtube",
-        "@/shortcodes/Tabs",
-        "@/shortcodes/Tab",
-      ],
-    }),
-    mdx(),
-  ],
-  markdown: {
-    remarkPlugins: [
-      remarkToc,
-      [
-        remarkCollapse,
-        {
-          test: "Table of contents",
-        },
-      ],
-    ],
-    shikiConfig: {
-      theme: "one-dark-pro",
-      wrap: true,
-    },
-    extendDefaultPlugins: true,
+    plugins: [tailwindcss()],
   },
 });

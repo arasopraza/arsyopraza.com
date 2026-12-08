@@ -1,0 +1,24 @@
+---
+import { site } from "@/config/site";
+---
+
+<section id="contact" class="container-page scroll-mt-8 pt-22">
+  <div
+    class="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-accent px-6 py-12 text-on-accent sm:px-12 sm:py-14"
+  >
+    <div class="min-w-0 flex-[1_1_440px]">
+      <h2 class="font-display text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+        Bring me to your stage or your team.
+      </h2>
+      <p class="mt-3 text-[17px]">Talks, workshops and engineering roles. Email is the fastest way to reach me.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href={`mailto:${site.email}`} class="btn bg-on-accent text-white hover:opacity-90">
+        {site.email}
+      </a>
+      <a href={site.social.linkedin} class="btn border-[1.5px] border-on-accent hover:bg-on-accent/10">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>

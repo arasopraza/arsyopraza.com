@@ -1,67 +1,29 @@
 # arsyopraza.com
 
-Personal website and blog of Arsy Opraza Akma — Software Engineer specializing in Backend and Cloud technologies.
+Personal site of Arsy Opraza Akma. Built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/), deployed on Cloudflare Pages.
 
-Built with [Astro](https://astro.build/), [Tailwind CSS](https://tailwindcss.com/), and [React](https://react.dev/).
-
-## Features
-
-- Blog posts written in Markdown/MDX
-- About page with experiences, certifications, projects, and talks
-- Search functionality with Fuse.js
-- RSS feed
-- SEO optimized
-- Fully responsive
-
-## Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (LTS recommended)
-
-### Installation
+## Development
 
 ```bash
 npm install
+npm run dev      # http://localhost:4321
+npm run build    # type-check + build to dist/
 ```
 
-### Development
+Node 22.12+ is required (`.node-version` pins 24 for Cloudflare Pages).
 
-```bash
-npm run dev
-```
+## Content
 
-### Build
+Everything lives in `src/content/` as markdown; schemas are in `src/content.config.ts`.
 
-```bash
-npm run build
-```
+| Collection       | Notes                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------- |
+| `posts`          | Blog posts. `lang: en \| id` shows as a badge.                                                           |
+| `talks`          | `image` = event poster, optional `photo` = stage photo (preferred on cards), optional `talk_title`.     |
+| `community`      | Meetups and events: `type`, `role`, `city`, optional `attendees`, `photo`, `link`.                      |
+| `teaching`       | Classes and trainings built at Dicoding: `learners` + `learners_as_of`; `client` only if public.        |
+| `experiences`, `projects`, `certifications` | Shown on `/about`.                                                           |
 
-### Format
+Site copy (headline, status line, email, social links, community role cards) is in `src/config/site.ts`.
 
-```bash
-npm run format
-```
-
-## Project Structure
-
-```
-src/
-├── config/          # Site configuration (metadata, menu, social links)
-├── content/
-│   ├── about/       # About page content
-│   ├── posts/       # Blog posts (Markdown)
-│   ├── projects/    # Project entries
-│   ├── talks/       # Talk entries
-│   ├── certifications/
-│   └── experiences/
-├── layouts/         # Page layouts
-└── pages/           # Astro pages and routes
-public/
-├── fonts/           # Self-hosted fonts
-└── images/          # Static images
-```
-
-## License
-
-MIT
+Sections with no data yet stay hidden: the Teaching nav item and homepage section appear once `src/content/teaching/` has entries, and stats with a value of 0 are not shown.

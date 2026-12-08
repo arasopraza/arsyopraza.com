@@ -1,0 +1,89 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import ContactBand from "@/components/ContactBand.astro";
+
+const experiences = (await getCollection("experiences")).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection("projects")).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured),
+);
+const certifications = await getCollection("certifications");
+---
+
+<Base title="About" description="Experience, projects and certifications of Arsy Opraza Akma.">
+  <section class="container-page pt-14">
+    <h1 class="font-display text-4xl font-bold tracking-tighter sm:text-[56px]">About</h1>
+    <p class="mt-5 max-w-[720px] text-lg leading-relaxed text-muted">
+      I'm a software engineer with a keen interest in software engineering, cloud computing and AI.
+      I share what I know at conferences, meetups and tech events, and through writing.
+    </p>
+  </section>
+
+  <section id="experience" class="container-page scroll-mt-8 pt-18">
+    <SectionHeader title="Experience" />
+    <ol class="flex flex-col border-l-2 border-line pl-6">
+      {
+        experiences.map((e) => (
+          <li class="relative pb-8 last:pb-0">
+            <span class="absolute top-2 -left-[31px] size-3 rounded-full bg-accent" aria-hidden="true" />
+            <div class="flex items-start gap-4">
+              <img src={e.data.icon} alt="" loading="lazy" class="size-12 flex-none rounded-xl bg-white object-contain" />
+              <div class="min-w-0">
+                <h3 class="font-display text-xl font-bold">{e.data.title}</h3>
+                <p class="text-sm text-muted">
+                  {e.data.company} · {e.data.duration}
+                </p>
+                {e.data.description && <p class="mt-2 leading-relaxed">{e.data.description}</p>}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="projects" class="container-page scroll-mt-8 pt-18">
+    <SectionHeader title="Projects" />
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-6">
+      {
+        projects.map((p) => (
+          <a href={p.data.link} class="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-6 no-underline hover:border-muted">
+            <span class="font-display text-xl font-bold">{p.data.title} ↗</span>
+            <span class="leading-relaxed text-muted">{p.data.description}</span>
+            {p.data.technologies && (
+              <span class="mt-auto flex flex-wrap gap-2 pt-2">
+                {p.data.technologies.map((t) => (
+                  <span class="rounded-full bg-chip px-2.5 py-1 text-xs font-semibold">{t}</span>
+                ))}
+              </span>
+            )}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="certifications" class="container-page scroll-mt-8 pt-18">
+    <SectionHeader title="Certifications" />
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-6">
+      {
+        certifications.map((c) => {
+          const Tag = c.data.credential_url ? "a" : "div";
+          return (
+            <Tag
+              href={c.data.credential_url}
+              class="flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface p-6 text-center no-underline"
+            >
+              <img src={c.data.icon} alt="" loading="lazy" class="size-24 object-contain" />
+              <span class="font-semibold">{c.data.title}</span>
+              {c.data.organization && <span class="text-sm text-muted">{c.data.organization}</span>}
+            </Tag>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>

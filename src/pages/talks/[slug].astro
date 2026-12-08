@@ -1,0 +1,52 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import ContactBand from "@/components/ContactBand.astro";
+import { fullDate, talkHeading } from "@/lib/content";
+
+export async function getStaticPaths() {
+  const talks = await getCollection("talks");
+  return talks.map((talk) => ({ params: { slug: talk.id }, props: { talk } }));
+}
+
+const { talk } = Astro.props;
+const d = talk.data;
+const heading = talkHeading(talk);
+---
+
+<Base title={heading} description={`${heading} at ${d.event_name}, ${fullDate(d.date)}.`} image={d.photo ?? d.image}>
+  <article class="container-page pt-14">
+    <a href="/talks" class="text-sm font-semibold text-accent-fg no-underline hover:underline">← All talks</a>
+    <p class="mt-6 text-sm font-semibold text-accent-fg">{d.event_name} · {fullDate(d.date)}</p>
+    <h1
+      class="mt-3 max-w-[900px] font-display text-4xl leading-[1.08] font-bold tracking-tighter sm:text-5xl"
+    >
+      {heading}
+    </h1>
+    {
+      (d.slides_url || d.video_url) && (
+        <div class="mt-7 flex flex-wrap gap-3">
+          {d.slides_url && <a href={d.slides_url} class="btn btn-accent">Slides</a>}
+          {d.video_url && <a href={d.video_url} class="btn border border-line hover:border-muted">Watch video</a>}
+        </div>
+      )
+    }
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+      {
+        d.photo && (
+          <img src={d.photo} alt={`Arsy on stage at ${d.event_name}`} class="w-full rounded-3xl object-cover" />
+        )
+      }
+      <div class:list={["flex flex-col gap-6", !d.photo && "lg:col-span-2 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8"]}>
+        <div>
+          <h2 class="mb-2 text-sm font-semibold text-muted">About the event</h2>
+          <p class="text-lg leading-relaxed">{d.description}</p>
+        </div>
+        <img src={d.image} alt={`${d.event_name} speaker card`} loading="lazy" class="w-full rounded-2xl" />
+      </div>
+    </div>
+  </article>
+
+  <ContactBand />
+</Base>

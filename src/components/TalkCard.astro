@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { monthYear, talkHeading } from "@/lib/content";
+
+interface Props {
+  talk: CollectionEntry<"talks">;
+}
+const { talk } = Astro.props;
+const img = talk.data.photo ?? talk.data.image;
+---
+
+<a href={`/talks/${talk.id}`} class="group flex flex-col gap-3 no-underline">
+  <img
+    src={img}
+    alt={`${talk.data.event_name}`}
+    loading="lazy"
+    decoding="async"
+    class="h-60 w-full rounded-2xl bg-placeholder object-cover transition group-hover:opacity-90"
+  />
+  <span class="text-[13px] font-semibold text-accent-fg">
+    {talk.data.event_name} · {monthYear(talk.data.date)}
+  </span>
+  <span class="font-display text-xl leading-snug font-medium group-hover:underline">
+    {talkHeading(talk)}
+  </span>
+</a>

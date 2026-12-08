@@ -7,6 +7,7 @@ image: "/images/posts/go-logo.webp"
 categories: ["Tech"]
 authors: ["Arsy Opraza"]
 tags: ["Golang"]
+lang: id
 draft: false
 ---
 

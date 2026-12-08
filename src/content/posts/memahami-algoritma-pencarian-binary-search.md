@@ -7,6 +7,7 @@ image: "/images/posts/binary_search1.webp"
 categories: ["Tech"]
 authors: ["Arsy Opraza"]
 tags: ["Algoritma", "JavaScript", "Coding"]
+lang: id
 draft: false
 ---
 

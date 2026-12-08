@@ -1,46 +1,114 @@
 ---
+import profile from "@/assets/profile.webp";
 import Base from "@/layouts/Base.astro";
-import TalkCard from "@/layouts/components/TalkCard.astro";
-import { getCollection } from "astro:content";
+import TalkCard from "@/components/TalkCard.astro";
+import ContactBand from "@/components/ContactBand.astro";
+import { site } from "@/config/site";
+import { getTalks } from "@/lib/content";
 
-const allTalks = await getCollection("talks");
-const sortedTalks = allTalks.sort((a, b) => {
-  if (!a.data.date && !b.data.date) return 0;
-  if (!a.data.date) return 1;
-  if (!b.data.date) return -1;
-  return b.data.date.getTime() - a.data.date.getTime();
-});
+const talks = await getTalks();
 
-const meta_title = "Tech Talks & Speaking Engagements | Arsy Opraza";
-const description =
-  "Discover speaking engagements and tech talks by Arsy Opraza at conferences and community events across the globe.";
+const topics = [
+  {
+    title: "Cloud architecture & AWS",
+    description:
+      "Designing scalable, cost-effective cloud solutions. From serverless to container orchestration, covering real-world patterns and anti-patterns.",
+  },
+  {
+    title: "Backend engineering with Go & Node.js",
+    description:
+      "Building high-performance APIs, microservices patterns, database optimization, and production-ready backend systems.",
+  },
+  {
+    title: "AI/ML",
+    description:
+      "Practical AI integration in backend systems, LLM APIs, vector databases, and building AI-powered features.",
+  },
+  {
+    title: "Developer education & career growth",
+    description:
+      "How to learn effectively as a developer, building a personal brand, transitioning from junior to senior, and the art of technical writing.",
+  },
+  {
+    title: "Community building",
+    description:
+      "Contributing to building developer communities, and creating impact beyond your day job.",
+  },
+];
+
+const bioFull = `Arsy Opraza Akma is a Software Engineer and Lead Curriculum Developer at Dicoding, Indonesia's largest developer education platform (1.3M+ monthly visits). He specializes in Backend and Cloud technologies, with certifications from AWS, Google Cloud, and Microsoft Azure. Arsy has spoken at ${talks.length} conferences and tech events across Southeast Asia including AWS Summit Singapore, PyCon APAC, AWS Community Day, and Google DevFest. He is passionate about making complex technical concepts accessible to developers at all levels.`;
+const bioShort = `Arsy Opraza Akma is a Software Engineer and tech educator specializing in Backend & Cloud. He leads curriculum development at Dicoding (1.3M+ monthly visits) and has spoken at ${talks.length} events across Southeast Asia including AWS Summit Singapore and PyCon APAC.`;
 ---
 
-<Base meta_title={meta_title} description={description}>
-  <section class="section">
-    <div class="container">
-      <h1 class="h2 mb-8 text-center">Talks</h1>
+<Base
+  title="Talks"
+  description="Talks by Arsy Opraza Akma on cloud, backend engineering and AI, plus a speaker kit for event organisers."
+>
+  <section class="container-page pt-14">
+    <p class="mb-3 text-sm font-semibold text-accent-fg">Talks</p>
+    <h1
+      class="max-w-[820px] font-display text-4xl leading-[1.05] font-bold tracking-tighter sm:text-[56px]"
+    >
+      Talks on cloud, backend and AI across Southeast Asia.
+    </h1>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href={`mailto:${site.email}`} class="btn btn-accent">Invite me to speak</a>
+      <a href="#invite" class="btn border border-line hover:border-muted">Speaker kit</a>
+    </div>
+  </section>
+
+  <section class="container-page pt-16">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-x-6 gap-y-10">
+      {talks.map((t) => <TalkCard talk={t} />)}
+    </div>
+  </section>
+
+  <section id="invite" class="container-page scroll-mt-8 pt-22">
+    <h2 class="h-section">Speaker kit</h2>
+    <p class="mt-3 max-w-2xl text-muted">
+      Everything you need for your event page. I can tailor any topic to your audience level and
+      format.
+    </p>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
+      <div class="flex flex-col gap-6">
+        <div>
+          <h3 class="mb-2 text-sm font-semibold text-accent-fg">Full bio</h3>
+          <p class="rounded-2xl border border-line bg-surface p-6 leading-relaxed">{bioFull}</p>
+        </div>
+        <div>
+          <h3 class="mb-2 text-sm font-semibold text-accent-fg">Short bio</h3>
+          <p class="rounded-2xl border border-line bg-surface p-6 leading-relaxed">{bioShort}</p>
+        </div>
+      </div>
+      <div>
+        <h3 class="mb-2 text-sm font-semibold text-accent-fg">Speaker photo</h3>
+        <img
+          src={profile.src}
+          alt="Arsy Opraza Akma on stage"
+          loading="lazy"
+          class="aspect-[3/2] w-full rounded-2xl object-cover"
+        />
+        <a
+          href={profile.src}
+          download="arsy-opraza-speaker-photo.webp"
+          class="mt-3 inline-block font-semibold text-accent-fg">Download high-res photo ↓</a
+        >
+      </div>
+    </div>
+
+    <h3 class="mt-14 mb-5 font-display text-2xl font-bold">Topics</h3>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-4">
       {
-        sortedTalks.length > 0 ? (
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {sortedTalks.map((talk) => (
-              <TalkCard
-                title={talk.data.title}
-                event_name={talk.data.event_name}
-                description={talk.data.description}
-                image={talk.data.image}
-                date={talk.data.date}
-                slides_url={talk.data.slides_url}
-                video_url={talk.data.video_url}
-              />
-            ))}
+        topics.map((t) => (
+          <div class="rounded-2xl border border-line bg-surface p-6">
+            <h4 class="font-display text-lg font-bold">{t.title}</h4>
+            <p class="mt-1.5 text-[15px] leading-relaxed text-muted">{t.description}</p>
           </div>
-        ) : (
-          <p class="text-center text-text">
-            No speaking engagements available.
-          </p>
-        )
+        ))
       }
     </div>
   </section>
+
+  <ContactBand />
 </Base>

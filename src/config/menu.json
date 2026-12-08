@@ -1,8 +1,0 @@
-{
-  "main": [
-    { "name": "Home", "url": "/" },
-    { "name": "Speaker", "url": "/speaker" },
-    { "name": "Talks", "url": "/talks" },
-    { "name": "Blog", "url": "/blog" }
-  ]
-}

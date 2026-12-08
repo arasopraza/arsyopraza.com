@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { communityTypeLabel, monthYear, roleLabel } from "@/lib/content";
+
+interface Props {
+  item: CollectionEntry<"community">;
+}
+const { item } = Astro.props;
+const d = item.data;
+const Tag = d.link ? "a" : "div";
+const meta = [d.city, monthYear(d.date), d.attendees ? `${d.attendees} attendees` : null]
+  .filter(Boolean)
+  .join(" · ");
+---
+
+<Tag
+  href={d.link}
+  class="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line py-[18px] no-underline"
+>
+  {
+    d.photo ? (
+      <img src={d.photo} alt="" loading="lazy" class="h-16 w-24 flex-none rounded-[10px] object-cover" />
+    ) : (
+      <div class="h-16 w-24 flex-none rounded-[10px] bg-placeholder" aria-hidden="true" />
+    )
+  }
+  <div class="min-w-0 flex-[1_1_260px]">
+    <div class="text-[17px] font-semibold">{d.title}</div>
+    <div class="mt-1 text-sm text-muted">{communityTypeLabel[d.type]} · {meta}</div>
+  </div>
+  <span class="rounded-full border border-line px-2.5 py-1 text-xs font-semibold text-muted">
+    {roleLabel[d.role]}
+  </span>
+</Tag>
