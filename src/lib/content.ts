@@ -17,11 +17,15 @@ export async function getCommunity() {
 
 export async function getTeaching() {
   const all = await getCollection("teaching");
-  const sorted = all.sort((a, b) => b.data.year - a.data.year);
   return {
-    all: sorted,
-    classes: sorted.filter((t) => t.data.kind === "class"),
-    trainings: sorted.filter((t) => t.data.kind === "training"),
+    all,
+    // Classes: most learners first. Trainings: newest first.
+    classes: all
+      .filter((t) => t.data.kind === "class")
+      .sort((a, b) => b.data.learners - a.data.learners),
+    trainings: all
+      .filter((t) => t.data.kind === "training")
+      .sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0)),
   };
 }
 
@@ -40,7 +44,7 @@ export async function getStats() {
   return [
     { value: talks.length, label: "Talks given" },
     { value: meetups, label: "Meetups organized" },
-    { value: learners, label: "Learners in classes I built", rounded: true },
+    { value: learners, label: "Learners in my Dicoding classes", rounded: true },
     { value: certs.length, label: "Certifications" },
   ].filter((s) => s.value > 0);
 }

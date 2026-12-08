@@ -57,7 +57,9 @@ const teaching = defineCollection({
     // Trainings only, and only when the client has been publicly announced.
     client: z.string().max(80).optional(),
     format: z.string().max(60).optional(),
-    year: z.number().int(),
+    year: z.number().int().optional(),
+    // Class rating out of 5, as shown on the Dicoding class page.
+    rating: z.number().min(0).max(5).optional(),
     logo: z.string().optional(),
   }),
 });

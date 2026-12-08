@@ -14,20 +14,23 @@ const Tag = d.url ? "a" : "div";
   href={d.url}
   class="flex items-start gap-5 rounded-2xl border border-line bg-surface p-6 no-underline"
 >
-  {
-    d.logo ? (
-      <img src={d.logo} alt="" loading="lazy" class="size-16 flex-none rounded-[14px] object-cover" />
-    ) : (
-      <div class="size-16 flex-none rounded-[14px] bg-placeholder" aria-hidden="true" />
-    )
-  }
+  {d.logo && <img src={d.logo} alt="" loading="lazy" class="size-16 flex-none rounded-[14px] object-cover" />}
   <div class="flex min-w-0 flex-auto flex-col gap-1.5">
     <span class="font-display text-xl leading-snug font-bold">{d.title}</span>
-    <span class="text-sm text-muted">Built at {d.org} · {d.role} · {d.year}</span>
+    <span class="text-sm text-muted">
+      {[d.org, d.role, d.year].filter(Boolean).join(" · ")}
+    </span>
     <span class="mt-2.5 flex flex-wrap justify-between gap-2 text-sm">
       <span>
         <strong>{d.learners.toLocaleString("en-US")}</strong>{" "}
-        <span class="text-muted">learners · as of {monthYear(d.learners_as_of)}</span>
+        <span class="text-muted">learners</span>
+        {d.rating && (
+          <span class="text-muted">
+            {" "}· <span aria-hidden="true">★</span> {d.rating.toFixed(2)}
+            <span class="sr-only">out of 5</span>
+          </span>
+        )}
+        <span class="text-muted">{` · as of ${monthYear(d.learners_as_of)}`}</span>
       </span>
       {d.url && <span class="font-semibold text-accent-fg">View on Dicoding ↗</span>}
     </span>

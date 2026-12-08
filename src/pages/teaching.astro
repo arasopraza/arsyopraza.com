@@ -7,7 +7,7 @@ import { formatStat, getTeaching } from "@/lib/content";
 const { all, classes, trainings } = await getTeaching();
 const learners = classes.reduce((s, c) => s + c.data.learners, 0);
 const stats = [
-  { value: formatStat(classes.length), label: "Classes built", show: classes.length > 0 },
+  { value: formatStat(classes.length), label: "Classes", show: classes.length > 0 },
   { value: formatStat(learners, true), label: "Learners enrolled", show: learners > 0 },
   { value: formatStat(trainings.length), label: "Trainings delivered", show: trainings.length > 0 },
 ].filter((s) => s.show);
@@ -15,7 +15,7 @@ const stats = [
 
 <Base
   title="Teaching & Training"
-  description="Classes and trainings Arsy Opraza Akma designed and delivered as part of his role at Dicoding."
+  description="Classes Arsy Opraza Akma wrote or maintains, and trainings he delivered, as part of his role at Dicoding."
 >
   <section class="container-page pt-14">
     <p class="mb-3 text-sm font-semibold text-accent-fg">Teaching &amp; Training</p>
@@ -27,8 +27,8 @@ const stats = [
     <p
       class="mt-6 max-w-[720px] rounded-[14px] border border-line bg-surface px-5 py-4 leading-relaxed"
     >
-      Classes and trainings I designed and delivered as part of my role at Dicoding. Each class links
-      to its official Dicoding page.
+      Classes I wrote or maintain, and trainings I delivered, as part of my role at Dicoding. Each
+      class links to its official Dicoding page.
     </p>
   </section>
 
