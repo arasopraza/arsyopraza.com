@@ -7,15 +7,16 @@ export const site = {
   description:
     "Arsy Opraza Akma: software engineer, speaker and educator teaching developers cloud, AI and full-stack web.",
   headline:
-    "I build software and teach thousands of developers cloud, AI and full-stack web.",
+    "I build software and teach hundreds of thousands of developers cloud, AI and full-stack web.",
   // One line under the headline: current role only.
   status: "Lead Curriculum Developer at Dicoding",
   badges: "AWS Community Builder · AWS User Group Leader",
-  email: "talkwith@arsyopraza.com",
+  email: "work@arsyopraza.dev",
   social: {
     linkedin: "https://www.linkedin.com/in/arasopraza/",
     github: "https://github.com/arasopraza",
     youtube: "https://www.youtube.com/@arasopraza",
+    medium: "https://medium.com/@arasopraza",
     twitter: "https://twitter.com/arsyopraza",
     tiktok: "https://www.tiktok.com/@arasopraza",
   },
@@ -28,8 +29,16 @@ export const communityRoles: {
   since?: number;
   detail?: string;
 }[] = [
-  { title: "AWS Community Builder" },
-  { title: "AWS User Group Leader" },
+  {
+    title: "AWS Community Builder",
+    since: 2025,
+    detail:
+      "AWS program for people who share technical knowledge with the community, with direct access to AWS product teams.",
+  },
+  {
+    title: "AWS User Group Leader",
+    detail: "Lead of AWS User Group Bandung · 670+ members on Meetup",
+  },
 ];
 
 export const nav = [
@@ -37,4 +46,5 @@ export const nav = [
   { label: "Community", href: "/community" },
   { label: "Teaching", href: "/teaching", needs: "teaching" as const },
   { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
 ];

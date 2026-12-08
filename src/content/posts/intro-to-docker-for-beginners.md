@@ -1,6 +1,6 @@
 ---
 title: "Introduction to Docker for Beginners"
-description: "Series ini merupakan catatan pribadi yang dapat dibagikan melalui tulisan selama belajar Go Language. Semoga series Go ini bermanfaat untuk pembaca"
+description: "Pengenalan Docker untuk pemula: apa itu container, bedanya dengan virtual machine, kenapa perlu Docker, dan komponen arsitekturnya seperti daemon, client, registry, dan image."
 date: 2023-02-16T00:00:00Z
 pubDate: 2024-03-31T00:00:00Z
 image: "/images/posts/docker-architecture.webp"

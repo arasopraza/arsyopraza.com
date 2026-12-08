@@ -3,20 +3,30 @@ import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import ContactBand from "@/components/ContactBand.astro";
+import OrgLogo from "@/components/OrgLogo.astro";
 
 const experiences = (await getCollection("experiences")).sort((a, b) => a.data.order - b.data.order);
 const projects = (await getCollection("projects")).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured),
 );
-const certifications = await getCollection("certifications");
+const certifications = (await getCollection("certifications")).sort(
+  (a, b) =>
+    b.data.issued.localeCompare(a.data.issued) || a.data.title.localeCompare(b.data.title),
+);
+const issuedLabel = (ym: string) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 ---
 
 <Base title="About" description="Experience, projects and certifications of Arsy Opraza Akma.">
   <section class="container-page pt-14">
     <h1 class="font-display text-4xl font-bold tracking-tighter sm:text-[56px]">About</h1>
     <p class="mt-5 max-w-[720px] text-lg leading-relaxed text-muted">
-      I'm a software engineer with a keen interest in software engineering, cloud computing and AI.
-      I share what I know at conferences, meetups and tech events, and through writing.
+      I'm a software engineer and Lead Curriculum Developer at Dicoding. I write and maintain
+      classes on back-end, cloud and AI, speak at conferences, and run AWS User Group Bandung.
     </p>
   </section>
 
@@ -28,7 +38,7 @@ const certifications = await getCollection("certifications");
           <li class="relative pb-8 last:pb-0">
             <span class="absolute top-2 -left-[31px] size-3 rounded-full bg-accent" aria-hidden="true" />
             <div class="flex items-start gap-4">
-              <img src={e.data.icon} alt="" loading="lazy" class="size-12 flex-none rounded-xl bg-white object-contain" />
+              <OrgLogo src={e.data.icon} name={e.data.company} />
               <div class="min-w-0">
                 <h3 class="font-display text-xl font-bold">{e.data.title}</h3>
                 <p class="text-sm text-muted">
@@ -75,9 +85,19 @@ const certifications = await getCollection("certifications");
               href={c.data.credential_url}
               class="flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface p-6 text-center no-underline"
             >
-              <img src={c.data.icon} alt="" loading="lazy" class="size-24 object-contain" />
+              {c.data.icon ? (
+                <img src={c.data.icon} alt="" loading="lazy" class="size-24 object-contain" />
+              ) : (
+                <div class="flex size-24 items-center justify-center rounded-full bg-chip text-muted" aria-hidden="true">
+                  <svg class="size-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="9" r="6" />
+                    <path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5" />
+                  </svg>
+                </div>
+              )}
               <span class="font-semibold">{c.data.title}</span>
               {c.data.organization && <span class="text-sm text-muted">{c.data.organization}</span>}
+              <span class="text-xs text-muted">Issued {issuedLabel(c.data.issued)}</span>
             </Tag>
           );
         })
@@ -85,5 +105,5 @@ const certifications = await getCollection("certifications");
     </div>
   </section>
 
-  <ContactBand />
+  <ContactBand variant="collab" />
 </Base>

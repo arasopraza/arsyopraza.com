@@ -14,6 +14,17 @@ const posts = defineCollection({
   }),
 });
 
+// Posts published on Medium; listed alongside local posts and linked out.
+const medium = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/medium" }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    url: z.url(),
+    lang: z.enum(["en", "id"]),
+  }),
+});
+
 const talks = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/talks" }),
   schema: z.object({
@@ -37,10 +48,9 @@ const community = defineCollection({
     title: z.string().max(120),
     date: z.coerce.date(),
     type: z.enum(["meetup", "community-day", "other"]),
-    role: z.enum(["organiser", "co-organiser", "MC"]),
+    role: z.enum(["organizer", "co-organizer", "MC"]),
     city: z.string().max(60),
     attendees: z.number().int().positive().optional(),
-    photo: z.string().optional(),
     link: z.url().optional(),
   }),
 });
@@ -53,13 +63,42 @@ const teaching = defineCollection({
     role: z.string().max(80),
     org: z.literal("Dicoding"),
     url: z.url().optional(),
-    learners: z.number().int().nonnegative(),
-    learners_as_of: z.coerce.date(),
+    // Enrolled learners (classes, required) or participants (trainings, optional).
+    learners: z.number().int().nonnegative().optional(),
+    learners_as_of: z.coerce.date().optional(),
+    // Exact date for one-off trainings.
+    date: z.coerce.date().optional(),
+    description: z.string().max(200).optional(),
     // Trainings only, and only when the client has been publicly announced.
     client: z.string().max(80).optional(),
     format: z.string().max(60).optional(),
-    year: z.number().int(),
+    year: z.number().int().optional(),
+    // Class rating out of 5, as shown on the Dicoding class page.
+    rating: z.number().min(0).max(5).optional(),
     logo: z.string().optional(),
+  })
+    .refine((d) => d.kind !== "class" || (d.learners !== undefined && d.learners_as_of !== undefined), {
+      message: "Classes need `learners` and `learners_as_of`.",
+    }),
+});
+
+// Mentoring and training joined through an open call at Dicoding (not part
+// of the Dicoding job role), plus guest lectures elsewhere (role: lecturer).
+const mentoring = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/mentoring" }),
+  schema: z.object({
+    title: z.string().max(120),
+    role: z.enum(["mentor", "trainer", "lecturer"]).default("mentor"),
+    // Host organisation when it is not Dicoding (e.g. a university for guest lectures).
+    org: z.string().max(100).optional(),
+    // YYYY-MM, or just YYYY when the month is unknown.
+    start: z.string().regex(/^\d{4}(-\d{2})?$/),
+    end: z.string().regex(/^\d{4}-\d{2}$/).optional(),
+    teams: z.number().int().positive().optional(),
+    sessions: z.number().int().positive().optional(),
+    // Mentor rating out of 5.
+    rating: z.number().min(0).max(5).optional(),
+    link: z.url().optional(),
   }),
 });
 
@@ -69,7 +108,7 @@ const experiences = defineCollection({
     title: z.string().max(100),
     company: z.string().max(100),
     duration: z.string().max(50),
-    icon: z.string(),
+    icon: z.string().optional(),
     description: z.string().max(1000).optional(),
     order: z.number().int().min(1),
   }),
@@ -90,17 +129,21 @@ const certifications = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/certifications" }),
   schema: z.object({
     title: z.string().max(100),
-    icon: z.string(),
+    icon: z.string().optional(),
     organization: z.string().max(100).optional(),
+    // Issue month as YYYY-MM; certifications are sorted newest first.
+    issued: z.string().regex(/^\d{4}-\d{2}$/),
     credential_url: z.url().optional(),
   }),
 });
 
 export const collections = {
   posts,
+  medium,
   talks,
   community,
   teaching,
+  mentoring,
   experiences,
   projects,
   certifications,

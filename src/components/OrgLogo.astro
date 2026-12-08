@@ -1,0 +1,22 @@
+---
+// Organisation logo, or a lettered tile when no logo is set.
+interface Props {
+  src?: string;
+  name: string;
+  class?: string;
+}
+const { src, name, class: className = "size-12" } = Astro.props;
+---
+
+{
+  src ? (
+    <img src={src} alt="" loading="lazy" class:list={[className, "flex-none rounded-xl bg-white object-contain"]} />
+  ) : (
+    <span
+      aria-hidden="true"
+      class:list={[className, "flex flex-none items-center justify-center rounded-xl bg-chip font-display text-lg font-bold text-muted"]}
+    >
+      {name.trim().charAt(0).toUpperCase()}
+    </span>
+  )
+}

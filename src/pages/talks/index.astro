@@ -10,39 +10,39 @@ const talks = await getTalks();
 
 const topics = [
   {
-    title: "Cloud architecture & AWS",
+    title: "Cloud & AWS",
     description:
-      "Designing scalable, cost-effective cloud solutions. From serverless to container orchestration, covering real-world patterns and anti-patterns.",
+      "Containers on ECS, deploying to the cloud and controlling AWS access for teams. Given at AWS Summit Singapore and AWS Community Days.",
   },
   {
-    title: "Backend engineering with Go & Node.js",
+    title: "Back-end engineering with Go & Node.js",
     description:
-      "Building high-performance APIs, microservices patterns, database optimization, and production-ready backend systems.",
+      "APIs, message queues and file storage, drawn from the back-end classes I write and maintain at Dicoding.",
   },
   {
-    title: "AI/ML",
+    title: "AI in practice",
     description:
-      "Practical AI integration in backend systems, LLM APIs, vector databases, and building AI-powered features.",
+      "Deploying ML models, building on LLM APIs, and using tools like Gemini and Kiro in day-to-day work.",
   },
   {
-    title: "Developer education & career growth",
+    title: "Learning & career",
     description:
-      "How to learn effectively as a developer, building a personal brand, transitioning from junior to senior, and the art of technical writing.",
+      "How to learn programming effectively, grow from junior to senior, and write about what you build.",
   },
   {
     title: "Community building",
     description:
-      "Contributing to building developer communities, and creating impact beyond your day job.",
+      "Running a local user group: finding speakers, keeping meetups regular and growing the member base.",
   },
 ];
 
-const bioFull = `Arsy Opraza Akma is a Software Engineer and Lead Curriculum Developer at Dicoding, Indonesia's largest developer education platform (1.3M+ monthly visits). He specializes in Backend and Cloud technologies, with certifications from AWS, Google Cloud, and Microsoft Azure. Arsy has spoken at ${talks.length} conferences and tech events across Southeast Asia including AWS Summit Singapore, PyCon APAC, AWS Community Day, and Google DevFest. He is passionate about making complex technical concepts accessible to developers at all levels.`;
+const bioFull = `Arsy Opraza Akma is a Software Engineer and Lead Curriculum Developer at Dicoding, Indonesia's largest developer education platform (1.3M+ monthly visits). He specializes in Backend and Cloud technologies, with certifications from AWS, Google Cloud, and Microsoft Azure. Arsy has spoken at ${talks.length} conferences and tech events across Southeast Asia including AWS Summit Singapore, PyCon APAC, AWS Community Day, and Google DevFest. The Dicoding classes he has written or maintained have more than 800,000 enrolled learners.`;
 const bioShort = `Arsy Opraza Akma is a Software Engineer and tech educator specializing in Backend & Cloud. He leads curriculum development at Dicoding (1.3M+ monthly visits) and has spoken at ${talks.length} events across Southeast Asia including AWS Summit Singapore and PyCon APAC.`;
 ---
 
 <Base
   title="Talks"
-  description="Talks by Arsy Opraza Akma on cloud, backend engineering and AI, plus a speaker kit for event organisers."
+  description="Talks by Arsy Opraza Akma on cloud, backend engineering and AI, plus a speaker kit for event organizers."
 >
   <section class="container-page pt-14">
     <p class="mb-3 text-sm font-semibold text-accent-fg">Talks</p>
@@ -110,5 +110,5 @@ const bioShort = `Arsy Opraza Akma is a Software Engineer and tech educator spec
     </div>
   </section>
 
-  <ContactBand />
+  <ContactBand variant="talk" />
 </Base>

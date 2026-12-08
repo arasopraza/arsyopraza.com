@@ -8,13 +8,19 @@ import TalkCard from "@/components/TalkCard.astro";
 import CommunityRow from "@/components/CommunityRow.astro";
 import ClassCard from "@/components/ClassCard.astro";
 import ContactBand from "@/components/ContactBand.astro";
+import OrgLogo from "@/components/OrgLogo.astro";
 import { communityRoles, site } from "@/config/site";
-import { getCommunity, getPosts, getTalks, getTeaching, monthYear } from "@/lib/content";
+import WritingRow from "@/components/WritingRow.astro";
+import { getCollection } from "astro:content";
+import { getCommunity, getTalks, getTeaching, getWriting } from "@/lib/content";
 
 const talks = (await getTalks()).slice(0, 3);
 const community = (await getCommunity()).slice(0, 4);
 const { classes } = await getTeaching();
-const posts = (await getPosts()).slice(0, 3);
+const writing = (await getWriting()).slice(0, 4);
+const experiences = (await getCollection("experiences"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
 ---
 
 <Base>
@@ -37,9 +43,14 @@ const posts = (await getPosts()).slice(0, 3);
           {site.badges}
         </p>
         <h1
-          class="font-display text-4xl leading-[1.02] font-bold tracking-tighter sm:text-5xl lg:text-[64px]"
+          class="font-display text-4xl leading-[1.02] font-bold tracking-tighter text-balance sm:text-5xl lg:text-[64px]"
         >
-          {site.headline}
+          {
+            // Keep hyphenated words (e.g. "full-stack") on one line.
+            site.headline.split(/(\S+-\S+)/).map((part) =>
+              /\S+-\S+/.test(part) ? <span class="whitespace-nowrap">{part}</span> : part,
+            )
+          }
         </h1>
         <p class="mt-5 flex items-center gap-2.5 text-base text-[#d4d6db]">
           <span class="size-2 rounded-full bg-[#4ade80]" aria-hidden="true"></span>
@@ -60,7 +71,7 @@ const posts = (await getPosts()).slice(0, 3);
   </section>
 
   <section class="container-page pt-22">
-    <SectionHeader title="Recent stages" href="/talks" linkLabel="All talks" />
+    <SectionHeader title="Recent talks" href="/talks" linkLabel="All talks" />
     <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
       {talks.map((t) => <TalkCard talk={t} />)}
     </div>
@@ -84,11 +95,11 @@ const posts = (await getPosts()).slice(0, 3);
       </div>
       {
         community.length > 0 && (
-          <div class="flex min-w-0 flex-[2_1_520px] flex-col border-t border-line">
+          <ul class="flex min-w-0 flex-[2_1_520px] flex-col self-start border-t border-line">
             {community.map((c) => (
               <CommunityRow item={c} />
             ))}
-          </div>
+          </ul>
         )
       }
     </div>
@@ -103,7 +114,7 @@ const posts = (await getPosts()).slice(0, 3);
           linkLabel="All classes and trainings"
         />
         <p class="-mt-5 mb-7 text-muted">
-          Classes and trainings I designed and delivered as part of my role at Dicoding.
+          Classes I wrote or maintain, and trainings I delivered, as part of my role at Dicoding.
         </p>
         <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-6">
           {classes.slice(0, 4).map((c) => (
@@ -115,24 +126,25 @@ const posts = (await getPosts()).slice(0, 3);
   }
 
   <section class="container-page pt-22">
-    <SectionHeader title="Writing" href="/blog" linkLabel="All posts" />
-    <div class="flex flex-col border-t border-line">
+    <SectionHeader title="Experience" href="/about#experience" linkLabel="Full experience" />
+    <ul class="flex flex-col border-t border-line">
       {
-        posts.map((p) => (
-          <a
-            href={`/blog/${p.id}`}
-            class="group flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-5 no-underline"
-          >
-            <span class="flex-[0_0_110px] text-sm text-muted">{monthYear(p.data.date)}</span>
-            <span class="min-w-0 flex-[1_1_400px] font-display text-xl font-medium group-hover:underline">
-              {p.data.title}
-            </span>
-            <span class="rounded-md border border-line px-2 py-0.5 text-xs font-bold text-muted uppercase">
-              {p.data.lang}
-            </span>
-          </a>
+        experiences.map((e) => (
+          <li class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-4">
+            <OrgLogo src={e.data.icon} name={e.data.company} class="size-11" />
+            <span class="min-w-0 flex-[1_1_280px] font-display text-lg font-medium">{e.data.title}</span>
+            <span class="flex-[0_1_180px] text-[15px] text-muted">{e.data.company}</span>
+            <span class="flex-[0_0_190px] text-sm text-muted sm:text-right">{e.data.duration}</span>
+          </li>
         ))
       }
+    </ul>
+  </section>
+
+  <section class="container-page pt-22">
+    <SectionHeader title="Writing" href="/blog" linkLabel="All posts" />
+    <div class="flex flex-col border-t border-line">
+      {writing.map((w) => <WritingRow item={w} />)}
     </div>
   </section>
 

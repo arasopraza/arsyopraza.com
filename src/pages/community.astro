@@ -2,13 +2,14 @@
 import Base from "@/layouts/Base.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import { communityRoles } from "@/config/site";
-import { communityTypeLabel, getCommunity, monthYear, roleLabel } from "@/lib/content";
+import CommunityRow from "@/components/CommunityRow.astro";
+import { getCommunity } from "@/lib/content";
 
 const items = await getCommunity();
 const meetups = items.filter((i) => i.data.type === "meetup").length;
 const attendees = items.reduce((s, i) => s + (i.data.attendees ?? 0), 0);
 const stats = [
-  { value: meetups, label: "Meetups organised" },
+  { value: meetups, label: "Meetups organized" },
   { value: items.length - meetups, label: "Community events" },
   { value: attendees, label: "Attendees in total" },
 ].filter((s) => s.value > 0);
@@ -22,17 +23,17 @@ const filters = [
 
 <Base
   title="Community"
-  description="Arsy Opraza Akma's community work: AWS Community Builder, AWS User Group Leader, meetups and events organised."
+  description="Arsy Opraza Akma's community work: AWS Community Builder, AWS User Group Leader, meetups and events organized."
 >
   <section class="container-page pt-14">
     <p class="mb-3 text-sm font-semibold text-accent-fg">Community</p>
     <h1
       class="max-w-[820px] font-display text-4xl leading-[1.05] font-bold tracking-tighter sm:text-[56px]"
     >
-      Building the AWS developer community in Indonesia.
+      Running AWS User Group Bandung.
     </h1>
     <p class="mt-5 max-w-[640px] text-lg leading-relaxed text-muted">
-      Meetups and community events I've organised, co-organised or hosted.
+      A meetup most months, plus the community days we build up to. Every event below links to its Meetup page.
     </p>
   </section>
 
@@ -82,45 +83,16 @@ const filters = [
             </div>
           )}
         </div>
-        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6" id="events">
-          {items.map((e) => {
-            const d = e.data;
-            const Tag = d.link ? "a" : "div";
-            return (
-              <Tag
-                href={d.link}
-                data-type={d.type}
-                class="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface no-underline"
-              >
-                {d.photo ? (
-                  <img src={d.photo} alt="" loading="lazy" class="h-45 w-full object-cover" />
-                ) : (
-                  <div class="h-45 bg-placeholder" aria-hidden="true" />
-                )}
-                <div class="flex flex-col gap-2 p-5">
-                  <div class="flex flex-wrap justify-between gap-2 text-[13px]">
-                    <span class="font-semibold text-accent-fg">{communityTypeLabel[d.type]}</span>
-                    <span class="text-muted">{monthYear(d.date)}</span>
-                  </div>
-                  <div class="font-display text-xl leading-snug font-bold">{d.title}</div>
-                  <div class="flex flex-wrap items-center gap-2 text-sm text-muted">
-                    <span class="rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold">
-                      {roleLabel[d.role]}
-                    </span>
-                    <span>
-                      {[d.city, d.attendees ? `${d.attendees} attendees` : null].filter(Boolean).join(" · ")}
-                    </span>
-                  </div>
-                </div>
-              </Tag>
-            );
-          })}
-        </div>
+        <ul id="events" class="flex flex-col border-t border-line">
+          {items.map((e) => (
+            <CommunityRow item={e} />
+          ))}
+        </ul>
       </section>
     )
   }
 
-  <ContactBand />
+  <ContactBand variant="collab" />
 </Base>
 
 <script>

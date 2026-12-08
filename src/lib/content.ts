@@ -17,11 +17,19 @@ export async function getCommunity() {
 
 export async function getTeaching() {
   const all = await getCollection("teaching");
-  const sorted = all.sort((a, b) => b.data.year - a.data.year);
   return {
-    all: sorted,
-    classes: sorted.filter((t) => t.data.kind === "class"),
-    trainings: sorted.filter((t) => t.data.kind === "training"),
+    all,
+    // Classes: most learners first. Trainings: newest first.
+    classes: all
+      .filter((t) => t.data.kind === "class")
+      .sort((a, b) => (b.data.learners ?? 0) - (a.data.learners ?? 0)),
+    trainings: all
+      .filter((t) => t.data.kind === "training")
+      .sort(
+        (a, b) =>
+          (b.data.date?.getTime() ?? Date.UTC(b.data.year ?? 0, 0)) -
+          (a.data.date?.getTime() ?? Date.UTC(a.data.year ?? 0, 0)),
+      ),
   };
 }
 
@@ -34,13 +42,13 @@ export async function getStats() {
   ]);
   const learners = teaching
     .filter((t) => t.data.kind === "class")
-    .reduce((sum, t) => sum + t.data.learners, 0);
+    .reduce((sum, t) => sum + (t.data.learners ?? 0), 0);
   const meetups = community.filter((c) => c.data.type === "meetup").length;
   // Stats with a zero value are hidden until their data exists.
   return [
     { value: talks.length, label: "Talks given" },
-    { value: meetups, label: "Meetups organised" },
-    { value: learners, label: "Learners in classes I built", rounded: true },
+    { value: meetups, label: "Meetups organized" },
+    { value: learners, label: "Learners in my Dicoding classes", rounded: true },
     { value: certs.length, label: "Certifications" },
   ].filter((s) => s.value > 0);
 }
@@ -65,8 +73,8 @@ export const talkHeading = (t: { data: { talk_title?: string; title: string } })
   t.data.talk_title ?? t.data.title;
 
 export const roleLabel: Record<string, string> = {
-  organiser: "Organiser",
-  "co-organiser": "Co-organiser",
+  organizer: "Organizer",
+  "co-organizer": "Co-organizer",
   MC: "MC",
 };
 
@@ -75,3 +83,58 @@ export const communityTypeLabel: Record<string, string> = {
   "community-day": "Community Day",
   other: "Event",
 };
+
+export type WritingItem = {
+  title: string;
+  date: Date;
+  lang: "en" | "id";
+  href: string;
+  description?: string;
+  external: boolean;
+};
+
+// Local posts and Medium posts in one list, newest first. A Medium post
+// with the same title as a local post is skipped (the local copy wins).
+export async function getWriting(): Promise<WritingItem[]> {
+  const [posts, medium] = await Promise.all([getPosts(), getCollection("medium")]);
+  const local: WritingItem[] = posts.map((p) => ({
+    title: p.data.title,
+    date: p.data.date,
+    lang: p.data.lang,
+    href: `/blog/${p.id}`,
+    description: p.data.description,
+    external: false,
+  }));
+  const titles = new Set(local.map((p) => p.title.toLowerCase()));
+  const external: WritingItem[] = medium
+    .filter((m) => !titles.has(m.data.title.toLowerCase()))
+    .map((m) => ({
+      title: m.data.title,
+      date: m.data.date,
+      lang: m.data.lang,
+      href: m.data.url,
+      external: true,
+    }));
+  return [...local, ...external].sort((a, b) => b.date.getTime() - a.date.getTime());
+}
+
+const ymLabel = (ym: string, withYear = true) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    ...(withYear ? { year: "numeric" } : {}),
+    timeZone: "UTC",
+  });
+
+// "Nov–Dec 2025", "Dec 2025–Jan 2026", "Apr 2026" or just "2026".
+export function periodLabel(start: string, end?: string) {
+  if (/^\d{4}$/.test(start)) return start;
+  if (!end || end === start) return ymLabel(start);
+  const sameYear = start.slice(0, 4) === end.slice(0, 4);
+  return `${ymLabel(start, !sameYear)}–${ymLabel(end)}`;
+}
+
+export async function getMentoring() {
+  return (await getCollection("mentoring")).sort((a, b) =>
+    b.data.start.localeCompare(a.data.start),
+  );
+}

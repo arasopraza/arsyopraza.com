@@ -1,35 +1,20 @@
 ---
 import Base from "@/layouts/Base.astro";
-import { getPosts, monthYear } from "@/lib/content";
-const posts = await getPosts();
+import WritingRow from "@/components/WritingRow.astro";
+import { site } from "@/config/site";
+import { getWriting } from "@/lib/content";
+const writing = await getWriting();
 ---
 
-<Base title="Blog" description="Writing by Arsy Opraza Akma on software engineering, cloud and learning.">
+<Base title="Blog" description="Writing by Arsy Opraza Akma on software engineering, cloud, AI and learning.">
   <section class="container-page pt-14">
     <h1 class="font-display text-4xl font-bold tracking-tighter sm:text-[56px]">Writing</h1>
-    <p class="mt-4 text-lg text-muted">Notes on software engineering, cloud and learning.</p>
+    <p class="mt-4 text-lg text-muted">
+      Notes on software engineering, cloud, AI and learning. Posts marked Medium open on{" "}
+      <a href={site.social.medium} class="font-semibold text-accent-fg">Medium</a>.
+    </p>
     <div class="mt-10 flex flex-col border-t border-line">
-      {
-        posts.map((p) => (
-          <a
-            href={`/blog/${p.id}`}
-            class="group flex flex-wrap items-start gap-x-6 gap-y-2 border-b border-line py-6 no-underline"
-          >
-            <span class="flex-[0_0_110px] pt-1 text-sm text-muted">{monthYear(p.data.date)}</span>
-            <span class="min-w-0 flex-[1_1_400px]">
-              <span class="block font-display text-[22px] font-medium group-hover:underline">
-                {p.data.title}
-              </span>
-              {p.data.description && (
-                <span class="mt-1.5 block leading-relaxed text-muted">{p.data.description}</span>
-              )}
-            </span>
-            <span class="rounded-md border border-line px-2 py-0.5 text-xs font-bold text-muted uppercase">
-              {p.data.lang}
-            </span>
-          </a>
-        ))
-      }
+      {writing.map((w) => <WritingRow item={w} showDescription />)}
     </div>
   </section>
 </Base>

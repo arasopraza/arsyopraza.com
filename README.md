@@ -19,10 +19,12 @@ Everything lives in `src/content/` as markdown; schemas are in `src/content.conf
 | Collection       | Notes                                                                                                   |
 | ---------------- | ------------------------------------------------------------------------------------------------------- |
 | `posts`          | Blog posts. `lang: en \| id` shows as a badge.                                                           |
+| `medium`         | Posts on Medium: `title`, `date`, `url`, `lang`. Listed with local posts on /blog and the homepage, linking out. A Medium post with the same title as a local post is skipped. |
 | `talks`          | `image` = event poster, optional `photo` = stage photo (preferred on cards), optional `talk_title`.     |
-| `community`      | Meetups and events: `type`, `role`, `city`, optional `attendees`, `photo`, `link`.                      |
+| `community`      | Meetups and events: `type`, `role`, `city`, optional `attendees`, `link`.                      |
 | `teaching`       | Classes and trainings built at Dicoding: `learners` + `learners_as_of`; `client` only if public.        |
-| `experiences`, `projects`, `certifications` | Shown on `/about`.                                                           |
+| `mentoring`      | Mentoring/training joined through a Dicoding open call, plus guest lectures elsewhere: `title`, `role` (mentor \| trainer \| lecturer), optional `org`, `start` (YYYY-MM or YYYY), optional `end`, `teams`, `sessions`, `rating`, `link`. Shown on /teaching. |
+| `experiences`, `projects`, `certifications` | Shown on `/about`. Certifications need `issued: YYYY-MM` (sorted newest first); `icon` is optional. |
 
 Site copy (headline, status line, email, social links, community role cards) is in `src/config/site.ts`.
 
