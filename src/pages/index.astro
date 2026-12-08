@@ -43,9 +43,14 @@ const experiences = (await getCollection("experiences"))
           {site.badges}
         </p>
         <h1
-          class="font-display text-4xl leading-[1.02] font-bold tracking-tighter sm:text-5xl lg:text-[64px]"
+          class="font-display text-4xl leading-[1.02] font-bold tracking-tighter text-balance sm:text-5xl lg:text-[64px]"
         >
-          {site.headline}
+          {
+            // Keep hyphenated words (e.g. "full-stack") on one line.
+            site.headline.split(/(\S+-\S+)/).map((part) =>
+              /\S+-\S+/.test(part) ? <span class="whitespace-nowrap">{part}</span> : part,
+            )
+          }
         </h1>
         <p class="mt-5 flex items-center gap-2.5 text-base text-[#d4d6db]">
           <span class="size-2 rounded-full bg-[#4ade80]" aria-hidden="true"></span>
@@ -66,7 +71,7 @@ const experiences = (await getCollection("experiences"))
   </section>
 
   <section class="container-page pt-22">
-    <SectionHeader title="Recent stages" href="/talks" linkLabel="All talks" />
+    <SectionHeader title="Recent talks" href="/talks" linkLabel="All talks" />
     <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
       {talks.map((t) => <TalkCard talk={t} />)}
     </div>

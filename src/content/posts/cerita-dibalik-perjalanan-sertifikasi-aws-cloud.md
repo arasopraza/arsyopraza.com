@@ -1,6 +1,6 @@
 ---
 title: "Cerita dibalik perjalanan sertifikasi AWS Cloud"
-description: "Dapatkan panduan lengkap dan strategi sukses untuk meraih sertifikasi AWS. Artikel ini membantu memahami langkah-langkah, persiapan, dan tips terbaik untuk menaklukkan ujian sertifikasi AWS."
+description: "Pengalaman mengambil AWS Certified Cloud Practitioner: persiapan, materi belajar dari AWS Skill Builder, dan cerita di hari ujian."
 date: 2024-07-14T00:00:00Z
 categories: ["Tech"]
 authors: ["Arsy Opraza"]

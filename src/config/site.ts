@@ -7,7 +7,7 @@ export const site = {
   description:
     "Arsy Opraza Akma: software engineer, speaker and educator teaching developers cloud, AI and full-stack web.",
   headline:
-    "I build software and teach thousands of developers cloud, AI and full-stack web.",
+    "I build software and teach hundreds of thousands of developers cloud, AI and full-stack web.",
   // One line under the headline: current role only.
   status: "Lead Curriculum Developer at Dicoding",
   badges: "AWS Community Builder · AWS User Group Leader",
@@ -33,7 +33,7 @@ export const communityRoles: {
     title: "AWS Community Builder",
     since: 2025,
     detail:
-      "Part of AWS's global program for technical builders who share knowledge and connect with AWS product teams, AWS Heroes and the community.",
+      "AWS program for people who share technical knowledge with the community, with direct access to AWS product teams.",
   },
   {
     title: "AWS User Group Leader",

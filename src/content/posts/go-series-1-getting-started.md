@@ -1,6 +1,6 @@
 ---
 title: "Go Series #1 - Getting Started"
-description: "Series ini merupakan catatan pribadi yang dapat dibagikan melalui tulisan selama belajar Go Language. Semoga series Go ini bermanfaat untuk pembaca"
+description: "Bagian pertama catatan belajar Go: inisialisasi proyek, menjalankan dan meng-compile program, sampai Hello World."
 date: 2024-02-16T00:00:00Z
 pubDate: 2024-03-31T00:00:00Z
 image: "/images/posts/go-logo.webp"
