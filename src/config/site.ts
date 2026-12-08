@@ -28,7 +28,12 @@ export const communityRoles: {
   since?: number;
   detail?: string;
 }[] = [
-  { title: "AWS Community Builder", since: 2025 },
+  {
+    title: "AWS Community Builder",
+    since: 2025,
+    detail:
+      "Part of AWS's global program for technical builders who share knowledge and connect with AWS product teams, AWS Heroes and the community.",
+  },
   {
     title: "AWS User Group Leader",
     detail: "Lead of AWS User Group Bandung · 670+ members on Meetup",
