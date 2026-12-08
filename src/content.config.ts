@@ -89,8 +89,10 @@ const certifications = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/certifications" }),
   schema: z.object({
     title: z.string().max(100),
-    icon: z.string(),
+    icon: z.string().optional(),
     organization: z.string().max(100).optional(),
+    // Issue month as YYYY-MM; certifications are sorted newest first.
+    issued: z.string().regex(/^\d{4}-\d{2}$/),
     credential_url: z.url().optional(),
   }),
 });

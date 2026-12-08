@@ -8,7 +8,16 @@ const experiences = (await getCollection("experiences")).sort((a, b) => a.data.o
 const projects = (await getCollection("projects")).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured),
 );
-const certifications = await getCollection("certifications");
+const certifications = (await getCollection("certifications")).sort(
+  (a, b) =>
+    b.data.issued.localeCompare(a.data.issued) || a.data.title.localeCompare(b.data.title),
+);
+const issuedLabel = (ym: string) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 ---
 
 <Base title="About" description="Experience, projects and certifications of Arsy Opraza Akma.">
@@ -75,9 +84,19 @@ const certifications = await getCollection("certifications");
               href={c.data.credential_url}
               class="flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface p-6 text-center no-underline"
             >
-              <img src={c.data.icon} alt="" loading="lazy" class="size-24 object-contain" />
+              {c.data.icon ? (
+                <img src={c.data.icon} alt="" loading="lazy" class="size-24 object-contain" />
+              ) : (
+                <div class="flex size-24 items-center justify-center rounded-full bg-chip text-muted" aria-hidden="true">
+                  <svg class="size-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="9" r="6" />
+                    <path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5" />
+                  </svg>
+                </div>
+              )}
               <span class="font-semibold">{c.data.title}</span>
               {c.data.organization && <span class="text-sm text-muted">{c.data.organization}</span>}
+              <span class="text-xs text-muted">Issued {issuedLabel(c.data.issued)}</span>
             </Tag>
           );
         })

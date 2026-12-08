@@ -11,7 +11,7 @@ export const site = {
   // One line under the headline: current role only.
   status: "Lead Curriculum Developer at Dicoding",
   badges: "AWS Community Builder · AWS User Group Leader",
-  email: "talkwith@arsyopraza.com",
+  email: "work@arsyopraza.dev",
   social: {
     linkedin: "https://www.linkedin.com/in/arasopraza/",
     github: "https://github.com/arasopraza",
@@ -28,7 +28,7 @@ export const communityRoles: {
   since?: number;
   detail?: string;
 }[] = [
-  { title: "AWS Community Builder" },
+  { title: "AWS Community Builder", since: 2025 },
   {
     title: "AWS User Group Leader",
     detail: "Lead of AWS User Group Bandung · 670+ members on Meetup",

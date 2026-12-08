@@ -22,7 +22,7 @@ Everything lives in `src/content/` as markdown; schemas are in `src/content.conf
 | `talks`          | `image` = event poster, optional `photo` = stage photo (preferred on cards), optional `talk_title`.     |
 | `community`      | Meetups and events: `type`, `role`, `city`, optional `attendees`, `link`.                      |
 | `teaching`       | Classes and trainings built at Dicoding: `learners` + `learners_as_of`; `client` only if public.        |
-| `experiences`, `projects`, `certifications` | Shown on `/about`.                                                           |
+| `experiences`, `projects`, `certifications` | Shown on `/about`. Certifications need `issued: YYYY-MM` (sorted newest first); `icon` is optional. |
 
 Site copy (headline, status line, email, social links, community role cards) is in `src/config/site.ts`.
 
