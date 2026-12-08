@@ -3,7 +3,7 @@
 export const site = {
   name: "Arsy Opraza Akma",
   shortName: "arsy",
-  url: "https://arsyopraza.com",
+  url: "https://arsyopraza.dev",
   description:
     "Arsy Opraza Akma: software engineer, speaker and educator teaching developers cloud, AI and full-stack web.",
   headline:
@@ -11,7 +11,7 @@ export const site = {
   // One line under the headline: current role only.
   status: "Lead Curriculum Developer at Dicoding",
   badges: "AWS Community Builder · AWS User Group Leader",
-  email: "work@arsyopraza.dev",
+  email: "workwith@arsyopraza.dev",
   social: {
     linkedin: "https://www.linkedin.com/in/arasopraza/",
     github: "https://github.com/arasopraza",

@@ -1,0 +1,64 @@
+import type { APIRoute } from "astro";
+import { getCollection } from "astro:content";
+import { communityRoles, site } from "@/config/site";
+import { formatStat, getCommunity, getTalks, getTeaching, getWriting, monthYear, talkHeading } from "@/lib/content";
+
+// Plain-text summary for AI assistants and crawlers (https://llmstxt.org).
+// Built from the same content as the site, so it stays in sync.
+export const GET: APIRoute = async () => {
+  const [talks, community, { classes }, writing, certs] = await Promise.all([
+    getTalks(),
+    getCommunity(),
+    getTeaching(),
+    getWriting(),
+    getCollection("certifications"),
+  ]);
+  const learners = classes.reduce((s, c) => s + (c.data.learners ?? 0), 0);
+  const abs = (path: string) => new URL(path, site.url).toString();
+
+  const lines = [
+    `# ${site.name}`,
+    "",
+    `> ${site.description} ${site.status}. ${communityRoles.map((r) => r.title).join(" and ")}.`,
+    "",
+    `Contact: ${site.email}. LinkedIn: ${site.social.linkedin}`,
+    "",
+    "## Pages",
+    "",
+    `- [Talks and speaker kit](${abs("/talks")}): ${talks.length} conference and meetup talks, speaker bio and topics`,
+    `- [Community](${abs("/community")}): AWS User Group Bandung meetups and events organized`,
+    `- [Teaching](${abs("/teaching")}): Dicoding classes (${formatStat(learners, true)} enrolled learners), trainings, mentoring and guest lectures`,
+    `- [About](${abs("/about")}): experience, projects and certifications`,
+    `- [Blog](${abs("/blog")}): writing on software engineering, cloud and AI (English and Indonesian)`,
+    "",
+    "## Talks",
+    "",
+    ...talks.map(
+      (t) => `- [${talkHeading(t)}](${abs(`/talks/${t.id}`)}): ${t.data.event_name}, ${monthYear(t.data.date)}`,
+    ),
+    "",
+    "## Dicoding classes",
+    "",
+    ...classes.map(
+      (c) =>
+        `- [${c.data.title}](${c.data.url ?? abs("/teaching")}): ${c.data.role}, ${(c.data.learners ?? 0).toLocaleString("en-US")} learners`,
+    ),
+    "",
+    "## Community events organized",
+    "",
+    ...community.map(
+      (e) => `- [${e.data.title}](${e.data.link ?? abs("/community")}): ${e.data.city}, ${monthYear(e.data.date)}`,
+    ),
+    "",
+    "## Writing",
+    "",
+    ...writing.map((w) => `- [${w.title}](${w.external ? w.href : abs(w.href)}): ${monthYear(w.date)}, ${w.lang}`),
+    "",
+    "## Certifications",
+    "",
+    ...certs.map((c) => `- ${c.data.title}${c.data.organization ? ` (${c.data.organization})` : ""}`),
+    "",
+  ];
+
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+};

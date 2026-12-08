@@ -1,4 +1,4 @@
-# arsyopraza.com
+# arsyopraza.dev
 
 Personal site of Arsy Opraza Akma. Built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/), deployed on Cloudflare Pages.
 
@@ -29,3 +29,13 @@ Everything lives in `src/content/` as markdown; schemas are in `src/content.conf
 Site copy (headline, status line, email, social links, community role cards) is in `src/config/site.ts`.
 
 Sections with no data yet stay hidden: the Teaching nav item and homepage section appear once `src/content/teaching/` has entries, and stats with a value of 0 are not shown.
+
+## SEO and AI discoverability
+
+Generated at build time from the content collections, so nothing needs manual updates:
+
+- `/sitemap.xml` (`src/pages/sitemap.xml.ts`), referenced from `public/robots.txt`
+- `/llms.txt` (`src/pages/llms.txt.ts`): plain-text site summary for AI assistants
+- JSON-LD in `src/lib/schema.ts`: `Person` + `WebSite` on the homepage, `ProfilePage` on `/about`, `BlogPosting` on posts
+
+Canonical URLs drop `.html` to match how Cloudflare Pages serves pages. Check that Cloudflare's "Block AI bots" / AI Crawl Control setting isn't blocking AI search crawlers.
