@@ -79,3 +79,37 @@ export const communityTypeLabel: Record<string, string> = {
   "community-day": "Community Day",
   other: "Event",
 };
+
+export type WritingItem = {
+  title: string;
+  date: Date;
+  lang: "en" | "id";
+  href: string;
+  description?: string;
+  external: boolean;
+};
+
+// Local posts and Medium posts in one list, newest first. A Medium post
+// with the same title as a local post is skipped (the local copy wins).
+export async function getWriting(): Promise<WritingItem[]> {
+  const [posts, medium] = await Promise.all([getPosts(), getCollection("medium")]);
+  const local: WritingItem[] = posts.map((p) => ({
+    title: p.data.title,
+    date: p.data.date,
+    lang: p.data.lang,
+    href: `/blog/${p.id}`,
+    description: p.data.description,
+    external: false,
+  }));
+  const titles = new Set(local.map((p) => p.title.toLowerCase()));
+  const external: WritingItem[] = medium
+    .filter((m) => !titles.has(m.data.title.toLowerCase()))
+    .map((m) => ({
+      title: m.data.title,
+      date: m.data.date,
+      lang: m.data.lang,
+      href: m.data.url,
+      external: true,
+    }));
+  return [...local, ...external].sort((a, b) => b.date.getTime() - a.date.getTime());
+}

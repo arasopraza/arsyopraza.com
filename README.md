@@ -19,6 +19,7 @@ Everything lives in `src/content/` as markdown; schemas are in `src/content.conf
 | Collection       | Notes                                                                                                   |
 | ---------------- | ------------------------------------------------------------------------------------------------------- |
 | `posts`          | Blog posts. `lang: en \| id` shows as a badge.                                                           |
+| `medium`         | Posts on Medium: `title`, `date`, `url`, `lang`. Listed with local posts on /blog and the homepage, linking out. A Medium post with the same title as a local post is skipped. |
 | `talks`          | `image` = event poster, optional `photo` = stage photo (preferred on cards), optional `talk_title`.     |
 | `community`      | Meetups and events: `type`, `role`, `city`, optional `attendees`, `link`.                      |
 | `teaching`       | Classes and trainings built at Dicoding: `learners` + `learners_as_of`; `client` only if public.        |

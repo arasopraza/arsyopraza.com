@@ -1,0 +1,37 @@
+---
+import { monthYear, type WritingItem } from "@/lib/content";
+
+interface Props {
+  item: WritingItem;
+  showDescription?: boolean;
+}
+const { item, showDescription = false } = Astro.props;
+---
+
+<a
+  href={item.href}
+  class="group flex flex-wrap items-start gap-x-6 gap-y-2 border-b border-line py-5 no-underline"
+>
+  <span class="flex-[0_0_110px] pt-1 text-sm text-muted">{monthYear(item.date)}</span>
+  <span class="min-w-0 flex-[1_1_400px]">
+    <span class="block font-display text-xl font-medium group-hover:underline">{item.title}</span>
+    {
+      showDescription && item.description && (
+        <span class="mt-1.5 block leading-relaxed text-muted">{item.description}</span>
+      )
+    }
+  </span>
+  <span class="flex items-center gap-3 pt-1">
+    <span
+      class="rounded-md border border-line px-2 py-0.5 text-xs font-bold text-muted uppercase"
+      title={item.lang === "id" ? "Bahasa Indonesia" : "English"}>{item.lang}</span
+    >
+    {
+      item.external && (
+        <span class="text-sm font-semibold text-accent-fg">
+          Medium ↗<span class="sr-only"> (opens medium.com)</span>
+        </span>
+      )
+    }
+  </span>
+</a>

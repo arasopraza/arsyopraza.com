@@ -14,8 +14,8 @@
   --border: #e4e4e7;
   --placeholder: #eeeeec;
   --chip: #f1f1ef;
-  --accent: #7dd3fc;
-  --accent-text: #0369a1;
+  --accent: #a3e635;
+  --accent-text: #4d7c0f;
   --on-accent: #0e1116;
   color-scheme: light;
 }
@@ -28,7 +28,7 @@
   --border: #262c36;
   --placeholder: #1f252e;
   --chip: #262c36;
-  --accent-text: #7dd3fc;
+  --accent-text: #a3e635;
   color-scheme: dark;
 }
 

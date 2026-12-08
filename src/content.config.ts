@@ -14,6 +14,17 @@ const posts = defineCollection({
   }),
 });
 
+// Posts published on Medium; listed alongside local posts and linked out.
+const medium = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/medium" }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    url: z.url(),
+    lang: z.enum(["en", "id"]),
+  }),
+});
+
 const talks = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/talks" }),
   schema: z.object({
@@ -101,6 +112,7 @@ const certifications = defineCollection({
 
 export const collections = {
   posts,
+  medium,
   talks,
   community,
   teaching,

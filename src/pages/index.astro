@@ -9,12 +9,13 @@ import CommunityRow from "@/components/CommunityRow.astro";
 import ClassCard from "@/components/ClassCard.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import { communityRoles, site } from "@/config/site";
-import { getCommunity, getPosts, getTalks, getTeaching, monthYear } from "@/lib/content";
+import WritingRow from "@/components/WritingRow.astro";
+import { getCommunity, getTalks, getTeaching, getWriting } from "@/lib/content";
 
 const talks = (await getTalks()).slice(0, 3);
 const community = (await getCommunity()).slice(0, 4);
 const { classes } = await getTeaching();
-const posts = (await getPosts()).slice(0, 3);
+const writing = (await getWriting()).slice(0, 4);
 ---
 
 <Base>
@@ -117,22 +118,7 @@ const posts = (await getPosts()).slice(0, 3);
   <section class="container-page pt-22">
     <SectionHeader title="Writing" href="/blog" linkLabel="All posts" />
     <div class="flex flex-col border-t border-line">
-      {
-        posts.map((p) => (
-          <a
-            href={`/blog/${p.id}`}
-            class="group flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-5 no-underline"
-          >
-            <span class="flex-[0_0_110px] text-sm text-muted">{monthYear(p.data.date)}</span>
-            <span class="min-w-0 flex-[1_1_400px] font-display text-xl font-medium group-hover:underline">
-              {p.data.title}
-            </span>
-            <span class="rounded-md border border-line px-2 py-0.5 text-xs font-bold text-muted uppercase">
-              {p.data.lang}
-            </span>
-          </a>
-        ))
-      }
+      {writing.map((w) => <WritingRow item={w} />)}
     </div>
   </section>
 

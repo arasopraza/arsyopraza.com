@@ -16,6 +16,7 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/arasopraza/",
     github: "https://github.com/arasopraza",
     youtube: "https://www.youtube.com/@arasopraza",
+    medium: "https://medium.com/@arasopraza",
     twitter: "https://twitter.com/arsyopraza",
     tiktok: "https://www.tiktok.com/@arasopraza",
   },
