@@ -1,0 +1,15 @@
+// Cloudflare Workers static-assets config for arsyopraza.dev.
+// "name" must match the Worker in the dashboard, or deploys create a new Worker.
+{
+  "name": "arsyopraza-dev",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs show the custom 404 page.
+    "not_found_handling": "404-page",
+    // Serve talks.html at /talks, matching the canonical URLs.
+    "html_handling": "auto-trailing-slash"
+  },
+  // Required by `wrangler preview`, which Workers Builds runs for non-production branches.
+  "previews": {}
+}
