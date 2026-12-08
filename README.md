@@ -23,7 +23,7 @@ Everything lives in `src/content/` as markdown; schemas are in `src/content.conf
 | `talks`          | `image` = event poster, optional `photo` = stage photo (preferred on cards), optional `talk_title`.     |
 | `community`      | Meetups and events: `type`, `role`, `city`, optional `attendees`, `link`.                      |
 | `teaching`       | Classes and trainings built at Dicoding: `learners` + `learners_as_of`; `client` only if public.        |
-| `mentoring`      | Dicoding programs joined as a mentor (open call for advisors): `title`, `start`/`end` (YYYY-MM), `teams`, optional `sessions`, `rating`, `link`. Shown on /teaching. |
+| `mentoring`      | Mentoring/training joined through a Dicoding open call, plus guest lectures elsewhere: `title`, `role` (mentor \| trainer \| lecturer), optional `org`, `start` (YYYY-MM or YYYY), optional `end`, `teams`, `sessions`, `rating`, `link`. Shown on /teaching. |
 | `experiences`, `projects`, `certifications` | Shown on `/about`. Certifications need `issued: YYYY-MM` (sorted newest first); `icon` is optional. |
 
 Site copy (headline, status line, email, social links, community role cards) is in `src/config/site.ts`.

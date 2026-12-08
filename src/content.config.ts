@@ -63,8 +63,12 @@ const teaching = defineCollection({
     role: z.string().max(80),
     org: z.literal("Dicoding"),
     url: z.url().optional(),
-    learners: z.number().int().nonnegative(),
-    learners_as_of: z.coerce.date(),
+    // Enrolled learners (classes, required) or participants (trainings, optional).
+    learners: z.number().int().nonnegative().optional(),
+    learners_as_of: z.coerce.date().optional(),
+    // Exact date for one-off trainings.
+    date: z.coerce.date().optional(),
+    description: z.string().max(200).optional(),
     // Trainings only, and only when the client has been publicly announced.
     client: z.string().max(80).optional(),
     format: z.string().max(60).optional(),
@@ -72,17 +76,25 @@ const teaching = defineCollection({
     // Class rating out of 5, as shown on the Dicoding class page.
     rating: z.number().min(0).max(5).optional(),
     logo: z.string().optional(),
-  }),
+  })
+    .refine((d) => d.kind !== "class" || (d.learners !== undefined && d.learners_as_of !== undefined), {
+      message: "Classes need `learners` and `learners_as_of`.",
+    }),
 });
 
-// Dicoding programs joined as a mentor through the open call for advisors.
+// Mentoring and training joined through an open call at Dicoding (not part
+// of the Dicoding job role), plus guest lectures elsewhere (role: lecturer).
 const mentoring = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/mentoring" }),
   schema: z.object({
     title: z.string().max(120),
-    start: z.string().regex(/^\d{4}-\d{2}$/),
+    role: z.enum(["mentor", "trainer", "lecturer"]).default("mentor"),
+    // Host organisation when it is not Dicoding (e.g. a university for guest lectures).
+    org: z.string().max(100).optional(),
+    // YYYY-MM, or just YYYY when the month is unknown.
+    start: z.string().regex(/^\d{4}(-\d{2})?$/),
     end: z.string().regex(/^\d{4}-\d{2}$/).optional(),
-    teams: z.number().int().positive(),
+    teams: z.number().int().positive().optional(),
     sessions: z.number().int().positive().optional(),
     // Mentor rating out of 5.
     rating: z.number().min(0).max(5).optional(),
@@ -96,7 +108,7 @@ const experiences = defineCollection({
     title: z.string().max(100),
     company: z.string().max(100),
     duration: z.string().max(50),
-    icon: z.string(),
+    icon: z.string().optional(),
     description: z.string().max(1000).optional(),
     order: z.number().int().min(1),
   }),

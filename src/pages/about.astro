@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import ContactBand from "@/components/ContactBand.astro";
+import OrgLogo from "@/components/OrgLogo.astro";
 
 const experiences = (await getCollection("experiences")).sort((a, b) => a.data.order - b.data.order);
 const projects = (await getCollection("projects")).sort(
@@ -37,7 +38,7 @@ const issuedLabel = (ym: string) =>
           <li class="relative pb-8 last:pb-0">
             <span class="absolute top-2 -left-[31px] size-3 rounded-full bg-accent" aria-hidden="true" />
             <div class="flex items-start gap-4">
-              <img src={e.data.icon} alt="" loading="lazy" class="size-12 flex-none rounded-xl bg-white object-contain" />
+              <OrgLogo src={e.data.icon} name={e.data.company} />
               <div class="min-w-0">
                 <h3 class="font-display text-xl font-bold">{e.data.title}</h3>
                 <p class="text-sm text-muted">

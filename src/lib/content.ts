@@ -22,10 +22,14 @@ export async function getTeaching() {
     // Classes: most learners first. Trainings: newest first.
     classes: all
       .filter((t) => t.data.kind === "class")
-      .sort((a, b) => b.data.learners - a.data.learners),
+      .sort((a, b) => (b.data.learners ?? 0) - (a.data.learners ?? 0)),
     trainings: all
       .filter((t) => t.data.kind === "training")
-      .sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0)),
+      .sort(
+        (a, b) =>
+          (b.data.date?.getTime() ?? Date.UTC(b.data.year ?? 0, 0)) -
+          (a.data.date?.getTime() ?? Date.UTC(a.data.year ?? 0, 0)),
+      ),
   };
 }
 
@@ -38,7 +42,7 @@ export async function getStats() {
   ]);
   const learners = teaching
     .filter((t) => t.data.kind === "class")
-    .reduce((sum, t) => sum + t.data.learners, 0);
+    .reduce((sum, t) => sum + (t.data.learners ?? 0), 0);
   const meetups = community.filter((c) => c.data.type === "meetup").length;
   // Stats with a zero value are hidden until their data exists.
   return [
@@ -121,8 +125,9 @@ const ymLabel = (ym: string, withYear = true) =>
     timeZone: "UTC",
   });
 
-// "Nov–Dec 2025", "Dec 2025–Jan 2026" or "Apr 2026".
+// "Nov–Dec 2025", "Dec 2025–Jan 2026", "Apr 2026" or just "2026".
 export function periodLabel(start: string, end?: string) {
+  if (/^\d{4}$/.test(start)) return start;
   if (!end || end === start) return ymLabel(start);
   const sameYear = start.slice(0, 4) === end.slice(0, 4);
   return `${ymLabel(start, !sameYear)}–${ymLabel(end)}`;

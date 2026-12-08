@@ -2,15 +2,19 @@
 import Base from "@/layouts/Base.astro";
 import ClassCard from "@/components/ClassCard.astro";
 import ContactBand from "@/components/ContactBand.astro";
-import { formatStat, getMentoring, getTeaching, periodLabel } from "@/lib/content";
+import ProgramRow from "@/components/ProgramRow.astro";
+import { formatStat, fullDate, getMentoring, getTeaching } from "@/lib/content";
 
 const { classes, trainings } = await getTeaching();
 const mentoring = await getMentoring();
-const learners = classes.reduce((s, c) => s + c.data.learners, 0);
+const mentorPrograms = mentoring.filter((m) => m.data.role === "mentor");
+const trainerPrograms = mentoring.filter((m) => m.data.role === "trainer");
+const lectures = mentoring.filter((m) => m.data.role === "lecturer");
+const learners = classes.reduce((s, c) => s + (c.data.learners ?? 0), 0);
 const stats = [
   { value: formatStat(classes.length), label: "Classes", show: classes.length > 0 },
   { value: formatStat(learners, true), label: "Learners enrolled", show: learners > 0 },
-  { value: formatStat(trainings.length), label: "Trainings delivered", show: trainings.length > 0 },
+  { value: formatStat(trainings.length), label: trainings.length === 1 ? "Training delivered" : "Trainings delivered", show: trainings.length > 0 },
 ].filter((s) => s.show);
 ---
 
@@ -67,23 +71,28 @@ const stats = [
   {
     trainings.length > 0 && (
       <section class="container-page pt-18">
-        <h2 class="h-section mb-5">Trainings delivered</h2>
+        <h2 class="h-section mb-5">Trainings at Dicoding</h2>
         <div class="flex flex-col border-t border-line">
           {trainings.map((t) => {
             const d = t.data;
             return (
               <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-5">
-                <span class="flex-[0_0_70px] text-sm text-muted">{d.year}</span>
+                <span class="flex-[0_0_110px] text-sm text-muted">
+                  {d.date ? fullDate(d.date) : d.year}
+                </span>
                 <span class="min-w-0 flex-[1_1_360px]">
                   <span class="block font-display text-[19px] font-medium">{d.title}</span>
+                  {d.description && <span class="mt-1 block text-[15px]">{d.description}</span>}
                   <span class="mt-1 block text-sm text-muted">
                     {d.client ?? "Private client"} · delivered as trainer at {d.org}
                   </span>
                 </span>
                 {d.format && <span class="flex-[0_0_160px] text-sm text-muted">{d.format}</span>}
-                <span class="flex-[0_0_140px] text-sm font-semibold sm:text-right">
-                  {d.learners.toLocaleString("en-US")} participants
-                </span>
+                {d.learners !== undefined && (
+                  <span class="flex-[0_0_140px] text-sm font-semibold sm:text-right">
+                    {d.learners.toLocaleString("en-US")} participants
+                  </span>
+                )}
               </div>
             );
           })}
@@ -95,43 +104,38 @@ const stats = [
   {
     mentoring.length > 0 && (
       <section class="container-page pt-18">
-        <h2 class="h-section">Mentoring</h2>
-        <p class="mt-2 mb-5 text-muted">
-          Dicoding programs I joined as a mentor through the open call for advisors.
+        <h2 class="h-section">Programs I joined</h2>
+        <p class="mt-2 text-muted">
+          Dicoding programs I joined as a mentor or trainer through an open call, outside my regular role.
         </p>
+        {[
+          { heading: "Mentoring", items: mentorPrograms },
+          { heading: "Training", items: trainerPrograms },
+        ]
+          .filter((g) => g.items.length > 0)
+          .map((g) => (
+            <div class="mt-8">
+              <h3 class="mb-3 font-display text-xl font-bold">{g.heading}</h3>
+              <ul class="flex flex-col border-t border-line">
+                {g.items.map((m) => (
+                  <ProgramRow item={m} />
+                ))}
+              </ul>
+            </div>
+          ))}
+      </section>
+    )
+  }
+
+  {
+    lectures.length > 0 && (
+      <section class="container-page pt-18">
+        <h2 class="h-section">Guest Lecturing</h2>
+        <p class="mt-2 mb-5 text-muted">Courses I taught as a guest lecturer at universities.</p>
         <ul class="flex flex-col border-t border-line">
-          {mentoring.map((m) => {
-            const d = m.data;
-            const Tag = d.link ? "a" : "div";
-            return (
-              <li>
-                <Tag
-                  href={d.link}
-                  class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-5 no-underline"
-                >
-                  <span class="flex-[0_0_150px] text-sm text-muted">{periodLabel(d.start, d.end)}</span>
-                  <span class="min-w-0 flex-[1_1_320px]">
-                    <span class="block font-display text-[19px] font-medium">{d.title}</span>
-                    <span class="mt-1 block text-sm text-muted">
-                      {[
-                        "Mentor",
-                        `${d.teams} ${d.teams === 1 ? "team" : "teams"}`,
-                        d.sessions && `${d.sessions} ${d.sessions === 1 ? "session" : "sessions"}`,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </span>
-                  </span>
-                  {d.rating !== undefined && (
-                    <span class="flex-none text-sm font-semibold">
-                      <span aria-hidden="true">★</span> {d.rating.toFixed(2)}
-                      <span class="font-normal text-muted">{" mentor rating"}</span>
-                    </span>
-                  )}
-                </Tag>
-              </li>
-            );
-          })}
+          {lectures.map((m) => (
+            <ProgramRow item={m} />
+          ))}
         </ul>
       </section>
     )

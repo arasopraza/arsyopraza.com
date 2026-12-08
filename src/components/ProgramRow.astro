@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { periodLabel } from "@/lib/content";
+
+interface Props {
+  item: CollectionEntry<"mentoring">;
+}
+const { item } = Astro.props;
+const d = item.data;
+const Tag = d.link ? "a" : "div";
+const meta = [
+  d.org,
+  d.teams && `${d.teams} ${d.teams === 1 ? "team" : "teams"}`,
+  d.sessions && `${d.sessions} ${d.sessions === 1 ? "session" : "sessions"}`,
+]
+  .filter(Boolean)
+  .join(" · ");
+---
+
+<li>
+  <Tag
+    href={d.link}
+    class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-5 no-underline"
+  >
+    <span class="flex-[0_0_150px] text-sm text-muted">{periodLabel(d.start, d.end)}</span>
+    <span class="min-w-0 flex-[1_1_320px]">
+      <span class="block font-display text-[19px] font-medium">{d.title}</span>
+      {meta && <span class="mt-1 block text-sm text-muted">{meta}</span>}
+    </span>
+    {
+      d.rating !== undefined && (
+        <span class="flex-none text-sm font-semibold">
+          <span aria-hidden="true">★</span> {d.rating.toFixed(2)}
+          <span class="font-normal text-muted">{` ${d.role} rating`}</span>
+        </span>
+      )
+    }
+  </Tag>
+</li>

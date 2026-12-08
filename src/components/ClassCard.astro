@@ -22,7 +22,7 @@ const Tag = d.url ? "a" : "div";
     </span>
     <span class="mt-2.5 flex flex-wrap justify-between gap-2 text-sm">
       <span>
-        <strong>{d.learners.toLocaleString("en-US")}</strong>{" "}
+        <strong>{(d.learners ?? 0).toLocaleString("en-US")}</strong>{" "}
         <span class="text-muted">learners</span>
         {d.rating && (
           <span class="text-muted">
@@ -30,7 +30,7 @@ const Tag = d.url ? "a" : "div";
             <span class="sr-only">out of 5</span>
           </span>
         )}
-        <span class="text-muted">{` · as of ${monthYear(d.learners_as_of)}`}</span>
+        <span class="text-muted">{d.learners_as_of && ` · as of ${monthYear(d.learners_as_of)}`}</span>
       </span>
       {d.url && <span class="font-semibold text-accent-fg">View on Dicoding ↗</span>}
     </span>
