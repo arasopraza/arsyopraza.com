@@ -1,5 +1,27 @@
 ---
 import { site } from "@/config/site";
+
+// Three wordings for the contact band; each page picks one.
+const variants = {
+  together: {
+    title: "Let's build something together.",
+    body: "Speaking, workshops, community events, content collaborations or engineering roles. Email is the fastest way to reach me.",
+  },
+  talk: {
+    title: "Have something in mind? Let's talk.",
+    body: "Whether it's a talk, a workshop, a community event, a content collab or a role on your team, I'm happy to hear about it.",
+  },
+  collab: {
+    title: "Open to collaborations.",
+    body: "Speaking, training, community partnerships, technical content and engineering work. Email is the fastest way to reach me.",
+  },
+};
+
+interface Props {
+  variant?: keyof typeof variants;
+}
+const { variant = "together" } = Astro.props;
+const copy = variants[variant];
 ---
 
 <section id="contact" class="container-page scroll-mt-8 pt-22">
@@ -8,9 +30,9 @@ import { site } from "@/config/site";
   >
     <div class="min-w-0 flex-[1_1_440px]">
       <h2 class="font-display text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
-        Bring me to your stage or your team.
+        {copy.title}
       </h2>
-      <p class="mt-3 text-[17px]">Talks, workshops and engineering roles. Email is the fastest way to reach me.</p>
+      <p class="mt-3 text-[17px]">{copy.body}</p>
     </div>
     <div class="flex flex-wrap gap-3">
       <a href={`mailto:${site.email}`} class="btn bg-on-accent text-white hover:opacity-90">
