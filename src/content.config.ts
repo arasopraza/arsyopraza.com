@@ -75,6 +75,21 @@ const teaching = defineCollection({
   }),
 });
 
+// Dicoding programs joined as a mentor through the open call for advisors.
+const mentoring = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/mentoring" }),
+  schema: z.object({
+    title: z.string().max(120),
+    start: z.string().regex(/^\d{4}-\d{2}$/),
+    end: z.string().regex(/^\d{4}-\d{2}$/).optional(),
+    teams: z.number().int().positive(),
+    sessions: z.number().int().positive().optional(),
+    // Mentor rating out of 5.
+    rating: z.number().min(0).max(5).optional(),
+    link: z.url().optional(),
+  }),
+});
+
 const experiences = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/experiences" }),
   schema: z.object({
@@ -116,6 +131,7 @@ export const collections = {
   talks,
   community,
   teaching,
+  mentoring,
   experiences,
   projects,
   certifications,

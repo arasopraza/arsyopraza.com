@@ -113,3 +113,23 @@ export async function getWriting(): Promise<WritingItem[]> {
     }));
   return [...local, ...external].sort((a, b) => b.date.getTime() - a.date.getTime());
 }
+
+const ymLabel = (ym: string, withYear = true) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    ...(withYear ? { year: "numeric" } : {}),
+    timeZone: "UTC",
+  });
+
+// "Nov–Dec 2025", "Dec 2025–Jan 2026" or "Apr 2026".
+export function periodLabel(start: string, end?: string) {
+  if (!end || end === start) return ymLabel(start);
+  const sameYear = start.slice(0, 4) === end.slice(0, 4);
+  return `${ymLabel(start, !sameYear)}–${ymLabel(end)}`;
+}
+
+export async function getMentoring() {
+  return (await getCollection("mentoring")).sort((a, b) =>
+    b.data.start.localeCompare(a.data.start),
+  );
+}

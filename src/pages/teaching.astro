@@ -2,9 +2,10 @@
 import Base from "@/layouts/Base.astro";
 import ClassCard from "@/components/ClassCard.astro";
 import ContactBand from "@/components/ContactBand.astro";
-import { formatStat, getTeaching } from "@/lib/content";
+import { formatStat, getMentoring, getTeaching, periodLabel } from "@/lib/content";
 
-const { all, classes, trainings } = await getTeaching();
+const { classes, trainings } = await getTeaching();
+const mentoring = await getMentoring();
 const learners = classes.reduce((s, c) => s + c.data.learners, 0);
 const stats = [
   { value: formatStat(classes.length), label: "Classes", show: classes.length > 0 },
@@ -56,6 +57,9 @@ const stats = [
             <ClassCard item={c} />
           ))}
         </div>
+        <p class="mt-4 text-[13px] text-muted">
+          Learner counts and ratings come from each class page on Dicoding, as of the date shown.
+        </p>
       </section>
     )
   }
@@ -89,10 +93,47 @@ const stats = [
   }
 
   {
-    all.length > 0 && (
-      <p class="container-page mt-7 text-[13px] text-muted">
-        Learner counts come from Dicoding's public class pages and show when each was last checked.
-      </p>
+    mentoring.length > 0 && (
+      <section class="container-page pt-18">
+        <h2 class="h-section">Mentoring</h2>
+        <p class="mt-2 mb-5 text-muted">
+          Dicoding programs I joined as a mentor through the open call for advisors.
+        </p>
+        <ul class="flex flex-col border-t border-line">
+          {mentoring.map((m) => {
+            const d = m.data;
+            const Tag = d.link ? "a" : "div";
+            return (
+              <li>
+                <Tag
+                  href={d.link}
+                  class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-5 no-underline"
+                >
+                  <span class="flex-[0_0_150px] text-sm text-muted">{periodLabel(d.start, d.end)}</span>
+                  <span class="min-w-0 flex-[1_1_320px]">
+                    <span class="block font-display text-[19px] font-medium">{d.title}</span>
+                    <span class="mt-1 block text-sm text-muted">
+                      {[
+                        "Mentor",
+                        `${d.teams} ${d.teams === 1 ? "team" : "teams"}`,
+                        d.sessions && `${d.sessions} ${d.sessions === 1 ? "session" : "sessions"}`,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </span>
+                  </span>
+                  {d.rating !== undefined && (
+                    <span class="flex-none text-sm font-semibold">
+                      <span aria-hidden="true">★</span> {d.rating.toFixed(2)}
+                      <span class="font-normal text-muted">{" mentor rating"}</span>
+                    </span>
+                  )}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     )
   }
 
