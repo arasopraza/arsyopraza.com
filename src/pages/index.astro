@@ -10,12 +10,16 @@ import ClassCard from "@/components/ClassCard.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import { communityRoles, site } from "@/config/site";
 import WritingRow from "@/components/WritingRow.astro";
+import { getCollection } from "astro:content";
 import { getCommunity, getTalks, getTeaching, getWriting } from "@/lib/content";
 
 const talks = (await getTalks()).slice(0, 3);
 const community = (await getCommunity()).slice(0, 4);
 const { classes } = await getTeaching();
 const writing = (await getWriting()).slice(0, 4);
+const experiences = (await getCollection("experiences"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
 ---
 
 <Base>
@@ -114,6 +118,27 @@ const writing = (await getWriting()).slice(0, 4);
       </section>
     )
   }
+
+  <section class="container-page pt-22">
+    <SectionHeader title="Experience" href="/about#experience" linkLabel="Full experience" />
+    <ul class="flex flex-col border-t border-line">
+      {
+        experiences.map((e) => (
+          <li class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-4">
+            <img
+              src={e.data.icon}
+              alt=""
+              loading="lazy"
+              class="size-11 flex-none rounded-xl bg-white object-contain"
+            />
+            <span class="min-w-0 flex-[1_1_280px] font-display text-lg font-medium">{e.data.title}</span>
+            <span class="flex-[0_1_180px] text-[15px] text-muted">{e.data.company}</span>
+            <span class="flex-[0_0_190px] text-sm text-muted sm:text-right">{e.data.duration}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
   <section class="container-page pt-22">
     <SectionHeader title="Writing" href="/blog" linkLabel="All posts" />

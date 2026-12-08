@@ -46,4 +46,5 @@ export const nav = [
   { label: "Community", href: "/community" },
   { label: "Teaching", href: "/teaching", needs: "teaching" as const },
   { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
 ];
