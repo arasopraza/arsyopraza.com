@@ -7,12 +7,29 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  // "article" for blog posts; adds the published time to Open Graph.
+  type?: "website" | "article";
+  published?: Date;
+  noindex?: boolean;
+  // schema.org JSON-LD document for this page.
+  jsonLd?: object;
 }
 
-const { title, description = site.description, image = "/images/badan-ekraf-2025.jpg" } =
-  Astro.props;
+const {
+  title,
+  description = site.description,
+  image = "/images/badan-ekraf-2025.jpg",
+  type = "website",
+  published,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · Engineer, speaker, educator`;
-const canonical = new URL(Astro.url.pathname, site.url);
+// Pages build to *.html files, but Cloudflare Pages serves them without the
+// extension ("/talks", not "/talks.html") and "/" for index, so canonicalize to that.
+const canonicalPath =
+  Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1") || "/";
+const canonical = new URL(canonicalPath, site.url);
 const ogImage = new URL(image, site.url);
 
 const hasTeaching = (await getCollection("teaching")).length > 0;
@@ -29,13 +46,19 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/images/favicon.ico" />
-    <meta property="og:type" content="website" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0e1116" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline>
       (() => {
         let stored = null;

@@ -2,6 +2,8 @@
 import { render } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import { fullDate, getPosts } from "@/lib/content";
+import { site } from "@/config/site";
+import { blogPostingSchema, graph } from "@/lib/schema";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -11,9 +13,19 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
+const jsonLd = graph(
+  blogPostingSchema({ ...d, url: `${site.url}/blog/${post.id}` }),
+);
 ---
 
-<Base title={d.title} description={d.description} image={d.image}>
+<Base
+  title={d.title}
+  description={d.description}
+  image={d.image}
+  type="article"
+  published={d.date}
+  jsonLd={jsonLd}
+>
   <article class="mx-auto w-full max-w-[760px] px-4 pt-14 sm:px-8" lang={d.lang}>
     <a href="/blog" class="text-sm font-semibold text-accent-fg no-underline hover:underline">← All posts</a>
     <p class="mt-6 text-sm text-muted">{fullDate(d.date)}</p>
