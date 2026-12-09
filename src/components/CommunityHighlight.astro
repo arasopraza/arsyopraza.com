@@ -1,0 +1,55 @@
+---
+// Recap card for a flagship community event (community entry with highlight: true).
+import type { CollectionEntry } from "astro:content";
+import { fullDate, isUpcoming, roleLabel } from "@/lib/content";
+
+interface Props {
+  item: CollectionEntry<"community">;
+}
+const d = Astro.props.item.data;
+const upcoming = isUpcoming(d.date);
+const facts = [
+  { value: d.attendees, label: "Attendees" },
+  { value: d.speakers, label: "Speakers" },
+].filter((f) => f.value);
+---
+
+<article class="overflow-hidden rounded-[20px] border border-line bg-surface sm:flex">
+  {
+    d.photo && (
+      <img
+        src={d.photo}
+        alt={`${d.title}, ${d.city}`}
+        loading="lazy"
+        class="aspect-[16/10] w-full object-cover sm:aspect-auto sm:w-[45%]"
+      />
+    )
+  }
+  <div class="flex flex-1 flex-col gap-4 p-8">
+    <div class="flex flex-wrap items-center gap-2 text-[13px] font-semibold">
+      <span class="text-accent-fg">{upcoming ? "Upcoming" : "Recap"}</span>
+      <span class="text-muted">· {fullDate(d.date)} · {d.city} · {roleLabel[d.role]}</span>
+    </div>
+    <h3 class="font-display text-[28px] leading-tight font-bold">{d.title}</h3>
+    {d.recap && <p class="leading-relaxed text-muted">{d.recap}</p>}
+    {
+      facts.length > 0 && (
+        <div class="flex flex-wrap gap-8">
+          {facts.map((f) => (
+            <p>
+              <span class="block font-display text-4xl font-bold">{f.value!.toLocaleString("en-US")}</span>
+              <span class="text-sm text-muted">{f.label}</span>
+            </p>
+          ))}
+        </div>
+      )
+    }
+    {
+      d.link && (
+        <a href={d.link} class="mt-auto text-sm font-semibold text-accent-fg no-underline hover:underline">
+          Event page on Meetup ↗
+        </a>
+      )
+    }
+  </div>
+</article>

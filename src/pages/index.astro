@@ -13,12 +13,14 @@ import { communityRoles, site } from "@/config/site";
 import WritingRow from "@/components/WritingRow.astro";
 import { getCollection } from "astro:content";
 import { graph, personSchema, websiteSchema } from "@/lib/schema";
-import { getCommunity, getTalks, getTeaching, getWriting } from "@/lib/content";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { getCommunity, getProjects, getTalks, getTeaching, getWriting } from "@/lib/content";
 
 const talks = (await getTalks()).slice(0, 3);
 const community = (await getCommunity()).slice(0, 4);
 const { classes } = await getTeaching();
 const writing = (await getWriting()).slice(0, 4);
+const projects = (await getProjects()).filter((p) => p.data.featured);
 const jsonLd = graph(websiteSchema(), await personSchema());
 const experiences = (await getCollection("experiences"))
   .sort((a, b) => a.data.order - b.data.order)
@@ -48,7 +50,7 @@ const experiences = (await getCollection("experiences"))
           class="font-display text-4xl leading-[1.02] font-bold tracking-tighter text-balance sm:text-5xl lg:text-[64px]"
         >
           {
-            // Keep hyphenated words (e.g. "full-stack") on one line.
+            // Keep hyphenated words (e.g. "back-end") on one line.
             site.headline.split(/(\S+-\S+)/).map((part) =>
               /\S+-\S+/.test(part) ? <span class="whitespace-nowrap">{part}</span> : part,
             )
@@ -142,6 +144,19 @@ const experiences = (await getCollection("experiences"))
       }
     </ul>
   </section>
+
+  {
+    projects.length > 0 && (
+      <section class="container-page pt-22">
+        <SectionHeader title="Projects" href="/about#projects" linkLabel="All projects" />
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-6">
+          {projects.map((p) => (
+            <ProjectCard project={p} />
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <section class="container-page pt-22">
     <SectionHeader title="Writing" href="/blog" linkLabel="All posts" />

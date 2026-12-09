@@ -51,7 +51,14 @@ const community = defineCollection({
     role: z.enum(["organizer", "co-organizer", "MC"]),
     city: z.string().max(60),
     attendees: z.number().int().positive().optional(),
+    speakers: z.number().int().positive().optional(),
     link: z.url().optional(),
+    // Flagship event: shown as a recap card at the top of /community.
+    highlight: z.boolean().default(false),
+    // Stage or crowd photo for the recap card (path under /public).
+    photo: z.string().optional(),
+    // One or two sentences on what happened, for the recap card.
+    recap: z.string().max(300).optional(),
   }),
 });
 
@@ -119,8 +126,14 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string().max(100),
     description: z.string().max(500),
-    link: z.url(),
+    // Optional: internal work (e.g. built at Dicoding) has no public link.
+    link: z.url().optional(),
+    // Where it was built, when not a personal project.
+    context: z.string().max(80).optional(),
+    // YYYY-MM or YYYY; projects are sorted newest first.
+    date: z.string().regex(/^\d{4}(-\d{2})?$/).optional(),
     technologies: z.array(z.string().max(50)).max(20).optional(),
+    // Featured projects are shown on the home page.
     featured: z.boolean().default(false),
   }),
 });

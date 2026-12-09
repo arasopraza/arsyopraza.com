@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { yearMonthLabel } from "@/lib/content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+const p = Astro.props.project.data;
+const Tag = p.link ? "a" : "div";
+const meta = [p.context, p.date && yearMonthLabel(p.date)].filter(Boolean).join(" · ");
+---
+
+<Tag
+  href={p.link}
+  class:list={[
+    "flex flex-col gap-3 rounded-2xl border border-line bg-surface p-6 no-underline",
+    p.link && "hover:border-muted",
+  ]}
+>
+  {meta && <span class="text-[13px] font-semibold text-accent-fg">{meta}</span>}
+  <span class="font-display text-xl font-bold">{p.title}{p.link && " ↗"}</span>
+  <span class="leading-relaxed text-muted">{p.description}</span>
+  {
+    p.technologies && (
+      <span class="mt-auto flex flex-wrap gap-2 pt-2">
+        {p.technologies.map((t) => (
+          <span class="rounded-full bg-chip px-2.5 py-1 text-xs font-semibold">{t}</span>
+        ))}
+      </span>
+    )
+  }
+</Tag>
