@@ -11,6 +11,9 @@ export async function getPosts() {
   return (await getCollection("posts", (p) => !p.data.draft)).sort(byDateDesc);
 }
 
+// Build time is "now": a static site re-labels events on the next deploy.
+export const isUpcoming = (d: Date) => d.getTime() + 86_400_000 > Date.now();
+
 export async function getCommunity() {
   return (await getCollection("community")).sort(byDateDesc);
 }
@@ -138,3 +141,16 @@ export async function getMentoring() {
     b.data.start.localeCompare(a.data.start),
   );
 }
+
+// Featured first, then newest first; undated projects go last within each group.
+export async function getProjects() {
+  return (await getCollection("projects")).sort(
+    (a, b) =>
+      Number(b.data.featured) - Number(a.data.featured) ||
+      (b.data.date ?? "").localeCompare(a.data.date ?? ""),
+  );
+}
+
+// "2024-05" -> "May 2024"; "2024" -> "2024".
+export const yearMonthLabel = (ym: string) =>
+  ym.length === 4 ? ym : monthYear(new Date(`${ym}-01T00:00:00Z`));

@@ -1,12 +1,13 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { communityTypeLabel, fullDate, roleLabel } from "@/lib/content";
+import { communityTypeLabel, fullDate, isUpcoming, roleLabel } from "@/lib/content";
 
 interface Props {
   item: CollectionEntry<"community">;
 }
 const { item } = Astro.props;
 const d = item.data;
+const upcoming = isUpcoming(d.date);
 const meta = [communityTypeLabel[d.type], d.city, d.attendees ? `${d.attendees} attendees` : null]
   .filter(Boolean)
   .join(" · ");
@@ -23,6 +24,11 @@ const meta = [communityTypeLabel[d.type], d.city, d.attendees ? `${d.attendees} 
     <div class="text-[17px] font-semibold">{d.title}</div>
     <div class="mt-1 text-sm text-muted">{meta}</div>
   </div>
+  {
+    upcoming && (
+      <span class="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-on-accent">Upcoming</span>
+    )
+  }
   <span class="rounded-full border border-line px-2.5 py-1 text-xs font-semibold text-muted">
     {roleLabel[d.role]}
   </span>

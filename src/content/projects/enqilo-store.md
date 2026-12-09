@@ -1,7 +1,8 @@
 ---
 title: "Enqilo Store"
-description: "REST API built with Go, Docker and PostgreSQL."
+description: "Point-of-sale API for a store: staff sign-in with JWT, product catalog and stock, customer records and checkout."
+date: "2024-05"
 link: "https://github.com/arasopraza/enqilo-store"
 technologies: ["Go", "Docker", "PostgreSQL"]
-featured: true
+featured: false
 ---

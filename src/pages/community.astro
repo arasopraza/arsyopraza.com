@@ -3,9 +3,18 @@ import Base from "@/layouts/Base.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import { communityRoles } from "@/config/site";
 import CommunityRow from "@/components/CommunityRow.astro";
-import { getCommunity } from "@/lib/content";
+import CommunityHighlight from "@/components/CommunityHighlight.astro";
+import { getCommunity, isUpcoming } from "@/lib/content";
 
 const items = await getCommunity();
+const highlights = items.filter((i) => i.data.highlight);
+// Soonest upcoming first; past events stay newest first.
+const upcoming = items.filter((i) => isUpcoming(i.data.date)).reverse();
+const past = items.filter((i) => !isUpcoming(i.data.date));
+const lists = [
+  { title: "Upcoming", items: upcoming },
+  { title: "Past events", items: past },
+].filter((l) => l.items.length > 0);
 const meetups = items.filter((i) => i.data.type === "meetup").length;
 const attendees = items.reduce((s, i) => s + (i.data.attendees ?? 0), 0);
 const stats = [
@@ -64,6 +73,17 @@ const filters = [
   </section>
 
   {
+    highlights.length > 0 && (
+      <section class="container-page flex flex-col gap-6 pt-18">
+        <h2 class="h-section">Highlight</h2>
+        {highlights.map((h) => (
+          <CommunityHighlight item={h} />
+        ))}
+      </section>
+    )
+  }
+
+  {
     items.length > 0 && (
       <section class="container-page pt-18">
         <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
@@ -83,11 +103,18 @@ const filters = [
             </div>
           )}
         </div>
-        <ul id="events" class="flex flex-col border-t border-line">
-          {items.map((e) => (
-            <CommunityRow item={e} />
+        <div id="events" class="flex flex-col gap-10">
+          {lists.map((l) => (
+            <div data-list>
+              <h3 class="mb-3 text-sm font-semibold tracking-wide text-muted uppercase">{l.title}</h3>
+              <ul class="flex flex-col border-t border-line">
+                {l.items.map((e) => (
+                  <CommunityRow item={e} />
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
     )
   }
@@ -103,6 +130,10 @@ const filters = [
       const f = b.dataset.filter;
       buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       cards.forEach((c) => (c.hidden = f !== "all" && c.dataset.type !== f));
+      // Hide a list heading when the filter leaves its list empty.
+      document.querySelectorAll<HTMLElement>("[data-list]").forEach((l) => {
+        l.hidden = !l.querySelector("[data-type]:not([hidden])");
+      });
     }),
   );
 </script>
