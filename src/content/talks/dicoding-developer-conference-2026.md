@@ -12,4 +12,8 @@ gallery:
     alt: "Audience raising hands during Arsy's session at Dicoding Developer Conference 2026"
   - src: "../../assets/talks/ddc-2026-stage.jpg"
     alt: "Arsy at the podium with infrastructure-as-code on the screen, Dicoding Developer Conference 2026"
+location:
+  venue: "Hilton Bandung"
+  city: "Bandung"
+  country: "Indonesia"
 ---

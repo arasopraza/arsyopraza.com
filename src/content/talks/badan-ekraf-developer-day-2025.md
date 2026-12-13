@@ -5,4 +5,8 @@ event_name: "Badan Ekraf Developer Day"
 talk_title: "The Modern Stack: Building Web & AI Applications with Serverless"
 date: 2025-11-22
 image: "../../assets/talks/badan-ekraf-2025.jpg"
+location:
+  venue: "Trans Convention Center"
+  city: "Bandung"
+  country: "Indonesia"
 ---
