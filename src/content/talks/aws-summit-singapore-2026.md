@@ -5,4 +5,7 @@ event_name: "AWS Summit Singapore"
 talk_title: "Scaling Controlled AWS Access for Education and Dev Teams with Innovation Sandbox"
 date: 2026-05-06
 image: "../../assets/talks/aws-summit-sg-2026.jpeg"
+photo: "../../assets/talks/aws-summit-sg-2026-stage.jpg"
+gallery:
+  - "../../assets/talks/aws-summit-sg-2026-audience.jpg"
 ---

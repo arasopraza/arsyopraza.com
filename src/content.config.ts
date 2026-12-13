@@ -41,6 +41,8 @@ const talks = defineCollection({
       image: image(),
       // Real stage photo; shown instead of the poster on cards when present.
       photo: image().optional(),
+      // Extra photos, shown in a gallery on the talk page.
+      gallery: z.array(image()).optional(),
       slides_url: z.url().optional(),
       video_url: z.url().optional(),
     }),
