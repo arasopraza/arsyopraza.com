@@ -14,7 +14,8 @@ const posts = defineCollection({
   }),
 });
 
-// Posts published on Medium; listed alongside local posts and linked out.
+// Posts published elsewhere (Medium, AWS Builder Center); listed alongside local
+// posts and linked out. The label comes from the URL host (see sourceLabel).
 const medium = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/medium" }),
   schema: z.object({

@@ -94,6 +94,21 @@ export type WritingItem = {
   href: string;
   description?: string;
   external: boolean;
+  // Site name for external posts, e.g. "Medium".
+  source?: string;
+};
+
+const sources: Record<string, string> = {
+  "medium.com": "Medium",
+  // Medium publication on its own domain.
+  "levelup.gitconnected.com": "Medium",
+  "builder.aws.com": "AWS Builder",
+};
+// Match the host or any subdomain (arasopraza.medium.com -> Medium).
+export const sourceLabel = (url: string) => {
+  const host = new URL(url).hostname;
+  const key = Object.keys(sources).find((k) => host === k || host.endsWith(`.${k}`));
+  return key ? sources[key] : host.replace(/^www\./, "");
 };
 
 // Local posts and Medium posts in one list, newest first. A Medium post
@@ -117,6 +132,7 @@ export async function getWriting(): Promise<WritingItem[]> {
       lang: m.data.lang,
       href: m.data.url,
       external: true,
+      source: sourceLabel(m.data.url),
     }));
   return [...local, ...external].sort((a, b) => b.date.getTime() - a.date.getTime());
 }
