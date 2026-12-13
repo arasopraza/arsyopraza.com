@@ -29,25 +29,37 @@ const experiences = (await getCollection("experiences"))
 
 <Base jsonLd={jsonLd}>
   <section class="container-page pt-4">
-    <div class="relative h-[600px] overflow-hidden rounded-3xl bg-[#1a1f27] text-[#f4f4f5]">
-      <Image
-        src={profile}
-        alt="Arsy speaking on stage at Badan Ekraf Developer Day 2025"
-        widths={[640, 960, 1280, 1920]}
-        sizes="(min-width: 1200px) 1136px, 100vw"
-        loading="eager"
-        fetchpriority="high"
-        class="absolute inset-0 size-full object-cover object-[60%_40%]"
-      />
-      <div class="absolute inset-0 bg-[#0e1116]/60"></div>
-      <div class="absolute right-6 bottom-8 left-6 max-w-[820px] sm:right-12 sm:bottom-12 sm:left-12">
+    <!--
+      The speaker stands in the middle of the photo, so the text never sits on top of it:
+      mobile/tablet stack the photo above the text; desktop puts the photo in the right
+      62% and fades its left edge into the panel behind the text.
+    -->
+    <div class="relative overflow-hidden rounded-3xl bg-[#0e1116] text-[#f4f4f5] lg:h-[600px]">
+      <div class="relative aspect-[4/3] sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[62%]">
+        <Image
+          src={profile}
+          alt="Arsy speaking on stage at Badan Ekraf Developer Day 2025"
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 1024px) 720px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="size-full object-cover object-[50%_35%]"
+        />
+        <div
+          class="absolute inset-0 bg-linear-to-t from-[#0e1116] via-transparent via-40% lg:bg-linear-to-r lg:via-[#0e1116]/30 lg:via-25%"
+          aria-hidden="true"
+        ></div>
+      </div>
+      <div
+        class="relative -mt-12 px-6 pb-8 sm:-mt-6 sm:px-12 sm:pb-12 lg:absolute lg:inset-y-0 lg:left-12 lg:mt-0 lg:flex lg:max-w-[560px] lg:flex-col lg:justify-center lg:px-0 lg:pb-0"
+      >
         <p
-          class="mb-4 inline-block rounded-full border border-white/35 px-3 py-1.5 text-[13px] font-medium"
+          class="mb-4 inline-block rounded-full border border-white/35 lg:self-start px-3 py-1.5 text-[13px] font-medium"
         >
           {site.badges}
         </p>
         <h1
-          class="font-display text-4xl leading-[1.02] font-bold tracking-tighter text-balance sm:text-5xl lg:text-[64px]"
+          class="font-display text-4xl leading-[1.02] font-bold tracking-tighter text-balance sm:text-5xl lg:text-[52px]"
         >
           {
             // Keep hyphenated words (e.g. "back-end") on one line.
