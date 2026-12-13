@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import profile from "@/assets/profile.webp";
 import Base from "@/layouts/Base.astro";
 import TalkCard from "@/components/TalkCard.astro";
@@ -59,7 +60,7 @@ const bioShort = `Arsy Opraza Akma is a Software Engineer and tech educator spec
 
   <section class="container-page pt-16">
     <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-x-6 gap-y-10">
-      {talks.map((t) => <TalkCard talk={t} />)}
+      {talks.map((t, i) => <TalkCard talk={t} eager={i < 3} priority={i === 0} />)}
     </div>
   </section>
 
@@ -83,9 +84,11 @@ const bioShort = `Arsy Opraza Akma is a Software Engineer and tech educator spec
       </div>
       <div>
         <h3 class="mb-2 text-sm font-semibold text-accent-fg">Speaker photo</h3>
-        <img
-          src={profile.src}
+        <Image
+          src={profile}
           alt="Arsy Opraza Akma on stage"
+          widths={[320, 640]}
+          sizes="320px"
           loading="lazy"
           class="aspect-[3/2] w-full rounded-2xl object-cover"
         />

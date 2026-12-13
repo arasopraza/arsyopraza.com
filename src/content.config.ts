@@ -28,19 +28,22 @@ const medium = defineCollection({
 
 const talks = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/talks" }),
-  schema: z.object({
-    title: z.string().max(100),
-    event_name: z.string().max(100),
-    talk_title: z.string().max(160).optional(),
-    description: z.string().max(1000),
-    date: z.coerce.date(),
-    // Event poster / speaker card.
-    image: z.string(),
-    // Real stage photo; shown instead of the poster on cards when present.
-    photo: z.string().optional(),
-    slides_url: z.url().optional(),
-    video_url: z.url().optional(),
-  }),
+  // Images live in src/assets/talks and are resized at build time (astro:assets).
+  // Reference them relative to the entry: "../../assets/talks/<file>".
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().max(100),
+      event_name: z.string().max(100),
+      talk_title: z.string().max(160).optional(),
+      description: z.string().max(1000),
+      date: z.coerce.date(),
+      // Event poster / speaker card.
+      image: image(),
+      // Real stage photo; shown instead of the poster on cards when present.
+      photo: image().optional(),
+      slides_url: z.url().optional(),
+      video_url: z.url().optional(),
+    }),
 });
 
 const community = defineCollection({

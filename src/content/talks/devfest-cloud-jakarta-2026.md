@@ -4,5 +4,5 @@ description: "GDG Cloud Jakarta's cloud and AI conference at fX Sudirman. I ran 
 event_name: "DevFest Cloud Jakarta"
 talk_title: "Your MCP Server Is a Backend Service: Deploy, Authenticate, and Audit on Cloud Run"
 date: 2026-12-12
-image: "/images/devfest-cloud-jakarta-2026.jpg"
+image: "../../assets/talks/devfest-cloud-jakarta-2026.jpg"
 ---

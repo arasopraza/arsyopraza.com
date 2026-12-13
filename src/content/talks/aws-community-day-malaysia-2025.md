@@ -4,5 +4,5 @@ description: "One-day AWS conference run by AWS user groups in Malaysia, held at
 event_name: "AWS Community Day Malaysia"
 talk_title: "Dock, Ship, Scale: Taking Your ML Model to the Cloud with AWS ECS"
 date: 2025-09-27
-image: "/images/acd-my-2025.jpg"
+image: "../../assets/talks/acd-my-2025.jpg"
 ---

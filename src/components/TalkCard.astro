@@ -1,20 +1,31 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
 import { monthYear, talkHeading } from "@/lib/content";
 
 interface Props {
   talk: CollectionEntry<"talks">;
+  // Above-the-fold cards: load right away instead of lazily.
+  eager?: boolean;
+  // The likely LCP image (first card on /talks).
+  priority?: boolean;
 }
-const { talk } = Astro.props;
+const { talk, eager = false, priority = false } = Astro.props;
 const img = talk.data.photo ?? talk.data.image;
 ---
 
 <a href={`/talks/${talk.id}`} class="group flex flex-col gap-3 no-underline">
-  <img
+  <Image
     src={img}
-    alt={`${talk.data.event_name}`}
-    loading="lazy"
-    decoding="async"
+    alt={talk.data.event_name}
+    width={720}
+    height={456}
+    fit="cover"
+    widths={[400, 560, 720]}
+    sizes="(min-width: 1200px) 362px, (min-width: 640px) 50vw, calc(100vw - 32px)"
+    quality={70}
+    loading={eager || priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : "auto"}
     class="h-60 w-full rounded-2xl bg-placeholder object-cover transition group-hover:opacity-90"
   />
   <span class="text-[13px] font-semibold text-accent-fg">
