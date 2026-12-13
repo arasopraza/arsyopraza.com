@@ -29,7 +29,7 @@ const { item, showDescription = false } = Astro.props;
     {
       item.external && (
         <span class="text-sm font-semibold text-accent-fg">
-          Medium ↗<span class="sr-only"> (opens medium.com)</span>
+          {item.source} ↗<span class="sr-only"> (opens {new URL(item.href).hostname})</span>
         </span>
       )
     }
