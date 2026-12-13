@@ -5,6 +5,8 @@ import { communityRoles } from "@/config/site";
 import CommunityRow from "@/components/CommunityRow.astro";
 import CommunityHighlight from "@/components/CommunityHighlight.astro";
 import { getCommunity, isUpcoming } from "@/lib/content";
+import { site } from "@/config/site";
+import { collectionPageSchema, graph, personRef } from "@/lib/schema";
 
 const items = await getCommunity();
 const highlights = items.filter((i) => i.data.highlight);
@@ -28,12 +30,31 @@ const filters = [
   ["community-day", "Community Days"],
   ["other", "Other"],
 ].filter(([id]) => id === "all" || items.some((i) => i.data.type === id));
+
+const pageDescription =
+  "Arsy Opraza Akma's community work: AWS Community Builder, AWS User Group Leader, meetups and events organized.";
+// Events Arsy organized (AWS User Group Bandung is in Indonesia).
+const jsonLd = graph(
+  collectionPageSchema(
+    { url: `${site.url}/community`, name: "Community work of Arsy Opraza Akma", description: pageDescription },
+    items.map((e) => ({
+      "@type": "Event",
+      name: e.data.title,
+      startDate: e.data.date.toISOString().slice(0, 10),
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      ...(e.data.link && { url: e.data.link }),
+      location: {
+        "@type": "Place",
+        name: e.data.city,
+        address: { "@type": "PostalAddress", addressLocality: e.data.city, addressCountry: "Indonesia" },
+      },
+      organizer: [personRef, { "@type": "Organization", name: "AWS User Group Bandung" }],
+    })),
+  ),
+);
 ---
 
-<Base
-  title="Community"
-  description="Arsy Opraza Akma's community work: AWS Community Builder, AWS User Group Leader, meetups and events organized."
->
+<Base title="Community" description={pageDescription} jsonLd={jsonLd}>
   <section class="container-page pt-14">
     <p class="mb-3 text-sm font-semibold text-accent-fg">Community</p>
     <h1

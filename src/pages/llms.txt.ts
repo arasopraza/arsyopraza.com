@@ -1,7 +1,16 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { communityRoles, site } from "@/config/site";
-import { formatStat, getCommunity, getTalks, getTeaching, getWriting, monthYear, talkHeading } from "@/lib/content";
+import {
+  cityCountry,
+  formatStat,
+  getCommunity,
+  getTalks,
+  getTeaching,
+  getWriting,
+  monthYear,
+  talkHeading,
+} from "@/lib/content";
 
 // Plain-text summary for AI assistants and crawlers (https://llmstxt.org).
 // Built from the same content as the site, so it stays in sync.
@@ -34,7 +43,7 @@ export const GET: APIRoute = async () => {
     "## Talks",
     "",
     ...talks.map(
-      (t) => `- [${talkHeading(t)}](${abs(`/talks/${t.id}`)}): ${t.data.event_name}, ${monthYear(t.data.date)}`,
+      (t) => `- [${talkHeading(t)}](${abs(`/talks/${t.id}`)}): ${t.data.event_name}, ${t.data.location ? `${cityCountry(t.data.location)}, ` : ""}${monthYear(t.data.date)}`,
     ),
     "",
     "## Dicoding classes",

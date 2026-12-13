@@ -4,6 +4,8 @@ import ClassCard from "@/components/ClassCard.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import ProgramRow from "@/components/ProgramRow.astro";
 import { formatStat, fullDate, getMentoring, getTeaching } from "@/lib/content";
+import { site } from "@/config/site";
+import { collectionPageSchema, graph, personRef } from "@/lib/schema";
 
 const { classes, trainings } = await getTeaching();
 const mentoring = await getMentoring();
@@ -16,12 +18,28 @@ const stats = [
   { value: formatStat(learners, true), label: "Learners enrolled", show: learners > 0 },
   { value: formatStat(trainings.length), label: trainings.length === 1 ? "Training delivered" : "Trainings delivered", show: trainings.length > 0 },
 ].filter((s) => s.show);
+
+const pageDescription =
+  "Classes Arsy Opraza Akma wrote or maintains, and trainings he delivered, as part of his role at Dicoding.";
+// Classes are Dicoding courses; Arsy is author on the ones he wrote, contributor on the rest.
+const dicoding = { "@type": "Organization", name: "Dicoding", url: "https://www.dicoding.com" };
+const jsonLd = graph(
+  collectionPageSchema(
+    { url: `${site.url}/teaching`, name: "Teaching & Training by Arsy Opraza Akma", description: pageDescription },
+    classes.map((c) => ({
+      "@type": "Course",
+      name: c.data.title,
+      ...(c.data.url && { url: c.data.url }),
+      ...(c.data.description && { description: c.data.description }),
+      inLanguage: "id",
+      provider: dicoding,
+      [c.data.role.startsWith("Author") ? "author" : "contributor"]: personRef,
+    })),
+  ),
+);
 ---
 
-<Base
-  title="Teaching & Training"
-  description="Classes Arsy Opraza Akma wrote or maintains, and trainings he delivered, as part of his role at Dicoding."
->
+<Base title="Teaching & Training" description={pageDescription} jsonLd={jsonLd}>
   <section class="container-page pt-14">
     <p class="mb-3 text-sm font-semibold text-accent-fg">Teaching &amp; Training</p>
     <h1

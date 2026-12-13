@@ -3,7 +3,9 @@ import { getCollection } from "astro:content";
 import { Image, getImage } from "astro:assets";
 import Base from "@/layouts/Base.astro";
 import ContactBand from "@/components/ContactBand.astro";
-import { fullDate, talkHeading } from "@/lib/content";
+import { cityCountry, fullDate, monthYear, talkHeading } from "@/lib/content";
+import { site } from "@/config/site";
+import { graph, talkEventSchema } from "@/lib/schema";
 
 export async function getStaticPaths() {
   const talks = await getCollection("talks");
@@ -22,18 +24,39 @@ const og = await getImage({ src: d.photo ?? d.image, width: 1200, format: "jpg" 
 //   gallery so two portraits share a row instead of one being cropped full width
 // - rest of the gallery: 2 columns; a lone landscape photo takes the full row
 type Img = NonNullable<typeof d.photo>;
-const isPortrait = (img: Img) => img.height > img.width;
-const mainPortrait = d.photo ? isPortrait(d.photo) : false;
-const rest = [...(d.gallery ?? [])];
+type Photo = { src: Img; alt: string };
+const isPortrait = (p: Photo) => p.src.height > p.src.width;
+const main: Photo | undefined = d.photo && {
+  src: d.photo,
+  alt: d.photo_alt ?? `Arsy speaking at ${d.title}`,
+};
+const mainPortrait = main ? isPortrait(main) : false;
+const rest: Photo[] = [...(d.gallery ?? [])];
 const pairIndex = mainPortrait ? rest.findIndex(isPortrait) : -1;
 const pair = pairIndex >= 0 ? rest.splice(pairIndex, 1)[0] : undefined;
-const photoAlt = (n: number) => `Arsy at ${d.event_name}${n > 1 ? `, photo ${n}` : ""}`;
+
+const where = d.location && cityCountry(d.location);
+const place = d.location && [d.location.venue, where].filter(Boolean).join(", ");
+const metaDescription = `Talk by ${site.name} at ${d.title}${where ? ` in ${where}` : ""}, ${monthYear(d.date)}: "${heading}".`;
+const url = `${site.url}/talks/${talk.id}`;
+const jsonLd = graph(
+  talkEventSchema({
+    heading,
+    eventTitle: d.title,
+    date: d.date,
+    url,
+    image: og.src,
+    description: d.description,
+    location: d.location,
+  }),
+);
 ---
 
-<Base title={heading} description={`${heading} at ${d.event_name}, ${fullDate(d.date)}.`} image={og.src}>
+<Base title={heading} description={metaDescription} image={og.src} jsonLd={jsonLd}>
   <article class="container-page pt-14">
     <a href="/talks" class="text-sm font-semibold text-accent-fg no-underline hover:underline">← All talks</a>
     <p class="mt-6 text-sm font-semibold text-accent-fg">{d.event_name} · {fullDate(d.date)}</p>
+    {place && <p class="mt-1 text-sm text-muted">{place}</p>}
     <h1
       class="mt-3 max-w-[900px] font-display text-4xl leading-[1.08] font-bold tracking-tighter sm:text-5xl"
     >
@@ -58,10 +81,10 @@ const photoAlt = (n: number) => `Arsy at ${d.event_name}${n > 1 ? `, photo ${n}`
       ]}
     >
       {
-        d.photo && !mainPortrait && (
+        main && !mainPortrait && (
           <Image
-            src={d.photo}
-            alt={photoAlt(1)}
+            src={main.src}
+            alt={main.alt}
             widths={[640, 960, 1440]}
             sizes="(min-width: 1200px) 730px, 100vw"
             loading="eager"
@@ -73,10 +96,10 @@ const photoAlt = (n: number) => `Arsy at ${d.event_name}${n > 1 ? `, photo ${n}`
       {
         mainPortrait && (
           <div class:list={["grid gap-4 sm:gap-6", pair && "grid-cols-2"]}>
-            {[d.photo!, pair].filter((x): x is Img => !!x).map((img, i) => (
+            {[main!, pair].filter((x): x is Photo => !!x).map((p, i) => (
               <Image
-                src={img}
-                alt={photoAlt(i + 1)}
+                src={p.src}
+                alt={p.alt}
                 widths={[360, 540, 720]}
                 sizes={pair ? "(min-width: 1200px) 353px, 50vw" : "(min-width: 1024px) 360px, 100vw"}
                 loading="eager"
@@ -114,11 +137,11 @@ const photoAlt = (n: number) => `Arsy at ${d.event_name}${n > 1 ? `, photo ${n}`
         <section class="mt-14">
           <h2 class="mb-5 text-sm font-semibold text-muted">More from {d.event_name}</h2>
           <div class="grid grid-flow-row-dense gap-4 sm:grid-cols-2 sm:gap-6">
-            {rest.map((g, i) =>
+            {rest.map((g) =>
               isPortrait(g) ? (
                 <Image
-                  src={g}
-                  alt={photoAlt(i + (pair ? 3 : 2))}
+                  src={g.src}
+                  alt={g.alt}
                   widths={[400, 560, 800]}
                   sizes="(min-width: 1200px) 556px, (min-width: 640px) 50vw, 100vw"
                   loading="lazy"
@@ -126,8 +149,8 @@ const photoAlt = (n: number) => `Arsy at ${d.event_name}${n > 1 ? `, photo ${n}`
                 />
               ) : (
                 <Image
-                  src={g}
-                  alt={photoAlt(i + (pair ? 3 : 2))}
+                  src={g.src}
+                  alt={g.alt}
                   widths={[640, 960, 1440]}
                   sizes={rest.length === 1 ? "(min-width: 1200px) 1136px, 100vw" : "(min-width: 1200px) 556px, (min-width: 640px) 50vw, 100vw"}
                   loading="lazy"

@@ -6,6 +6,11 @@ talk_title: "Scaling Controlled AWS Access for Education and Dev Teams with Inno
 date: 2026-05-06
 image: "../../assets/talks/aws-summit-sg-2026.jpeg"
 photo: "../../assets/talks/aws-summit-sg-2026-stage.jpg"
+photo_alt: "Arsy speaking with a microphone at the Developer Chats Theater, AWS Summit Singapore 2026"
 gallery:
-  - "../../assets/talks/aws-summit-sg-2026-audience.jpg"
+  - src: "../../assets/talks/aws-summit-sg-2026-audience.jpg"
+    alt: "Audience with headphones watching Arsy's session at the Developer Chats Theater, AWS Summit Singapore 2026"
+location:
+  city: "Singapore"
+  country: "Singapore"
 ---
