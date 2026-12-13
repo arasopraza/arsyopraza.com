@@ -14,11 +14,50 @@ import WritingRow from "@/components/WritingRow.astro";
 import { getCollection } from "astro:content";
 import { graph, personSchema, websiteSchema } from "@/lib/schema";
 import ProjectCard from "@/components/ProjectCard.astro";
-import { getCommunity, getProjects, getTalks, getTeaching, getWriting } from "@/lib/content";
+import {
+  getCommunity,
+  getMentoring,
+  getProjects,
+  getTalks,
+  getTeaching,
+  getWriting,
+  monthYear,
+  periodLabel,
+} from "@/lib/content";
 
 const talks = (await getTalks()).slice(0, 3);
-const community = (await getCommunity()).slice(0, 4);
-const { classes } = await getTeaching();
+const community = (await getCommunity()).slice(0, 3);
+const { classes, trainings } = await getTeaching();
+// Latest 3 across trainings delivered in the Dicoding role and programs joined
+// as mentor/trainer (guest lectures stay on /teaching). Sort key is YYYY-MM;
+// year-only entries sort as the start of that year.
+const plural = (n: number | undefined, word: string) => n && `${n} ${word}${n === 1 ? "" : "s"}`;
+const recentTraining = [
+  ...trainings.map((t) => ({
+    key: t.data.date ? t.data.date.toISOString().slice(0, 7) : `${t.data.year ?? 0}`,
+    when: t.data.date ? monthYear(t.data.date) : `${t.data.year ?? ""}`,
+    title: t.data.title,
+    meta: ["Dicoding", t.data.client].filter(Boolean).join(" · "),
+    role: t.data.role,
+  })),
+  ...(await getMentoring())
+    .filter((m) => m.data.role !== "lecturer")
+    .map((m) => ({
+      key: m.data.start,
+      when: periodLabel(m.data.start, m.data.end),
+      title: m.data.title,
+      meta: [
+        "Program I joined",
+        plural(m.data.teams, "team"),
+        plural(m.data.sessions, "session"),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      role: m.data.role === "mentor" ? "Mentor" : "Trainer",
+    })),
+]
+  .sort((a, b) => b.key.localeCompare(a.key))
+  .slice(0, 3);
 const writing = (await getWriting()).slice(0, 4);
 const projects = (await getProjects()).filter((p) => p.data.featured);
 const jsonLd = graph(websiteSchema(), await personSchema());
@@ -130,13 +169,35 @@ const experiences = (await getCollection("experiences"))
           linkLabel="All classes and trainings"
         />
         <p class="-mt-5 mb-7 text-muted">
-          Classes I wrote or maintain, and trainings I delivered, as part of my role at Dicoding.
+          Classes I wrote or maintain and trainings I delivered as part of my role at Dicoding, plus
+          Dicoding programs I joined as a mentor or trainer.
         </p>
-        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-6">
-          {classes.slice(0, 4).map((c) => (
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-6">
+          {classes.slice(0, 3).map((c) => (
             <ClassCard item={c} />
           ))}
         </div>
+        {recentTraining.length > 0 && (
+          <>
+            <h3 class="mt-12 mb-3 text-sm font-semibold tracking-wide text-muted uppercase">
+              Recent trainings &amp; mentoring
+            </h3>
+            <ul class="flex flex-col border-t border-line">
+              {recentTraining.map((t) => (
+                <li class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-4">
+                  <span class="flex-[0_0_150px] text-sm text-muted">{t.when}</span>
+                  <span class="min-w-0 flex-[1_1_320px]">
+                    <span class="block font-display text-lg font-medium">{t.title}</span>
+                    {t.meta && <span class="mt-1 block text-sm text-muted">{t.meta}</span>}
+                  </span>
+                  <span class="rounded-full border border-line px-2.5 py-1 text-xs font-semibold text-muted">
+                    {t.role}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
     )
   }

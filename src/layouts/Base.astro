@@ -47,7 +47,11 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" href="/images/favicon.ico" />
+    <!-- "AO" initials. public/favicon.svg is the source; the PNG/ICO files are exports of it. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
