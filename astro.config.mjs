@@ -5,7 +5,11 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://arsyopraza.dev",
   trailingSlash: "never",
-  build: { format: "file" },
+  build: {
+    format: "file",
+    // Inline the CSS (~8 KB gzipped) so it is not a render-blocking request.
+    inlineStylesheets: "always",
+  },
   vite: {
     plugins: [tailwindcss()],
   },

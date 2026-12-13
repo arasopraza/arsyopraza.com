@@ -4,5 +4,5 @@ description: "Annual developer conference run by Google Developer Groups, with t
 event_name: "DevFest Surabaya 2025"
 talk_title: "AI at Scale: Your First AI Model on Google Cloud Run"
 date: 2025-12-06
-image: "/images/devfest-surabaya-2025.jpg"
+image: "../../assets/talks/devfest-surabaya-2025.jpg"
 ---

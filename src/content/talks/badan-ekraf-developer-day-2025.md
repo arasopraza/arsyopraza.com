@@ -4,5 +4,5 @@ description: "Annual developer event by Indonesia's Ministry of Creative Economy
 event_name: "Badan Ekraf Developer Day"
 talk_title: "The Modern Stack: Building Web & AI Applications with Serverless"
 date: 2025-11-22
-image: "/images/badan-ekraf-2025.jpg"
+image: "../../assets/talks/badan-ekraf-2025.jpg"
 ---

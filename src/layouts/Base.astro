@@ -2,6 +2,9 @@
 import "@/styles/global.css";
 import { getCollection } from "astro:content";
 import { nav, site } from "@/config/site";
+// Fonts used above the fold, preloaded so text doesn't wait on CSS -> font.
+import interUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import groteskBoldUrl from "@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url";
 
 interface Props {
   title?: string;
@@ -45,6 +48,8 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={groteskBoldUrl} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <!-- "AO" initials. public/favicon.svg is the source; the PNG/ICO files are exports of it. -->

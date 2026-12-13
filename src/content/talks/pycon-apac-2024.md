@@ -4,5 +4,5 @@ description: "Annual Python conference for the Asia-Pacific community."
 event_name: "PyCon APAC"
 talk_title: "Building a Predictive System for Agricultural Commodity Prices"
 date: 2024-10-25
-image: "/images/pycon-apac.webp"
+image: "../../assets/talks/pycon-apac.webp"
 ---

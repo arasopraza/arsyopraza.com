@@ -20,7 +20,7 @@ Everything lives in `src/content/` as markdown; schemas are in `src/content.conf
 | ---------------- | ------------------------------------------------------------------------------------------------------- |
 | `posts`          | Blog posts. `lang: en \| id` shows as a badge.                                                           |
 | `medium`         | Posts published elsewhere (Medium, AWS Builder Center): `title`, `date`, `url`, `lang`. Listed with local posts on /blog and the homepage, linking out with the site name taken from the URL (`sourceLabel` in `src/lib/content.ts`). An external post with the same title as a local post is skipped. |
-| `talks`          | `image` = event poster, optional `photo` = stage photo (preferred on cards), optional `talk_title`.     |
+| `talks`          | `image` = event poster, optional `photo` = stage photo (preferred on cards), optional `talk_title`. Put image files in `src/assets/talks/` (any size, originals are fine) and reference them as `../../assets/talks/<file>`; they are resized to WebP at build time. |
 | `community`      | Meetups and events: `type`, `role`, `city`, optional `attendees`, `link`.                      |
 | `teaching`       | Classes and trainings built at Dicoding: `learners` + `learners_as_of`; `client` only if public.        |
 | `mentoring`      | Mentoring/training joined through a Dicoding open call, plus guest lectures elsewhere: `title`, `role` (mentor \| trainer \| lecturer), optional `org`, `start` (YYYY-MM or YYYY), optional `end`, `teams`, `sessions`, `rating`, `link`. Shown on /teaching. |

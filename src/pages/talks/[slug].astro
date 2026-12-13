@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Image, getImage } from "astro:assets";
 import Base from "@/layouts/Base.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import { fullDate, talkHeading } from "@/lib/content";
@@ -12,9 +13,11 @@ export async function getStaticPaths() {
 const { talk } = Astro.props;
 const d = talk.data;
 const heading = talkHeading(talk);
+// Social preview: a 1200px JPEG of the stage photo (or the poster).
+const og = await getImage({ src: d.photo ?? d.image, width: 1200, format: "jpg" });
 ---
 
-<Base title={heading} description={`${heading} at ${d.event_name}, ${fullDate(d.date)}.`} image={d.photo ?? d.image}>
+<Base title={heading} description={`${heading} at ${d.event_name}, ${fullDate(d.date)}.`} image={og.src}>
   <article class="container-page pt-14">
     <a href="/talks" class="text-sm font-semibold text-accent-fg no-underline hover:underline">← All talks</a>
     <p class="mt-6 text-sm font-semibold text-accent-fg">{d.event_name} · {fullDate(d.date)}</p>
@@ -35,7 +38,15 @@ const heading = talkHeading(talk);
     <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
       {
         d.photo && (
-          <img src={d.photo} alt={`Arsy on stage at ${d.event_name}`} class="w-full rounded-3xl object-cover" />
+          <Image
+            src={d.photo}
+            alt={`Arsy on stage at ${d.event_name}`}
+            widths={[640, 960, 1440]}
+            sizes="(min-width: 1200px) 730px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full rounded-3xl object-cover"
+          />
         )
       }
       <div class:list={["flex flex-col gap-6", !d.photo && "lg:col-span-2 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8"]}>
@@ -43,7 +54,15 @@ const heading = talkHeading(talk);
           <h2 class="mb-2 text-sm font-semibold text-muted">About the event</h2>
           <p class="text-lg leading-relaxed">{d.description}</p>
         </div>
-        <img src={d.image} alt={`${d.event_name} speaker card`} loading="lazy" class="w-full rounded-2xl" />
+        <Image
+          src={d.image}
+          alt={`${d.event_name} speaker card`}
+          widths={[380, 760]}
+          sizes="(min-width: 1024px) 380px, 100vw"
+          loading={d.photo ? "lazy" : "eager"}
+          fetchpriority={d.photo ? "auto" : "high"}
+          class="w-full rounded-2xl"
+        />
       </div>
     </div>
   </article>
