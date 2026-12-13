@@ -3,10 +3,26 @@ import Base from "@/layouts/Base.astro";
 import WritingRow from "@/components/WritingRow.astro";
 import { site } from "@/config/site";
 import { getWriting } from "@/lib/content";
+import { collectionPageSchema, graph, personRef } from "@/lib/schema";
 const writing = await getWriting();
+const pageDescription = "Writing by Arsy Opraza Akma on software engineering, cloud, AI and learning.";
+// Local posts and posts published elsewhere (Medium, AWS Builder Center).
+const jsonLd = graph(
+  collectionPageSchema(
+    { url: `${site.url}/blog`, name: "Writing by Arsy Opraza Akma", description: pageDescription },
+    writing.map((w) => ({
+      "@type": "BlogPosting",
+      headline: w.title,
+      url: new URL(w.href, site.url).toString(),
+      datePublished: w.date.toISOString().slice(0, 10),
+      inLanguage: w.lang,
+      author: personRef,
+    })),
+  ),
+);
 ---
 
-<Base title="Blog" description="Writing by Arsy Opraza Akma on software engineering, cloud, AI and learning.">
+<Base title="Blog" description={pageDescription} jsonLd={jsonLd}>
   <section class="container-page pt-14">
     <h1 class="font-display text-4xl font-bold tracking-tighter sm:text-[56px]">Writing</h1>
     <p class="mt-4 text-lg text-muted">

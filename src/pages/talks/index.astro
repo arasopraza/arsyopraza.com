@@ -5,9 +5,26 @@ import Base from "@/layouts/Base.astro";
 import TalkCard from "@/components/TalkCard.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import { site } from "@/config/site";
-import { getTalks } from "@/lib/content";
+import { getTalks, talkHeading } from "@/lib/content";
+import { collectionPageSchema, graph, personRef } from "@/lib/schema";
 
 const talks = await getTalks();
+const pageDescription =
+  "Talks by Arsy Opraza Akma on cloud, backend engineering and AI, plus a speaker kit for event organizers.";
+const jsonLd = graph(
+  collectionPageSchema(
+    { url: `${site.url}/talks`, name: "Talks by Arsy Opraza Akma", description: pageDescription },
+    talks.map((t) => ({
+      "@type": "Event",
+      "@id": `${site.url}/talks/${t.id}#event`,
+      name: talkHeading(t),
+      url: `${site.url}/talks/${t.id}`,
+      startDate: t.data.date.toISOString().slice(0, 10),
+      performer: personRef,
+      superEvent: { "@type": "Event", name: t.data.title },
+    })),
+  ),
+);
 
 const topics = [
   {
@@ -41,10 +58,7 @@ const bioFull = `Arsy Opraza Akma is a Software Engineer and Lead Curriculum Dev
 const bioShort = `Arsy Opraza Akma is a Software Engineer and tech educator specializing in Backend & Cloud. He leads curriculum development at Dicoding (1.3M+ monthly visits) and has spoken at ${talks.length} events across Southeast Asia including AWS Summit Singapore and PyCon APAC.`;
 ---
 
-<Base
-  title="Talks"
-  description="Talks by Arsy Opraza Akma on cloud, backend engineering and AI, plus a speaker kit for event organizers."
->
+<Base title="Talks" description={pageDescription} jsonLd={jsonLd}>
   <section class="container-page pt-14">
     <p class="mb-3 text-sm font-semibold text-accent-fg">Talks</p>
     <h1

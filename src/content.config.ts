@@ -41,8 +41,18 @@ const talks = defineCollection({
       image: image(),
       // Real stage photo; shown instead of the poster on cards when present.
       photo: image().optional(),
+      // Describe what the photo shows (alt text); a generic one is used if empty.
+      photo_alt: z.string().max(160).optional(),
       // Extra photos, shown in a gallery on the talk page.
-      gallery: z.array(image()).optional(),
+      gallery: z.array(z.object({ src: image(), alt: z.string().max(160) })).optional(),
+      // Where the talk took place; used on the page and in Event structured data.
+      location: z
+        .object({
+          venue: z.string().max(120).optional(),
+          city: z.string().max(60),
+          country: z.string().max(60),
+        })
+        .optional(),
       slides_url: z.url().optional(),
       video_url: z.url().optional(),
     }),

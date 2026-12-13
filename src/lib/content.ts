@@ -170,3 +170,7 @@ export async function getProjects() {
 // "2024-05" -> "May 2024"; "2024" -> "2024".
 export const yearMonthLabel = (ym: string) =>
   ym.length === 4 ? ym : monthYear(new Date(`${ym}-01T00:00:00Z`));
+
+// "Jakarta, Indonesia"; just "Singapore" when city and country match.
+export const cityCountry = (loc: { city: string; country: string }) =>
+  loc.city === loc.country ? loc.city : `${loc.city}, ${loc.country}`;
