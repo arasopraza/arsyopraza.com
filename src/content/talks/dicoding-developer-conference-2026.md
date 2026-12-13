@@ -4,5 +4,9 @@ description: "Dicoding's developer conference. The 2026 edition focused on build
 event_name: "Dicoding Developer Conference"
 talk_title: "Automate Cloud Infrastructure with IaC & AI"
 date: 2026-04-25
-image: "../../assets/talks/ddc-2026.jpg"
+image: "../../assets/talks/ddc-2026-poster.jpg"
+photo: "../../assets/talks/ddc-2026-closeup.jpg"
+gallery:
+  - "../../assets/talks/ddc-2026-audience.jpg"
+  - "../../assets/talks/ddc-2026-stage.jpg"
 ---
