@@ -9,6 +9,8 @@ const posts = defineCollection({
     description: z.string().optional(),
     date: z.coerce.date(),
     image: z.string().optional(),
+    // What the cover image shows (alt text); the post title is used if empty.
+    image_alt: z.string().max(160).optional(),
     lang: z.enum(["en", "id"]),
     draft: z.boolean().default(false),
   }),

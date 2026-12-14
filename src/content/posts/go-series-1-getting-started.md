@@ -4,6 +4,7 @@ description: "Bagian pertama catatan belajar Go: inisialisasi proyek, menjalanka
 date: 2024-02-16T00:00:00Z
 pubDate: 2024-03-31T00:00:00Z
 image: "/images/posts/go-logo.webp"
+image_alt: "Logo bahasa pemrograman Go"
 categories: ["Tech"]
 authors: ["Arsy Opraza"]
 tags: ["Golang"]

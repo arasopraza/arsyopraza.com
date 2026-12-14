@@ -74,6 +74,6 @@ Setelah selesai mengerjakan ujian, kita akan melihat hasil berupa lulus atau tid
 
 ## Ending
 
-![alt text](/images/posts/AWS-Certified-Cloud-Practitioner-certificate.webp)
+![Sertifikat AWS Certified Cloud Practitioner atas nama Arsy Opraza Akma, terbit 5 Juli 2024](/images/posts/AWS-Certified-Cloud-Practitioner-certificate.webp)
 
 Alhamdulillah, perjalanan ini berakhir dengan baik, lulus dengan nilai yang lumayan memuaskan. Hasil ujian, yang mencakup detail scorenya, keluar lebih cepat dari ketentuan yaitu 5 hari kerja. Selain hasil ujian, sertifikat dan badge juga dikirimkan pada hari yang sama. Semoga tulisan ini dapat membantu siapa pun yang ingin mengikuti sertifikasi AWS Cloud Practitioner dan semoga bisa lulus sertifikasi ini.
