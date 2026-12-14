@@ -32,7 +32,7 @@ const jsonLd = graph(
     <h1 class="mt-2 font-display text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
       {d.title}
     </h1>
-    {d.image && <img src={d.image} alt="" class="mt-8 w-full rounded-2xl" />}
+    {d.image && <img src={d.image} alt={d.image_alt ?? d.title} class="mt-8 w-full rounded-2xl" />}
     <div
       class="prose mt-10 max-w-none prose-neutral dark:prose-invert prose-headings:font-display prose-a:text-accent-fg prose-img:rounded-xl"
     >

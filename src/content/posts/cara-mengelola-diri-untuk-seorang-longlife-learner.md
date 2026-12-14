@@ -4,6 +4,7 @@ description: "Sebagai knowledge worker (pekerja yang menggunakan pengetahuan ata
 date: 2024-03-31T00:00:00Z
 pubDate: 2024-03-31T00:00:00Z
 image: "/images/posts/plant.webp"
+image_alt: "Bibit tanaman kecil yang tumbuh di pot-pot berisi tanah, dilihat dari atas"
 categories: ["Self Development"]
 authors: ["Arsy Opraza"]
 tags: ["Personal Growth", "Personal Development"]
@@ -13,7 +14,7 @@ draft: false
 
 Sebagai _knowledge worker_ (pekerja yang menggunakan pengetahuan atau keahlian) belajar di sepanjang hayat perlu dilakukan. Tak hanya belajar, selalu _update_ pada bidang yang sudah dikuasai pun juga wajib dilakukan. Dua hal ini perlu dilakukan, terlebih pada kondisi gempuran kecerdasan buatan (_Artificial Intelligence_) saat ini yang mungkin mengancam pekerjaan kita sebagai knowledge worker.
 
-![image](/images/posts/plant.webp)
+![Bibit tanaman kecil yang tumbuh di pot-pot berisi tanah, dilihat dari atas](/images/posts/plant.webp)
 
 Selain itu, salah satu karakter dari knowledge worker adalah _perpetual learner_ (pribadi yang terus belajar). Tujuan untuk selalu belajar adalah agar selalu relevan dengan kondisi saat ini dan adaptif terhadap perubahan. Jika tidak relevan dan adaptif, kita akan tertinggal dan jangan kaget pekerjaan kita tergantikan oleh profesi atau orang lain bahkan oleh kecerdasan buatan.
 

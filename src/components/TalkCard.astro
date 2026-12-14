@@ -12,12 +12,15 @@ interface Props {
 }
 const { talk, eager = false, priority = false } = Astro.props;
 const img = talk.data.photo ?? talk.data.image;
+const alt = talk.data.photo
+  ? (talk.data.photo_alt ?? `Arsy speaking at ${talk.data.title}`)
+  : `Speaker card for "${talkHeading(talk)}" at ${talk.data.title}`;
 ---
 
 <a href={`/talks/${talk.id}`} class="group flex flex-col gap-3 no-underline">
   <Image
     src={img}
-    alt={talk.data.event_name}
+    alt={alt}
     width={720}
     height={456}
     fit="cover"

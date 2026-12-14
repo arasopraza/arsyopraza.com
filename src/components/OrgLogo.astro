@@ -10,7 +10,7 @@ const { src, name, class: className = "size-12" } = Astro.props;
 
 {
   src ? (
-    <img src={src} alt="" loading="lazy" class:list={[className, "flex-none rounded-xl bg-white object-contain"]} />
+    <img src={src} alt={`${name} logo`} loading="lazy" class:list={[className, "flex-none rounded-xl bg-white object-contain"]} />
   ) : (
     <span
       aria-hidden="true"

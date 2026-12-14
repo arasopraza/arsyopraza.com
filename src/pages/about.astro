@@ -78,7 +78,7 @@ const issuedLabel = (ym: string) =>
               class="flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface p-6 text-center no-underline"
             >
               {c.data.icon ? (
-                <img src={c.data.icon} alt="" loading="lazy" class="size-24 object-contain" />
+                <img src={c.data.icon} alt={`${c.data.title} badge`} loading="lazy" class="size-24 object-contain" />
               ) : (
                 <div class="flex size-24 items-center justify-center rounded-full bg-chip text-muted" aria-hidden="true">
                   <svg class="size-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">

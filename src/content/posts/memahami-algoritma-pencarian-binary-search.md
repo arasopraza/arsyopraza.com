@@ -4,6 +4,7 @@ description: "Membahas topik algoritma, yaitu binary search. Binary search adala
 date: 2023-09-06T00:00:00Z
 pubDate: 2024-03-31T00:00:00Z
 image: "/images/posts/binary_search1.webp"
+image_alt: "Ilustrasi binary search mencari nilai 5 pada list 1 sampai 6"
 categories: ["Tech"]
 authors: ["Arsy Opraza"]
 tags: ["Algoritma", "JavaScript", "Coding"]
@@ -20,8 +21,8 @@ Misalkan, ketika kamu ingin mencari nama seseorang yang berawalan huruf S di daf
 
 Bagaimana binary search menyelesaikan masalah tersebut? Dengan binary search ketika ingin mencari nama seseorang yang berawalan huruf S di daftar hadir, kamu tidak akan melakukan pencarian satu per satu dari huruf A sampai huruf S, tetapi kamu akan mulai mencari dari tengah-tengah yaitu huruf M karena kamu tahu bahwa huruf S kira-kira berada di tengah abjad.
 
-![image](/images/posts/binary_search1.webp)
-![image](/images/posts/binary_search2.webp)
+![Binary search mencari nilai 5 pada list 1 sampai 6: mid berada di 3, dan karena 5 lebih besar dari mid, pencarian pindah ke bagian kanan](/images/posts/binary_search1.webp)
+![Langkah berikutnya: low di 3, mid di 5, high di 6; nilai 5 sama dengan mid sehingga 5 dikembalikan](/images/posts/binary_search2.webp)
 
 Jadi, binary search merupakan algoritma pencarian item yang ada di daftar atau list yang terurut dengan cara membagi setengah bagian daftar atau list yang menyimpan item yang dicari.
 

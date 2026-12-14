@@ -4,6 +4,7 @@ description: "Pengenalan Docker untuk pemula: apa itu container, bedanya dengan 
 date: 2023-02-16T00:00:00Z
 pubDate: 2024-03-31T00:00:00Z
 image: "/images/posts/docker-architecture.webp"
+image_alt: "Diagram arsitektur Docker: client, Docker host dengan images dan containers, serta registry"
 categories: ["Tech"]
 authors: ["Arsy Opraza"]
 tags: ["Containers", "Containerization", "Docker"]
@@ -17,7 +18,7 @@ Di kesempatan kali ini kita akan membahas teknologi yang dapat membantu build da
 
 Container adalah unit perangkat lunak yang dapat dieksekusi yang mana kode aplikasi, library, dan dependency-nya dikemas, sehingga dapat dijalankan di mana saja serta mudah dan cepat untuk berpindah antar environment.
 
-![image](/images/posts/container.webp)
+![Diagram containerized applications: App A sampai App F berjalan di atas Docker, Host Operating System, dan Infrastructure](/images/posts/container.webp)
 
 ### Perbedaan Container dengan VM (Virtual Machine)
 
@@ -38,7 +39,7 @@ Docker mempermudah install dan running software tanpa memikirkan setup dan depen
 Benefit utama docker adalah mempermudah untuk membungkus application beserta dependency-nya kedalam sebuah standar unit untuk software development.
 
 ## Docker Architecture
-![image](/images/posts/docker-architecture.webp)
+![Diagram arsitektur Docker: client (docker build, pull, run) mengirim perintah ke Docker daemon di Docker host, yang mengelola images dan containers serta mengambil image dari registry](/images/posts/docker-architecture.webp)
 
 ### Docker Daemon
 
