@@ -49,3 +49,15 @@ export const nav = [
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
 ];
+
+// "Spoken at" strip on the home page, most recognisable first. Each entry
+// matches talks by event_name; the talk count comes from the talks collection
+// and entries with no matching talk are hidden.
+export const spokenAt: { name: string; match: RegExp }[] = [
+  { name: "AWS Summit Singapore", match: /AWS Summit/i },
+  { name: "PyCon APAC", match: /PyCon/i },
+  { name: "Google DevFest", match: /DevFest/i },
+  { name: "AWS Community Day", match: /AWS Community Day/i },
+  { name: "Dicoding Developer Conference", match: /Dicoding Developer Conference/i },
+  { name: "Badan Ekraf Developer Day", match: /Badan Ekraf/i },
+];

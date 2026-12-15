@@ -9,7 +9,7 @@ import CommunityRow from "@/components/CommunityRow.astro";
 import ClassCard from "@/components/ClassCard.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import OrgLogo from "@/components/OrgLogo.astro";
-import { communityRoles, site } from "@/config/site";
+import { communityRoles, site, spokenAt } from "@/config/site";
 import WritingRow from "@/components/WritingRow.astro";
 import { getCollection } from "astro:content";
 import { graph, personSchema, websiteSchema } from "@/lib/schema";
@@ -34,6 +34,9 @@ const talks = allTalks.slice(0, 3);
 // Picked at build time; the relative date ("3 days ago") updates in the browser.
 const nextTalk = allTalks.filter((t) => isUpcoming(t.data.date)).at(-1);
 const onStage = nextTalk ?? allTalks[0];
+const venues = spokenAt
+  .map((v) => ({ name: v.name, n: allTalks.filter((t) => v.match.test(t.data.event_name)).length }))
+  .filter((v) => v.n > 0);
 const community = (await getCommunity()).slice(0, 3);
 const { classes, trainings } = await getTeaching();
 // Latest 3 across trainings delivered in the Dicoding role and programs joined
@@ -155,6 +158,21 @@ const experiences = (await getCollection("experiences"))
     <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
       {talks.map((t) => <TalkCard talk={t} />)}
     </div>
+    {
+      venues.length > 0 && (
+        <div class="mt-10 flex flex-col gap-3 border-t border-line pt-6">
+          <h3 class="text-xs font-semibold tracking-widest text-muted uppercase">Spoken at</h3>
+          <ul class="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {venues.map((v) => (
+              <li class="font-display text-base font-bold tracking-tight text-fg/70">
+                {v.name}
+                {v.n > 1 && <span class="ml-1 align-super text-xs font-semibold text-accent-fg">×{v.n}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
   </section>
 
   <section class="container-page pt-22">
