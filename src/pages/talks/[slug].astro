@@ -16,7 +16,7 @@ const { talk } = Astro.props;
 const d = talk.data;
 const heading = talkHeading(talk);
 // Social preview: a 1200px JPEG of the stage photo (or the poster).
-const og = await getImage({ src: d.photo ?? d.image, width: 1200, format: "jpg" });
+const og = await getImage({ src: (d.photo ?? d.image)!, width: 1200, format: "jpg" });
 
 // Layout follows photo orientation (Astro knows each image's size):
 // - landscape main photo: one wide photo beside the event info
@@ -120,15 +120,17 @@ const jsonLd = graph(
           <h2 class="mb-2 text-sm font-semibold text-muted">About the event</h2>
           <p class="text-lg leading-relaxed">{d.description}</p>
         </div>
-        <Image
-          src={d.image}
-          alt={`Speaker card for "${heading}" at ${d.title}`}
-          widths={[380, 760]}
-          sizes="(min-width: 1024px) 380px, 100vw"
-          loading={d.photo ? "lazy" : "eager"}
-          fetchpriority={d.photo ? "auto" : "high"}
-          class="w-full max-w-[380px] rounded-2xl"
-        />
+        {d.image && (
+          <Image
+            src={d.image}
+            alt={`Speaker card for "${heading}" at ${d.title}`}
+            widths={[380, 760]}
+            sizes="(min-width: 1024px) 380px, 100vw"
+            loading={d.photo ? "lazy" : "eager"}
+            fetchpriority={d.photo ? "auto" : "high"}
+            class="w-full max-w-[380px] rounded-2xl"
+          />
+        )}
       </div>
     </div>
 

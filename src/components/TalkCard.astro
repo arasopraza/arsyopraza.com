@@ -11,26 +11,46 @@ interface Props {
   priority?: boolean;
 }
 const { talk, eager = false, priority = false } = Astro.props;
-const img = talk.data.photo ?? talk.data.image;
+const img = (talk.data.photo ?? talk.data.image)!;
 const alt = talk.data.photo
   ? (talk.data.photo_alt ?? `Arsy speaking at ${talk.data.title}`)
   : `Speaker card for "${talkHeading(talk)}" at ${talk.data.title}`;
 ---
 
 <a href={`/talks/${talk.id}`} class="group flex flex-col gap-3 no-underline">
-  <Image
-    src={img}
-    alt={alt}
-    width={720}
-    height={456}
-    fit="cover"
-    widths={[400, 560, 720]}
-    sizes="(min-width: 1200px) 362px, (min-width: 640px) 50vw, calc(100vw - 32px)"
-    quality={70}
-    loading={eager || priority ? "eager" : "lazy"}
-    fetchpriority={priority ? "high" : "auto"}
-    class="h-60 w-full rounded-2xl bg-placeholder object-cover transition group-hover:opacity-90"
-  />
+  {
+    talk.data.photo ? (
+      <Image
+        src={img}
+        alt={alt}
+        width={720}
+        height={456}
+        fit="cover"
+        widths={[400, 560, 720]}
+        sizes="(min-width: 1200px) 362px, (min-width: 640px) 50vw, calc(100vw - 32px)"
+        quality={70}
+        loading={eager || priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : "auto"}
+        class="h-60 w-full rounded-2xl bg-placeholder object-cover transition group-hover:opacity-90"
+      />
+    ) : (
+      // Posters are shown whole on a neutral panel, so their colours don't
+      // clash with the stage photos in the grid.
+      <div class="flex h-60 items-center justify-center rounded-2xl border border-line bg-surface p-5 transition group-hover:border-muted">
+        <Image
+          src={img}
+          alt={alt}
+          height={400}
+          widths={[200, 400]}
+          sizes="200px"
+          quality={75}
+          loading={eager || priority ? "eager" : "lazy"}
+          fetchpriority={priority ? "high" : "auto"}
+          class="max-h-full w-auto rounded-lg object-contain shadow-lg shadow-black/30"
+        />
+      </div>
+    )
+  }
   <span class="text-[13px] font-semibold text-accent-fg">
     {talk.data.event_name} · {monthYear(talk.data.date)}
   </span>
