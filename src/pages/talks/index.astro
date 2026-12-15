@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import profile from "@/assets/profile.webp";
 import Base from "@/layouts/Base.astro";
 import TalkCard from "@/components/TalkCard.astro";
+import TalkPassport from "@/components/TalkPassport.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import { site } from "@/config/site";
 import { getTalks, talkHeading } from "@/lib/content";
@@ -72,7 +73,9 @@ const bioShort = `Arsy Opraza Akma is a Software Engineer and tech educator spec
     </div>
   </section>
 
-  <section class="container-page pt-16">
+  <TalkPassport />
+
+  <section class="container-page pt-12">
     <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-x-6 gap-y-10">
       {talks.map((t, i) => <TalkCard talk={t} eager={i < 3} priority={i === 0} />)}
     </div>

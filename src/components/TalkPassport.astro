@@ -1,0 +1,88 @@
+---
+import { getTalks, monthYear } from "@/lib/content";
+
+// One postage stamp per talk, oldest first, so the passport fills up over time.
+// Talks without a location are left out.
+const talks = (await getTalks()).filter((t) => t.data.location).reverse();
+const cities = new Set(talks.map((t) => t.data.location!.city));
+const countries = new Set(talks.map((t) => t.data.location!.country));
+
+const codes: Record<string, string> = { Indonesia: "IDN", Singapore: "SGP", Malaysia: "MYS" };
+// A small fixed tilt per stamp so the row looks hand-placed but never changes between builds.
+const tilts = [-3, 2, -1.5, 3, -2.5, 1, -1, 2.5];
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+---
+
+{
+  talks.length > 0 && (
+    <section class="container-page pt-14" aria-labelledby="passport-title">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 id="passport-title" class="font-display text-2xl font-bold">Speaker passport</h2>
+        <p class="text-sm text-muted">
+          {count(talks.length, "stamp", "stamps")} · {count(cities.size, "city", "cities")} ·{" "}
+          {count(countries.size, "country", "countries")}
+        </p>
+      </div>
+      <ol class="-mx-4 mt-4 flex snap-x gap-5 overflow-x-auto px-4 py-6 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        {talks.map((t, i) => {
+          const loc = t.data.location!;
+          return (
+            <li class="shrink-0 snap-start">
+              <a
+                href={`/talks/${t.id}`}
+                class="stamp group relative block no-underline transition duration-200 hover:z-10 hover:-translate-y-1"
+                style={`--tilt: ${tilts[i % tilts.length]}deg`}
+                aria-label={`${t.data.title}, ${loc.city}, ${monthYear(t.data.date)}`}
+              >
+                <span class="flex h-full flex-col justify-between border border-dashed border-accent-fg/50 bg-surface p-3">
+                  <span class="flex justify-between text-[10px] font-semibold tracking-widest text-muted">
+                    <span>{codes[loc.country] ?? loc.country.slice(0, 3).toUpperCase()}</span>
+                    <span>{t.data.date.getUTCFullYear()}</span>
+                  </span>
+                  <span class="font-display text-[17px] leading-tight font-bold text-balance text-accent-fg uppercase">
+                    {loc.city.split(",")[0]}
+                  </span>
+                  <span class="line-clamp-2 text-[11px] leading-snug text-muted">{t.data.event_name}</span>
+                </span>
+                <span
+                  class="postmark absolute -right-3 -bottom-3 flex size-12 items-center justify-center rounded-full border-2 border-accent-fg/60 text-center text-[8px] leading-none font-bold tracking-wide text-accent-fg uppercase"
+                  aria-hidden="true"
+                >
+                  {monthYear(t.data.date).split(" ")[0]}
+                  <br />
+                  {String(t.data.date.getUTCFullYear()).slice(2)}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  )
+}
+
+<style>
+  /* Perforated edge: a grid of page-coloured holes behind a solid inner card.
+     Width and height are multiples of the 12px hole spacing so holes land evenly on every edge. */
+  .stamp {
+    width: 132px;
+    height: 168px;
+    padding: 6px;
+    rotate: var(--tilt);
+    background: radial-gradient(circle at center, transparent 3px, var(--surface) 3.5px) -6px -6px / 12px 12px;
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.18));
+  }
+  .stamp:hover {
+    rotate: 0deg;
+  }
+  .postmark {
+    rotate: -18deg;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    backdrop-filter: blur(1px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stamp {
+      transition: none;
+    }
+  }
+</style>
