@@ -87,11 +87,15 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
       >Skip to content</a
     >
-    <header class="container-page flex flex-wrap items-center justify-between gap-4 py-6">
+    <!-- Phones: logo + actions on the first row, the links spread across the second. -->
+    <header class="container-page flex flex-wrap items-center gap-x-6 gap-y-4 py-6">
       <a href="/" class="font-display text-xl font-bold no-underline">
         {site.shortName}<span class="text-accent-fg">.</span>
       </a>
-      <nav aria-label="Main" class="flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
+      <nav
+        aria-label="Main"
+        class="order-last flex w-full items-center justify-between text-[15px] sm:order-none sm:ml-auto sm:w-auto sm:justify-start sm:gap-6"
+      >
         {
           links.map((l) => (
             <a
@@ -106,6 +110,8 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
             </a>
           ))
         }
+      </nav>
+      <div class="ml-auto flex items-center gap-3 sm:ml-0">
         <button
           type="button"
           id="theme-toggle"
@@ -137,7 +143,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
           >
         </button>
         <a href="/#contact" class="btn btn-accent min-h-10 px-[18px] py-2.5">Contact</a>
-      </nav>
+      </div>
     </header>
 
     <main id="main" class="flex-1">

@@ -39,8 +39,8 @@ const talks = defineCollection({
       talk_title: z.string().max(160).optional(),
       description: z.string().max(1000),
       date: z.coerce.date(),
-      // Event poster / speaker card.
-      image: image(),
+      // Event poster / speaker card. Optional when there is a stage photo.
+      image: image().optional(),
       // Real stage photo; shown instead of the poster on cards when present.
       photo: image().optional(),
       // Describe what the photo shows (alt text); a generic one is used if empty.
@@ -57,7 +57,7 @@ const talks = defineCollection({
         .optional(),
       slides_url: z.url().optional(),
       video_url: z.url().optional(),
-    }),
+    }).refine((d) => d.image || d.photo, { message: "Talks need an `image` (poster) or a `photo`." }),
 });
 
 const community = defineCollection({

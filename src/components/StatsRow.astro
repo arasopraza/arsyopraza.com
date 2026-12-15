@@ -5,10 +5,10 @@ const stats = await getStats();
 
 {
   stats.length > 0 && (
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-px overflow-hidden rounded-[20px] border border-line bg-line">
+    <div class="grid grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-px overflow-hidden rounded-[20px] border border-line bg-line">
       {stats.map((s) => (
-        <div class="bg-surface p-7">
-          <div class="font-display text-4xl font-bold tracking-tight sm:text-[44px]">
+        <div class="bg-surface p-5 sm:p-7">
+          <div class="font-display text-3xl font-bold tracking-tight sm:text-[44px]">
             {formatStat(s.value, s.rounded)}
           </div>
           <div class="mt-1 text-sm text-muted">{s.label}</div>

@@ -9,7 +9,8 @@ import { site } from "@/config/site";
 import { collectionPageSchema, graph, personRef } from "@/lib/schema";
 
 const items = await getCommunity();
-const highlights = items.filter((i) => i.data.highlight);
+// A highlight needs a photo or recap; without them the card looks unfinished.
+const highlights = items.filter((i) => i.data.highlight && (i.data.photo || i.data.recap));
 // Soonest upcoming first; past events stay newest first.
 const upcoming = items.filter((i) => isUpcoming(i.data.date)).reverse();
 const past = items.filter((i) => !isUpcoming(i.data.date));
@@ -23,7 +24,8 @@ const stats = [
   { value: meetups, label: "Meetups organized" },
   { value: items.length - meetups, label: "Community events" },
   { value: attendees, label: "Attendees in total" },
-].filter((s) => s.value > 0);
+  // A count of 1 reads weaker than leaving the stat out.
+].filter((s) => s.value > 1);
 const filters = [
   ["all", "All"],
   ["meetup", "Meetups"],
@@ -80,7 +82,8 @@ const jsonLd = graph(
       }
     </div>
     {
-      stats.length > 0 && (
+      // One stat alone stretches across the row; the event list below covers it.
+      stats.length > 1 && (
         <div class="mt-6 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-px overflow-hidden rounded-2xl border border-line bg-line">
           {stats.map((s) => (
             <div class="bg-bg px-6 py-5">
