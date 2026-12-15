@@ -22,6 +22,8 @@ const medium = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/medium" }),
   schema: z.object({
     title: z.string(),
+    // One line on what the post covers, shown on /blog.
+    description: z.string().max(200).optional(),
     date: z.coerce.date(),
     url: z.url(),
     lang: z.enum(["en", "id"]),

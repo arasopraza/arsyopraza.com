@@ -103,6 +103,7 @@ const sources: Record<string, string> = {
   // Medium publication on its own domain.
   "levelup.gitconnected.com": "Medium",
   "builder.aws.com": "AWS Builder",
+  "dev.to": "DEV",
 };
 // Match the host or any subdomain (arasopraza.medium.com -> Medium).
 export const sourceLabel = (url: string) => {
@@ -131,6 +132,7 @@ export async function getWriting(): Promise<WritingItem[]> {
       date: m.data.date,
       lang: m.data.lang,
       href: m.data.url,
+      description: m.data.description,
       external: true,
       source: sourceLabel(m.data.url),
     }));
