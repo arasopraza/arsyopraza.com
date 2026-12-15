@@ -5,8 +5,19 @@ import { site } from "@/config/site";
 import { getWriting } from "@/lib/content";
 import { collectionPageSchema, graph, personRef } from "@/lib/schema";
 const writing = await getWriting();
+// Newest year first; posts inside a year stay newest first.
+const years = [...new Set(writing.map((w) => w.date.getUTCFullYear()))].map((year) => ({
+  year,
+  posts: writing.filter((w) => w.date.getUTCFullYear() === year),
+}));
+const langCount = (lang: "en" | "id") => writing.filter((w) => w.lang === lang).length;
+const filters = [
+  { id: "all", label: "All", n: writing.length },
+  { id: "en", label: "English", n: langCount("en") },
+  { id: "id", label: "Indonesian", n: langCount("id") },
+];
 const pageDescription = "Writing by Arsy Opraza Akma on software engineering, cloud, AI and learning.";
-// Local posts and posts published elsewhere (Medium, AWS Builder Center).
+// Local posts and posts published elsewhere (Medium, AWS Builder Center, DEV).
 const jsonLd = graph(
   collectionPageSchema(
     { url: `${site.url}/blog`, name: "Writing by Arsy Opraza Akma", description: pageDescription },
@@ -29,8 +40,56 @@ const jsonLd = graph(
       Notes on software engineering, cloud, AI and learning. Posts marked ↗ open on the site where
       they were published, such as <a href={site.social.medium} class="font-semibold text-accent-fg">Medium</a>.
     </p>
-    <div class="mt-10 flex flex-col border-t border-line">
-      {writing.map((w) => <WritingRow item={w} showDescription />)}
+    {
+      filters.every((f) => f.n > 0) && (
+        <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by language">
+          {filters.map((f) => (
+            <button
+              type="button"
+              data-lang-filter={f.id}
+              aria-pressed={f.id === "all" ? "true" : "false"}
+              class="min-h-10 rounded-full border border-line px-3.5 py-2 text-[13px] font-semibold aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
+            >
+              {f.label} <span class="opacity-60">{f.n}</span>
+            </button>
+          ))}
+        </div>
+      )
+    }
+    <div id="posts" class="mt-10 flex flex-col gap-10">
+      {
+        years.map(({ year, posts }) => (
+          <section data-year aria-labelledby={`year-${year}`}>
+            <h2 id={`year-${year}`} class="mb-3 font-display text-2xl font-bold">
+              {year}
+            </h2>
+            <ul class="flex flex-col border-t border-line">
+              {posts.map((w) => (
+                <li data-lang={w.lang}>
+                  <WritingRow item={w} showDescription monthOnly />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
     </div>
   </section>
 </Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-lang-filter]");
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const lang = b.dataset.langFilter;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      document.querySelectorAll<HTMLElement>("#posts [data-lang]").forEach((row) => {
+        row.hidden = lang !== "all" && row.dataset.lang !== lang;
+      });
+      // Hide a year when the filter leaves it empty.
+      document.querySelectorAll<HTMLElement>("#posts [data-year]").forEach((y) => {
+        y.hidden = !y.querySelector("[data-lang]:not([hidden])");
+      });
+    }),
+  );
+</script>
