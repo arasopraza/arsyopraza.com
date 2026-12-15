@@ -159,11 +159,13 @@ export async function getMentoring() {
 }
 
 // Featured first, then newest first; undated projects go last within each group.
+// Featured first, then newest. A project without a date is ongoing work
+// (e.g. the grading system still maintained at Dicoding), so it sorts first.
 export async function getProjects() {
   return (await getCollection("projects")).sort(
     (a, b) =>
       Number(b.data.featured) - Number(a.data.featured) ||
-      (b.data.date ?? "").localeCompare(a.data.date ?? ""),
+      (b.data.date ?? "9999").localeCompare(a.data.date ?? "9999"),
   );
 }
 
