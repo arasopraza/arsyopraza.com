@@ -61,3 +61,16 @@ export const spokenAt: { name: string; match: RegExp }[] = [
   { name: "Dicoding Developer Conference", match: /Dicoding Developer Conference/i },
   { name: "Badan Ekraf Developer Day", match: /Badan Ekraf/i },
 ];
+
+// "Trained with" logo strip in the home page Teaching section: organisations
+// behind trainings and programs already listed on /teaching. Logos live in
+// public/logos/ (from Wikimedia, resized to 112px tall). `label` is text shown
+// beside the logo; `emblem` marks square crests, drawn taller than wordmarks.
+export const trainedWith: { name: string; logo: string; label?: string; emblem?: boolean }[] = [
+  { name: "Kemenko Perekonomian RI", logo: "/logos/garuda-pancasila.png", label: "Kemenko Perekonomian", emblem: true },
+  { name: "Direktorat SMK, Kemendikdasmen", logo: "/logos/kemendikdasmen.png", label: "Direktorat SMK", emblem: true },
+  { name: "Universitas Gadjah Mada", logo: "/logos/ugm.png", label: "UGM", emblem: true },
+  { name: "Google for Education", logo: "/logos/google-for-education.png" },
+  { name: "Accenture", logo: "/logos/accenture.png" },
+  { name: "DBS Foundation", logo: "/logos/dbs.png", label: "Foundation" },
+];

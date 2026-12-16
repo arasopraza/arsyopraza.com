@@ -9,7 +9,7 @@ import CommunityRow from "@/components/CommunityRow.astro";
 import ClassCard from "@/components/ClassCard.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import OrgLogo from "@/components/OrgLogo.astro";
-import { communityRoles, site, spokenAt } from "@/config/site";
+import { communityRoles, site, spokenAt, trainedWith } from "@/config/site";
 import WritingRow from "@/components/WritingRow.astro";
 import { getCollection } from "astro:content";
 import { graph, personSchema, websiteSchema } from "@/lib/schema";
@@ -240,6 +240,28 @@ const experiences = (await getCollection("experiences"))
               ))}
             </ul>
           </>
+        )}
+        {trainedWith.length > 0 && (
+          <div class="mt-10 flex flex-col gap-4">
+            <h3 class="text-xs font-semibold tracking-widest text-muted uppercase">Trained with</h3>
+            <ul class="flex flex-wrap items-center gap-3">
+              {trainedWith.map((o) => (
+                <li
+                  class="flex h-12 items-center gap-2 rounded-xl bg-white px-3.5 text-sm font-semibold text-[#0e1116]"
+                  title={o.name}
+                >
+                  <img
+                    src={o.logo}
+                    alt={o.label ? "" : o.name}
+                    loading="lazy"
+                    class:list={["w-auto object-contain", o.emblem ? "h-8" : "h-5"]}
+                  />
+                  {o.label && <span aria-hidden="true">{o.label}</span>}
+                  {o.label && <span class="sr-only">{o.name}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </section>
     )
