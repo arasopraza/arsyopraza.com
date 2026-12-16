@@ -244,23 +244,31 @@ const experiences = (await getCollection("experiences"))
         {trainedWith.length > 0 && (
           <div class="mt-10 flex flex-col gap-4">
             <h3 class="text-xs font-semibold tracking-widest text-muted uppercase">Trained with</h3>
-            <ul class="flex flex-wrap items-center gap-3">
-              {trainedWith.map((o) => (
-                <li
-                  class="flex h-12 items-center gap-2 rounded-xl bg-white px-3.5 text-sm font-semibold text-[#0e1116]"
-                  title={o.name}
-                >
-                  <img
-                    src={o.logo}
-                    alt={o.label ? "" : o.name}
-                    loading="lazy"
-                    class:list={["w-auto object-contain", o.emblem ? "h-8" : "h-5"]}
-                  />
-                  {o.label && <span aria-hidden="true">{o.label}</span>}
-                  {o.label && <span class="sr-only">{o.name}</span>}
-                </li>
-              ))}
-            </ul>
+            {/* Marquee: the list is rendered twice and the track slides by one copy's
+                width, so the loop is seamless. The copy is hidden from screen readers. */}
+            <div class="marquee overflow-hidden">
+              <div class="marquee-track flex w-max">
+                {[false, true].map((copy) => (
+                  <ul class="flex flex-none items-center gap-3 pr-3" aria-hidden={copy ? "true" : undefined}>
+                    {trainedWith.map((o) => (
+                      <li
+                        class="flex h-12 flex-none items-center gap-2 rounded-xl bg-white px-3.5 text-sm font-semibold whitespace-nowrap text-[#0e1116]"
+                        title={o.name}
+                      >
+                        <img
+                          src={o.logo}
+                          alt={o.label || copy ? "" : o.name}
+                          loading="lazy"
+                          class:list={["w-auto object-contain", o.emblem ? "h-8" : "h-5"]}
+                        />
+                        {o.label && <span aria-hidden="true">{o.label}</span>}
+                        {o.label && !copy && <span class="sr-only">{o.name}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
           </div>
         )}
       </section>
@@ -323,3 +331,37 @@ const experiences = (await getCollection("experiences"))
             : rtf.format(Math.round(days / 365), "year");
   });
 </script>
+
+<style>
+  .marquee {
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-track {
+    animation: marquee 35s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+  /* No motion: a static, wrapping list and no duplicate. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      mask-image: none;
+    }
+    .marquee-track {
+      animation: none;
+      width: auto;
+    }
+    .marquee-track > ul {
+      flex-wrap: wrap;
+      flex-shrink: 1;
+    }
+    .marquee-track > ul + ul {
+      display: none;
+    }
+  }
+</style>
