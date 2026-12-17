@@ -5,10 +5,10 @@ export const site = {
   shortName: "arsy",
   url: "https://arsyopraza.dev",
   description:
-    "Arsy Opraza Akma: software engineer and speaker who has taught 816k+ developers back-end, cloud and AI at Dicoding.",
+    "Arsy Opraza Akma: back-end, cloud and AI engineer and speaker whose Dicoding classes have reached 816k+ developers.",
   // 816k+ = learners across the Dicoding classes in src/content/teaching (see StatsRow).
   headline:
-    "I build software and teach 816k+ developers back-end, cloud and AI.",
+    "Back-end, cloud and AI engineer. My classes reached 816k+ developers.",
   // One line under the headline: current role only.
   status: "Lead Curriculum Developer at Dicoding",
   badges: "AWS Community Builder · AWS User Group Leader",
