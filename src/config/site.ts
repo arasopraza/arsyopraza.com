@@ -6,9 +6,8 @@ export const site = {
   url: "https://arsyopraza.dev",
   description:
     "Arsy Opraza Akma: back-end and cloud engineer who teaches and speaks on back-end, cloud and AI, with Dicoding classes that have reached 816k+ developers.",
-  // 816k+ = learners across the Dicoding classes in src/content/teaching (see StatsRow).
-  headline:
-    "Back-end and cloud engineer. My classes reached 816k+ developers.",
+  // Written for employers (engineer first) and training/speaking clients (teaches).
+  headline: "Back-end and cloud engineer who can teach it, too.",
   // One line under the headline: current role only.
   status: "Lead Curriculum Developer at Dicoding",
   badges: "AWS Community Builder · AWS User Group Leader",
