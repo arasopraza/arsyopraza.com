@@ -35,10 +35,12 @@ export const communityRoles: {
     title: "AWS Community Builder",
     since: 2025,
     detail:
-      "AWS program for people who share technical knowledge with the community, with direct access to AWS product teams.",
+      "Wrote on AWS Builder Center and the AWS Community Builders blog on DEV, from RAG with Amazon Bedrock to serverless with AWS Lambda. Spoke at AWS Summit Singapore and AWS Community Days in Indonesia and Malaysia.",
   },
   {
     title: "AWS User Group Leader",
+    // Started October 2025; shown as a year to match the Community Builder card.
+    since: 2025,
     detail: "Lead of AWS User Group Bandung · 670+ members on Meetup",
   },
 ];
