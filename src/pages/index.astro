@@ -261,20 +261,23 @@ const experiences = (await getCollection("experiences"))
             <div class="marquee overflow-hidden">
               <div class="marquee-track flex w-max">
                 {[false, true].map((copy) => (
-                  <ul class="flex flex-none items-center gap-3 pr-3" aria-hidden={copy ? "true" : undefined}>
+                  <ul
+                    class="flex flex-none items-center gap-3 pr-3"
+                    aria-hidden={copy ? "true" : undefined}
+                    inert={copy || undefined}
+                  >
+                    {/* One accessible name per logo: the image's alt is the full name
+                        ("DBS Foundation"), and the visible label next to it is hidden from
+                        screen readers. No title attribute, which some readers announce again. */}
                     {trainedWith.map((o) => (
-                      <li
-                        class="flex h-12 flex-none items-center gap-2 rounded-xl bg-white px-3.5 text-sm font-semibold whitespace-nowrap text-[#0e1116]"
-                        title={o.name}
-                      >
+                      <li class="flex h-12 flex-none items-center gap-2 rounded-xl bg-white px-3.5 text-sm font-semibold whitespace-nowrap text-[#0e1116]">
                         <img
                           src={o.logo}
-                          alt={o.label || copy ? "" : o.name}
+                          alt={copy ? "" : o.name}
                           loading="lazy"
                           class:list={["w-auto object-contain", o.emblem ? "h-8" : "h-5"]}
                         />
                         {o.label && <span aria-hidden="true">{o.label}</span>}
-                        {o.label && !copy && <span class="sr-only">{o.name}</span>}
                       </li>
                     ))}
                   </ul>
