@@ -13,8 +13,10 @@ const mentorPrograms = mentoring.filter((m) => m.data.role === "mentor");
 const trainerPrograms = mentoring.filter((m) => m.data.role === "trainer");
 const lectures = mentoring.filter((m) => m.data.role === "lecturer");
 const learners = classes.reduce((s, c) => s + (c.data.learners ?? 0), 0);
-const authored = classes.filter((c) => c.data.role.startsWith("Author")).length;
-const contributed = classes.length - authored;
+const authoredClasses = classes.filter((c) => c.data.role.startsWith("Author"));
+const contributedClasses = classes.filter((c) => !c.data.role.startsWith("Author"));
+const authored = authoredClasses.length;
+const contributed = contributedClasses.length;
 const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 const allClasses = classes.length === 2 ? "both" : `all ${words[classes.length] ?? classes.length}`;
 // Participant counts exist for only some trainings and none of the programs, so a
@@ -85,9 +87,16 @@ const learnersAsOf = monthYear(
   {
     classes.length > 0 && (
       <section class="container-page pt-18">
-        <h2 class="h-section mb-7">Classes</h2>
+        <h2 class="h-section">Classes I authored</h2>
+        <p class="mt-3 mb-7 max-w-2xl text-muted">Classes I designed and wrote from scratch, and still review.</p>
         <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-6">
-          {classes.map((c) => (
+          {authoredClasses.map((c) => (
+            <ClassCard item={c} detailed />
+          ))}
+        </div>
+        <h2 class="h-section mt-14 mb-7">Classes I contributed to</h2>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-6">
+          {contributedClasses.map((c) => (
             <ClassCard item={c} />
           ))}
         </div>

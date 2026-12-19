@@ -1,12 +1,20 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { monthYear } from "@/lib/content";
 
 interface Props {
   item: CollectionEntry<"teaching">;
+  // Detailed cards (authored classes on /teaching) show level, release month and a
+  // description instead of the role, which the section heading already states.
+  detailed?: boolean;
 }
-const { item } = Astro.props;
+const { item, detailed = false } = Astro.props;
 const d = item.data;
 const Tag = d.url ? "a" : "div";
+// Org and as-of date are the same on every card; the section intro and footnote cover them.
+const meta = detailed
+  ? [d.level, d.released && `Released ${monthYear(d.released)}`]
+  : [d.role, d.year];
 ---
 
 <Tag
@@ -16,10 +24,8 @@ const Tag = d.url ? "a" : "div";
   {d.logo && <img src={d.logo} alt="" loading="lazy" class="size-16 flex-none rounded-[14px] object-cover" />}
   <div class="flex min-w-0 flex-auto flex-col gap-1.5">
     <span class="font-display text-xl leading-snug font-bold">{d.title}</span>
-    <span class="text-sm text-muted">
-      {/* Org and as-of date are the same on every card; the section intro and footnote cover them. */}
-      {[d.role, d.year].filter(Boolean).join(" · ")}
-    </span>
+    <span class="text-sm text-muted">{meta.filter(Boolean).join(" · ")}</span>
+    {detailed && d.description && <span class="text-[15px] leading-relaxed">{d.description}</span>}
     <span class="mt-2.5 flex flex-wrap justify-between gap-2 text-sm">
       <span>
         <strong>{(d.learners ?? 0).toLocaleString("en-US")}</strong>{" "}
