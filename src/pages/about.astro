@@ -13,20 +13,15 @@ import { getProjects } from "@/lib/content";
 import { tenure } from "@/lib/tenure";
 
 const experiences = (await getCollection("experiences")).sort((a, b) => a.data.order - b.data.order);
-// Consecutive roles at the same company are grouped, LinkedIn-style, so promotions
-// read as one job with several positions rather than separate employers.
-const companies = experiences.reduce<{ company: string; icon?: string; roles: typeof experiences }[]>((acc, e) => {
-  const last = acc.at(-1);
-  if (last?.company === e.data.company) last.roles.push(e);
-  else acc.push({ company: e.data.company, icon: e.data.icon, roles: [e] });
-  return acc;
-}, []);
+// Current company: one entry with its roles as a timeline (LinkedIn-style), so promotions
+// read as one job. Past jobs collapse into a single "Earlier" line.
+const current = experiences.filter((e) => e.data.company === experiences[0].data.company);
+const earlier = experiences.filter((e) => e.data.company !== experiences[0].data.company && e.data.earlier);
 // "Aug 2023 - Present" + "Nov 2025 - Apr 2026" → span from the oldest start to the newest end.
-const [start, end] = [(d: string) => d.split(" - ")[0], (d: string) => d.split(" - ")[1] ?? d];
-const companySpan = (roles: typeof experiences) => ({
-  from: start(roles.at(-1)!.data.duration),
-  to: end(roles[0].data.duration),
-});
+const from = current.at(-1)!.data.duration.split(" - ")[0];
+const to = current[0].data.duration.split(" - ")[1] ?? current[0].data.duration;
+const promotions = ["", "Promoted once", "Promoted twice"][current.length - 1] ?? `Promoted ${current.length - 1} times`;
+const dash = (d: string) => d.replace(" - ", " – ");
 const projects = await getProjects();
 const jsonLd = graph(
   { "@type": "ProfilePage", url: `${site.url}/about`, mainEntity: { "@id": personId } },
@@ -79,54 +74,55 @@ const issuedLabel = (ym: string) =>
 
   <section id="experience" class="container-page scroll-mt-8 pt-18">
     <SectionHeader title="Experience" />
-    <ol class="flex flex-col border-l-2 border-line pl-6">
-      {
-        companies.map((c) => (
-          <li class="relative pb-8 last:pb-0">
-            <span class="absolute top-2 -left-[31px] size-3 rounded-full bg-accent" aria-hidden="true" />
-            <div class="flex items-start gap-4">
-              <OrgLogo src={c.icon} name={c.company} />
-              {c.roles.length === 1 ? (
-                <div class="min-w-0">
-                  <h3 class="font-display text-xl font-bold">{c.roles[0].data.title}</h3>
-                  <p class="text-sm text-muted">
-                    {c.company} · {c.roles[0].data.duration}
-                  </p>
-                  {c.roles[0].data.description && <p class="mt-2 leading-relaxed">{c.roles[0].data.description}</p>}
-                </div>
-              ) : (
-                <div class="min-w-0">
-                  <h3 class="font-display text-xl font-bold">{c.company}</h3>
-                  {(() => {
-                    const { from, to } = companySpan(c.roles);
-                    return (
-                      <p class="text-sm text-muted">
-                        {from} - {to} ·{" "}
-                        <span data-tenure-from={to === "Present" ? from : undefined}>{tenure(from, to)}</span>
-                      </p>
-                    );
-                  })()}
-                  <ol class="mt-4 flex flex-col">
-                    {c.roles.map((e) => (
-                      <li class="relative pb-6 pl-6 last:pb-0">
-                        <span class="absolute top-2 left-0 size-2 rounded-full bg-muted" aria-hidden="true" />
-                        <span
-                          class="absolute top-5 bottom-0 left-[3px] w-0.5 bg-line [li:last-child>&]:hidden"
-                          aria-hidden="true"
-                        />
-                        <h4 class="font-display text-lg font-bold">{e.data.title}</h4>
-                        <p class="text-sm text-muted">{e.data.duration}</p>
-                        {e.data.description && <p class="mt-2 leading-relaxed">{e.data.description}</p>}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+    <div class="flex items-start gap-4">
+      <OrgLogo src={current[0].data.icon} name={current[0].data.company} />
+      <div class="min-w-0">
+        <h3 class="font-display text-xl font-bold">{current[0].data.company}</h3>
+        <p class="text-sm text-muted">
+          {from} – {to} ·{" "}
+          <span data-tenure-from={to === "Present" ? from : undefined}>{tenure(from, to)}</span>
+          {promotions && ` · ${promotions}`}
+        </p>
+        <ol class="mt-5 flex flex-col">
+          {
+            current.map((e) => (
+              <li class="relative pb-7 pl-6 last:pb-0">
+                <span class="absolute top-2 left-0 size-2.5 rounded-full bg-accent" aria-hidden="true" />
+                <span
+                  class="absolute top-6 bottom-0 left-[4px] w-0.5 bg-line [li:last-child>&]:hidden"
+                  aria-hidden="true"
+                />
+                <h4 class="font-display text-lg font-bold">
+                  {e.data.title}
+                  {e.data.tagline && <span class="font-medium text-muted"> — {e.data.tagline}</span>}
+                </h4>
+                <p class="text-sm text-muted">{dash(e.data.duration)}</p>
+                {(e.data.story ?? e.data.description) && (
+                  <p class="mt-2 max-w-[680px] leading-relaxed">{e.data.story ?? e.data.description}</p>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+    {
+      earlier.length > 0 && (
+        <div class="mt-10 border-t border-line pt-6">
+          <h3 class="font-display text-lg font-bold">Earlier</h3>
+          <p class="mt-2 max-w-[820px] leading-relaxed text-muted">
+            {earlier.map((e) => e.data.earlier).join(" · ")}
+          </p>
+        </div>
+      )
+    }
+    {
+      site.cv && (
+        <a href={site.cv} download class="mt-6 inline-block font-semibold text-accent-fg">
+          Full CV (PDF) ↓
+        </a>
+      )
+    }
   </section>
 
   <section id="projects" class="container-page scroll-mt-8 pt-18">
@@ -137,7 +133,7 @@ const issuedLabel = (ym: string) =>
   </section>
 
   <section id="certifications" class="container-page scroll-mt-8 pt-18">
-    <SectionHeader title="Certifications" />
+    <SectionHeader title="Certifications" href={site.credly} linkLabel="View badges on Credly" external />
     <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-6">
       {
         certifications.map((c) => {

@@ -145,7 +145,13 @@ const experiences = defineCollection({
     company: z.string().max(100),
     duration: z.string().max(50),
     icon: z.string().optional(),
+    // Full CV-style description; kept as the source for the CV.
     description: z.string().max(1000).optional(),
+    // About page: short label after the title ("Leading the team") and a first-person story.
+    tagline: z.string().max(40).optional(),
+    story: z.string().max(400).optional(),
+    // About page "Earlier" line for past jobs, e.g. "Back-end engineer at HappyHomes (…)".
+    earlier: z.string().max(200).optional(),
     order: z.number().int().min(1),
   }),
 });
