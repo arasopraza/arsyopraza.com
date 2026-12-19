@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import { communityRoles, site } from "@/config/site";
 import {
   cityCountry,
-  formatStat,
   getCommunity,
   getTalks,
   getTeaching,
@@ -23,7 +22,7 @@ export const GET: APIRoute = async () => {
     getWriting(),
     getCollection("certifications"),
   ]);
-  const learners = classes.reduce((s, c) => s + (c.data.learners ?? 0), 0);
+  const authored = classes.filter((c) => c.data.role.startsWith("Author")).length;
   const abs = (path: string) => new URL(path, site.url).toString();
 
   const lines = [
@@ -38,14 +37,14 @@ export const GET: APIRoute = async () => {
     "",
     `- [Talks and speaker kit](${abs("/talks")}): ${talks.filter((t) => !isUpcoming(t.data.date)).length} conference and meetup talks given, speaker bio and topics`,
     `- [Community](${abs("/community")}): AWS User Group Bandung meetups and events organized`,
-    `- [Teaching](${abs("/teaching")}): Dicoding classes (${formatStat(learners, true)} enrolled learners), trainings, mentoring and guest lectures`,
-    `- [About](${abs("/about")}): experience, projects and certifications`,
+    `- [Teaching](${abs("/teaching")}): Dicoding classes (${authored} authored, ${classes.length - authored} contributed to), trainings, mentoring and guest lectures`,
+    `- [About](${abs("/about")}): experience, recommendations, projects and certifications`,
     `- [Blog](${abs("/blog")}): writing on software engineering, cloud and AI (English and Indonesian)`,
     "",
     "## Talks",
     "",
     ...talks.map(
-      (t) => `- [${talkHeading(t)}](${abs(`/talks/${t.id}`)}): ${t.data.event_name}, ${t.data.location ? `${cityCountry(t.data.location)}, ` : ""}${monthYear(t.data.date)}`,
+      (t) => `- [${talkHeading(t)}](${abs(`/talks/${t.id}`)}): ${t.data.event_name}, ${t.data.location ? `${cityCountry(t.data.location)}, ` : ""}${monthYear(t.data.date)}${isUpcoming(t.data.date) ? " (upcoming)" : ""}`,
     ),
     "",
     "## Dicoding classes",
