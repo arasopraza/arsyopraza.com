@@ -22,6 +22,9 @@ export const site = {
     tiktok: "https://www.tiktok.com/@arasopraza",
   },
   awsugBandung: "https://www.meetup.com/aws-user-group-bandung/",
+  // CV for recruiters, e.g. "/arsy-opraza-akma-cv.pdf" in public/. The About page shows
+  // a "Download my CV" button only when this is set.
+  cv: undefined as string | undefined,
 };
 
 // Role cards at the top of /community. Fill in `since` and `detail`

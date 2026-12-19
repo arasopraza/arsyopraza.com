@@ -2,8 +2,9 @@
 import { site } from "@/config/site";
 
 // Wordings for the contact band; each page picks one. `join` swaps the
-// LinkedIn button for a link to join the user group on Meetup.
-const variants: Record<string, { title: string; body: string; join?: boolean }> = {
+// LinkedIn button for a link to join the user group on Meetup; `cv` swaps the
+// buttons for "Download my CV" and "Email me".
+const variants: Record<string, { title: string; body?: string; join?: boolean; cv?: boolean }> = {
   together: {
     title: "Planning an event or hiring?",
     body: "I speak at conferences and meetups and run workshops. For speaking, training or engineering roles, email is the fastest way to reach me.",
@@ -12,9 +13,9 @@ const variants: Record<string, { title: string; body: string; join?: boolean }> 
     title: "Need a speaker?",
     body: "Send me the event, date, audience and the topic you have in mind, and I'll reply with what I can offer.",
   },
-  collab: {
-    title: "Working on something similar?",
-    body: "Community events, training or technical writing: email me with what you have in mind.",
+  hire: {
+    title: "Hiring or collaborating?",
+    cv: true,
   },
   training: {
     title: "Need a trainer for your program?",
@@ -28,10 +29,12 @@ const variants: Record<string, { title: string; body: string; join?: boolean }> 
 };
 
 interface Props {
-  variant?: "together" | "talk" | "collab" | "training" | "community";
+  variant?: "together" | "talk" | "hire" | "training" | "community";
 }
 const { variant = "together" } = Astro.props;
 const copy = variants[variant];
+// The CV button only renders once site.cv points at a PDF, so the link is never broken.
+const hasCv = Boolean(site.cv);
 ---
 
 <section id="contact" class="container-page scroll-mt-8 pt-22">
@@ -42,11 +45,28 @@ const copy = variants[variant];
       <h2 class="font-display text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
         {copy.title}
       </h2>
-      <p class="mt-3 text-[17px]">{copy.body}</p>
+      {copy.body && <p class="mt-3 text-[17px]">{copy.body}</p>}
     </div>
     <div class="flex flex-wrap gap-3">
       {
-        copy.join ? (
+        copy.cv ? (
+          <>
+            {hasCv && (
+              <a href={site.cv} download class="btn bg-on-accent text-white hover:opacity-90">
+                Download my CV ↓
+              </a>
+            )}
+            <a
+              href={`mailto:${site.email}`}
+              class:list={[
+                "btn",
+                hasCv ? "border-[1.5px] border-on-accent hover:bg-on-accent/10" : "bg-on-accent text-white hover:opacity-90",
+              ]}
+            >
+              Email me
+            </a>
+          </>
+        ) : copy.join ? (
           <>
             <a href={site.awsugBandung} class="btn bg-on-accent text-white hover:opacity-90">
               Join on Meetup ↗
