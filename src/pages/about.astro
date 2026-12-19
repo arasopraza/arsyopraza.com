@@ -12,6 +12,30 @@ import ProjectCard from "@/components/ProjectCard.astro";
 import { getProjects } from "@/lib/content";
 
 const experiences = (await getCollection("experiences")).sort((a, b) => a.data.order - b.data.order);
+// Consecutive roles at the same company are grouped, LinkedIn-style, so promotions
+// read as one job with several positions rather than separate employers.
+const companies = experiences.reduce<{ company: string; icon?: string; roles: typeof experiences }[]>((acc, e) => {
+  const last = acc.at(-1);
+  if (last?.company === e.data.company) last.roles.push(e);
+  else acc.push({ company: e.data.company, icon: e.data.icon, roles: [e] });
+  return acc;
+}, []);
+// "Aug 2023 - Present" + "Nov 2025 - Apr 2026" → span from the oldest start to the newest end.
+const [start, end] = [(d: string) => d.split(" - ")[0], (d: string) => d.split(" - ")[1] ?? d];
+const months = (from: string, to: string) => {
+  const parse = (m: string) => (m === "Present" ? new Date() : new Date(`1 ${m} UTC`));
+  const [a, b] = [parse(from), parse(to)];
+  return (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth() + 1;
+};
+const tenure = (n: number) =>
+  [Math.floor(n / 12) && `${Math.floor(n / 12)} yr${n >= 24 ? "s" : ""}`, n % 12 && `${n % 12} mo${n % 12 > 1 ? "s" : ""}`]
+    .filter(Boolean)
+    .join(" ");
+const companySpan = (roles: typeof experiences) => {
+  const from = start(roles.at(-1)!.data.duration);
+  const to = end(roles[0].data.duration);
+  return `${from} - ${to} · ${tenure(months(from, to))}`;
+};
 const projects = await getProjects();
 const jsonLd = graph(
   { "@type": "ProfilePage", url: `${site.url}/about`, mainEntity: { "@id": personId } },
@@ -66,18 +90,39 @@ const issuedLabel = (ym: string) =>
     <SectionHeader title="Experience" />
     <ol class="flex flex-col border-l-2 border-line pl-6">
       {
-        experiences.map((e) => (
+        companies.map((c) => (
           <li class="relative pb-8 last:pb-0">
             <span class="absolute top-2 -left-[31px] size-3 rounded-full bg-accent" aria-hidden="true" />
             <div class="flex items-start gap-4">
-              <OrgLogo src={e.data.icon} name={e.data.company} />
-              <div class="min-w-0">
-                <h3 class="font-display text-xl font-bold">{e.data.title}</h3>
-                <p class="text-sm text-muted">
-                  {e.data.company} · {e.data.duration}
-                </p>
-                {e.data.description && <p class="mt-2 leading-relaxed">{e.data.description}</p>}
-              </div>
+              <OrgLogo src={c.icon} name={c.company} />
+              {c.roles.length === 1 ? (
+                <div class="min-w-0">
+                  <h3 class="font-display text-xl font-bold">{c.roles[0].data.title}</h3>
+                  <p class="text-sm text-muted">
+                    {c.company} · {c.roles[0].data.duration}
+                  </p>
+                  {c.roles[0].data.description && <p class="mt-2 leading-relaxed">{c.roles[0].data.description}</p>}
+                </div>
+              ) : (
+                <div class="min-w-0">
+                  <h3 class="font-display text-xl font-bold">{c.company}</h3>
+                  <p class="text-sm text-muted">{companySpan(c.roles)}</p>
+                  <ol class="mt-4 flex flex-col">
+                    {c.roles.map((e) => (
+                      <li class="relative pb-6 pl-6 last:pb-0">
+                        <span class="absolute top-2 left-0 size-2 rounded-full bg-muted" aria-hidden="true" />
+                        <span
+                          class="absolute top-5 bottom-0 left-[3px] w-0.5 bg-line [li:last-child>&]:hidden"
+                          aria-hidden="true"
+                        />
+                        <h4 class="font-display text-lg font-bold">{e.data.title}</h4>
+                        <p class="text-sm text-muted">{e.data.duration}</p>
+                        {e.data.description && <p class="mt-2 leading-relaxed">{e.data.description}</p>}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
             </div>
           </li>
         ))
