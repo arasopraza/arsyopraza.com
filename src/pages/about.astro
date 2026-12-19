@@ -10,6 +10,7 @@ import ContactBand from "@/components/ContactBand.astro";
 import OrgLogo from "@/components/OrgLogo.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import { getProjects } from "@/lib/content";
+import { tenure } from "@/lib/tenure";
 
 const experiences = (await getCollection("experiences")).sort((a, b) => a.data.order - b.data.order);
 // Consecutive roles at the same company are grouped, LinkedIn-style, so promotions
@@ -22,20 +23,10 @@ const companies = experiences.reduce<{ company: string; icon?: string; roles: ty
 }, []);
 // "Aug 2023 - Present" + "Nov 2025 - Apr 2026" → span from the oldest start to the newest end.
 const [start, end] = [(d: string) => d.split(" - ")[0], (d: string) => d.split(" - ")[1] ?? d];
-const months = (from: string, to: string) => {
-  const parse = (m: string) => (m === "Present" ? new Date() : new Date(`1 ${m} UTC`));
-  const [a, b] = [parse(from), parse(to)];
-  return (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth() + 1;
-};
-const tenure = (n: number) =>
-  [Math.floor(n / 12) && `${Math.floor(n / 12)} yr${n >= 24 ? "s" : ""}`, n % 12 && `${n % 12} mo${n % 12 > 1 ? "s" : ""}`]
-    .filter(Boolean)
-    .join(" ");
-const companySpan = (roles: typeof experiences) => {
-  const from = start(roles.at(-1)!.data.duration);
-  const to = end(roles[0].data.duration);
-  return `${from} - ${to} · ${tenure(months(from, to))}`;
-};
+const companySpan = (roles: typeof experiences) => ({
+  from: start(roles.at(-1)!.data.duration),
+  to: end(roles[0].data.duration),
+});
 const projects = await getProjects();
 const jsonLd = graph(
   { "@type": "ProfilePage", url: `${site.url}/about`, mainEntity: { "@id": personId } },
@@ -106,7 +97,15 @@ const issuedLabel = (ym: string) =>
               ) : (
                 <div class="min-w-0">
                   <h3 class="font-display text-xl font-bold">{c.company}</h3>
-                  <p class="text-sm text-muted">{companySpan(c.roles)}</p>
+                  {(() => {
+                    const { from, to } = companySpan(c.roles);
+                    return (
+                      <p class="text-sm text-muted">
+                        {from} - {to} ·{" "}
+                        <span data-tenure-from={to === "Present" ? from : undefined}>{tenure(from, to)}</span>
+                      </p>
+                    );
+                  })()}
                   <ol class="mt-4 flex flex-col">
                     {c.roles.map((e) => (
                       <li class="relative pb-6 pl-6 last:pb-0">
@@ -170,3 +169,11 @@ const issuedLabel = (ym: string) =>
 
   <ContactBand variant="hire" />
 </Base>
+
+<script>
+  // Refresh "… - Present" tenures in the visitor's browser so they don't freeze at build time.
+  import { tenure } from "@/lib/tenure";
+  document.querySelectorAll<HTMLElement>("[data-tenure-from]").forEach((el) => {
+    el.textContent = tenure(el.dataset.tenureFrom!, "Present");
+  });
+</script>
