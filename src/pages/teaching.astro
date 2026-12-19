@@ -3,7 +3,7 @@ import Base from "@/layouts/Base.astro";
 import ClassCard from "@/components/ClassCard.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import ProgramRow from "@/components/ProgramRow.astro";
-import { formatStat, fullDate, getMentoring, getTeaching } from "@/lib/content";
+import { formatStat, fullDate, getMentoring, getTeaching, monthYear } from "@/lib/content";
 import { site } from "@/config/site";
 import { collectionPageSchema, graph, personRef } from "@/lib/schema";
 
@@ -36,6 +36,10 @@ const jsonLd = graph(
       [c.data.role.startsWith("Author") ? "author" : "contributor"]: personRef,
     })),
   ),
+);
+// Footnote date: the most recent learner count, so it never goes stale.
+const learnersAsOf = monthYear(
+  new Date(Math.max(...classes.map((c) => c.data.learners_as_of?.getTime() ?? 0))),
 );
 ---
 
@@ -80,7 +84,8 @@ const jsonLd = graph(
           ))}
         </div>
         <p class="mt-4 text-[13px] text-muted">
-          Learner counts and ratings come from each class page on Dicoding, as of the date shown.
+          Learner counts are lifetime enrollments shown on each Dicoding class page as of {learnersAsOf}, and
+          include learners from before I joined a class.
         </p>
       </section>
     )
