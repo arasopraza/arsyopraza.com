@@ -69,6 +69,8 @@ const community = defineCollection({
     date: z.coerce.date(),
     type: z.enum(["meetup", "community-day", "other"]),
     role: z.enum(["lead-organizer", "organizer", "co-organizer", "MC"]),
+    // Also gave a talk at the event (shown as an extra "Speaker" badge).
+    spoke: z.boolean().default(false),
     city: z.string().max(60),
     attendees: z.number().int().positive().optional(),
     speakers: z.number().int().positive().optional(),

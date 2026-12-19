@@ -33,6 +33,11 @@ const meta = [communityTypeLabel[d.type], d.city, d.attendees ? `${d.attendees} 
     {roleLabel[d.role]}
   </span>
   {
+    d.spoke && (
+      <span class="rounded-full border border-line px-2.5 py-1 text-xs font-semibold text-muted">Speaker</span>
+    )
+  }
+  {
     d.link && (
       <a
         href={d.link}
