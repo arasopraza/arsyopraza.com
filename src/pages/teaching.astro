@@ -13,10 +13,18 @@ const mentorPrograms = mentoring.filter((m) => m.data.role === "mentor");
 const trainerPrograms = mentoring.filter((m) => m.data.role === "trainer");
 const lectures = mentoring.filter((m) => m.data.role === "lecturer");
 const learners = classes.reduce((s, c) => s + (c.data.learners ?? 0), 0);
+const authored = classes.filter((c) => c.data.role.startsWith("Author")).length;
+const contributed = classes.length - authored;
+const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const allClasses = classes.length === 2 ? "both" : `all ${words[classes.length] ?? classes.length}`;
+// Participant counts exist for only some trainings and none of the programs, so a
+// "people trained" total would undercount; show the number of trainings and programs instead.
+const programs = trainings.length + mentoring.length;
 const stats = [
-  { value: formatStat(classes.length), label: "Classes", show: classes.length > 0 },
-  { value: formatStat(learners, true), label: "Learners enrolled", show: learners > 0 },
-  { value: formatStat(trainings.length), label: trainings.length === 1 ? "Training delivered" : "Trainings delivered", show: trainings.length > 0 },
+  { value: formatStat(authored), label: authored === 1 ? "Class authored" : "Classes authored", show: authored > 0 },
+  { value: formatStat(contributed), label: "Classes contributed to", show: contributed > 0 },
+  { value: formatStat(learners, true), label: `Learners enrolled across ${allClasses}`, show: learners > 0 },
+  { value: formatStat(programs), label: "Trainings & programs", show: programs > 0 },
 ].filter((s) => s.show);
 
 const pageDescription =
