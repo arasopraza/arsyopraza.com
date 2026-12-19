@@ -98,6 +98,7 @@ export type WritingItem = {
   external: boolean;
   // Site name for external posts, e.g. "Medium".
   source?: string;
+  featured: boolean;
 };
 
 const sources: Record<string, string> = {
@@ -125,6 +126,7 @@ export async function getWriting(): Promise<WritingItem[]> {
     href: `/blog/${p.id}`,
     description: p.data.description,
     external: false,
+    featured: p.data.featured,
   }));
   const titles = new Set(local.map((p) => p.title.toLowerCase()));
   const external: WritingItem[] = medium
@@ -137,6 +139,7 @@ export async function getWriting(): Promise<WritingItem[]> {
       description: m.data.description,
       external: true,
       source: sourceLabel(m.data.url),
+      featured: m.data.featured,
     }));
   return [...local, ...external].sort((a, b) => b.date.getTime() - a.date.getTime());
 }

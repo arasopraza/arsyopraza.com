@@ -77,7 +77,10 @@ const recentTraining = [
 ]
   .sort((a, b) => b.key.localeCompare(a.key))
   .slice(0, 3);
-const writing = (await getWriting()).slice(0, 4);
+// Homepage Blog: posts marked `featured`, newest first, topped up with the latest
+// posts if fewer than four are featured.
+const allWriting = await getWriting();
+const writing = [...allWriting.filter((w) => w.featured), ...allWriting.filter((w) => !w.featured)].slice(0, 4);
 const projects = (await getProjects()).filter((p) => p.data.featured);
 const jsonLd = graph(websiteSchema(), await personSchema());
 const experiences = (await getCollection("experiences"))

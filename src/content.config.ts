@@ -13,6 +13,8 @@ const posts = defineCollection({
     image_alt: z.string().max(160).optional(),
     lang: z.enum(["en", "id"]),
     draft: z.boolean().default(false),
+    // Shown in the homepage Blog section (picked posts, not just the latest).
+    featured: z.boolean().default(false),
   }),
 });
 
@@ -27,6 +29,8 @@ const medium = defineCollection({
     date: z.coerce.date(),
     url: z.url(),
     lang: z.enum(["en", "id"]),
+    // Shown in the homepage Blog section (picked posts, not just the latest).
+    featured: z.boolean().default(false),
   }),
 });
 

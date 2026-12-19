@@ -4,4 +4,5 @@ description: "Deploying a Node.js REST API as a container image to Google Cloud 
 date: 2024-06-23
 url: "https://levelup.gitconnected.com/beginner-guides-deploy-backend-applications-to-cloud-run-cfe264ebdd1e"
 lang: en
+featured: true
 ---
