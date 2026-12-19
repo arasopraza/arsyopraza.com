@@ -8,6 +8,7 @@ import {
   getTalks,
   getTeaching,
   getWriting,
+  isUpcoming,
   monthYear,
   talkHeading,
 } from "@/lib/content";
@@ -34,7 +35,7 @@ export const GET: APIRoute = async () => {
     "",
     "## Pages",
     "",
-    `- [Talks and speaker kit](${abs("/talks")}): ${talks.length} conference and meetup talks, speaker bio and topics`,
+    `- [Talks and speaker kit](${abs("/talks")}): ${talks.filter((t) => !isUpcoming(t.data.date)).length} conference and meetup talks given, speaker bio and topics`,
     `- [Community](${abs("/community")}): AWS User Group Bandung meetups and events organized`,
     `- [Teaching](${abs("/teaching")}): Dicoding classes (${formatStat(learners, true)} enrolled learners), trainings, mentoring and guest lectures`,
     `- [About](${abs("/about")}): experience, projects and certifications`,

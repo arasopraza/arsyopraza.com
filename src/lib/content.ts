@@ -49,7 +49,8 @@ export async function getStats() {
   const meetups = community.filter((c) => c.data.type === "meetup").length;
   // Stats with a zero value are hidden until their data exists.
   return [
-    { value: talks.length, label: "Talks given" },
+    // Upcoming talks are listed on /talks but not counted until they happen.
+    { value: talks.filter((t) => !isUpcoming(t.data.date)).length, label: "Talks given" },
     { value: meetups, label: "Meetups organized" },
     { value: learners, label: "Learners in my Dicoding classes", rounded: true },
     { value: certs.length, label: "Certifications" },

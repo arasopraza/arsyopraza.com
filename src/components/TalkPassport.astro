@@ -1,9 +1,9 @@
 ---
-import { getTalks, monthYear } from "@/lib/content";
+import { getTalks, isUpcoming, monthYear } from "@/lib/content";
 
 // One postage stamp per talk, oldest first, so the passport fills up over time.
-// Talks without a location are left out.
-const talks = (await getTalks()).filter((t) => t.data.location).reverse();
+// Only talks already given get a stamp; talks without a location are left out.
+const talks = (await getTalks()).filter((t) => t.data.location && !isUpcoming(t.data.date)).reverse();
 const cities = new Set(talks.map((t) => t.data.location!.city));
 const countries = new Set(talks.map((t) => t.data.location!.country));
 
