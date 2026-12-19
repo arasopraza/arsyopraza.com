@@ -21,6 +21,7 @@ export const site = {
     twitter: "https://twitter.com/arsyopraza",
     tiktok: "https://www.tiktok.com/@arasopraza",
   },
+  awsugBandung: "https://www.meetup.com/aws-user-group-bandung/",
 };
 
 // Role cards at the top of /community. Fill in `since` and `detail`

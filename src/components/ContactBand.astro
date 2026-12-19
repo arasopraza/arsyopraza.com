@@ -1,8 +1,9 @@
 ---
 import { site } from "@/config/site";
 
-// Three wordings for the contact band; each page picks one.
-const variants = {
+// Wordings for the contact band; each page picks one. `join` swaps the
+// LinkedIn button for a link to join the user group on Meetup.
+const variants: Record<string, { title: string; body: string; join?: boolean }> = {
   together: {
     title: "Planning an event or hiring?",
     body: "I speak at conferences and meetups and run workshops. For speaking, training or engineering roles, email is the fastest way to reach me.",
@@ -15,10 +16,15 @@ const variants = {
     title: "Working on something similar?",
     body: "Community events, training or technical writing: email me with what you have in mind.",
   },
+  community: {
+    title: "Join us at the next meetup",
+    body: "RSVP on Meetup to get notified of the next event. Want to speak, sponsor an event or host us at your venue? Email me.",
+    join: true,
+  },
 };
 
 interface Props {
-  variant?: keyof typeof variants;
+  variant?: "together" | "talk" | "collab" | "community";
 }
 const { variant = "together" } = Astro.props;
 const copy = variants[variant];
@@ -35,12 +41,27 @@ const copy = variants[variant];
       <p class="mt-3 text-[17px]">{copy.body}</p>
     </div>
     <div class="flex flex-wrap gap-3">
-      <a href={`mailto:${site.email}`} class="btn bg-on-accent text-white hover:opacity-90">
-        {site.email}
-      </a>
-      <a href={site.social.linkedin} class="btn border-[1.5px] border-on-accent hover:bg-on-accent/10">
-        LinkedIn
-      </a>
+      {
+        copy.join ? (
+          <>
+            <a href={site.awsugBandung} class="btn bg-on-accent text-white hover:opacity-90">
+              Join on Meetup ↗
+            </a>
+            <a href={`mailto:${site.email}`} class="btn border-[1.5px] border-on-accent hover:bg-on-accent/10">
+              {site.email}
+            </a>
+          </>
+        ) : (
+          <>
+            <a href={`mailto:${site.email}`} class="btn bg-on-accent text-white hover:opacity-90">
+              {site.email}
+            </a>
+            <a href={site.social.linkedin} class="btn border-[1.5px] border-on-accent hover:bg-on-accent/10">
+              LinkedIn
+            </a>
+          </>
+        )
+      }
     </div>
   </div>
 </section>
