@@ -16,6 +16,10 @@ const variants: Record<string, { title: string; body: string; join?: boolean }> 
     title: "Working on something similar?",
     body: "Community events, training or technical writing: email me with what you have in mind.",
   },
+  training: {
+    title: "Need a trainer for your program?",
+    body: "I run workshops, bootcamp sessions and mentoring for universities, companies and government programs, in Bahasa Indonesia or English. Send me your audience, group size, format and dates.",
+  },
   community: {
     title: "Join us at the next meetup",
     body: "RSVP on Meetup to get notified of the next event. Want to speak, sponsor an event or host us at your venue? Email me.",
@@ -24,7 +28,7 @@ const variants: Record<string, { title: string; body: string; join?: boolean }> 
 };
 
 interface Props {
-  variant?: "together" | "talk" | "collab" | "community";
+  variant?: "together" | "talk" | "collab" | "training" | "community";
 }
 const { variant = "together" } = Astro.props;
 const copy = variants[variant];
