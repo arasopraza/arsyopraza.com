@@ -6,8 +6,10 @@ interface Props {
   showDescription?: boolean;
   // Show only the month, when the list is already grouped by year.
   monthOnly?: boolean;
+  // No date column, for curated lists (homepage) where dates suggest "latest".
+  hideDate?: boolean;
 }
-const { item, showDescription = false, monthOnly = false } = Astro.props;
+const { item, showDescription = false, monthOnly = false, hideDate = false } = Astro.props;
 const when = monthOnly
   ? item.date.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })
   : monthYear(item.date);
@@ -17,9 +19,13 @@ const when = monthOnly
   href={item.href}
   class="group flex flex-wrap items-start gap-x-6 gap-y-2 border-b border-line py-5 no-underline"
 >
-  <span class:list={["pt-1 text-sm text-muted", monthOnly ? "flex-[0_0_48px]" : "flex-[0_0_110px]"]}>
-    {when}
-  </span>
+  {
+    !hideDate && (
+      <span class:list={["pt-1 text-sm text-muted", monthOnly ? "flex-[0_0_48px]" : "flex-[0_0_110px]"]}>
+        {when}
+      </span>
+    )
+  }
   <span class="min-w-0 flex-[1_1_400px]">
     <span class="block font-display text-xl font-medium group-hover:underline">{item.title}</span>
     {

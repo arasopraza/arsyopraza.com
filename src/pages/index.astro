@@ -300,9 +300,9 @@ const jsonLd = graph(websiteSchema(), await personSchema());
   }
 
   <section class="container-page pt-22">
-    <SectionHeader title="Blog" href="/blog" linkLabel="All posts" />
+    <SectionHeader title="Selected writing" href="/blog" linkLabel="All posts" />
     <div class="flex flex-col border-t border-line">
-      {writing.map((w) => <WritingRow item={w} />)}
+      {writing.map((w) => <WritingRow item={w} hideDate />)}
     </div>
   </section>
 
