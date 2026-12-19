@@ -43,6 +43,10 @@ const venues = spokenAt
   .filter((v) => v.n > 0);
 const community = (await getCommunity()).slice(0, 3);
 const { classes, trainings } = await getTeaching();
+// Homepage classes: the most-enrolled class Arsy authored first, then the biggest
+// classes he contributed to. `classes` is already sorted by learners.
+const isAuthor = (c: (typeof classes)[number]) => c.data.role.startsWith("Author");
+const featuredClasses = [...classes.filter(isAuthor).slice(0, 1), ...classes.filter((c) => !isAuthor(c))].slice(0, 3);
 // Latest 3 across trainings delivered in the Dicoding role and programs joined
 // as mentor/trainer (guest lectures stay on /teaching). Sort key is YYYY-MM;
 // year-only entries sort as the start of that year.
@@ -220,7 +224,7 @@ const experiences = (await getCollection("experiences"))
           Dicoding programs I joined as a mentor or trainer.
         </p>
         <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-6">
-          {classes.slice(0, 3).map((c) => (
+          {featuredClasses.map((c) => (
             <ClassCard item={c} />
           ))}
         </div>
