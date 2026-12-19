@@ -29,7 +29,8 @@ export const GET: APIRoute = async () => {
   const lines = [
     `# ${site.name}`,
     "",
-    `> ${site.description} ${site.status}. ${communityRoles.map((r) => r.title).join(" and ")}.`,
+    // site.description already names the current role (site.status).
+    `> ${site.description} ${communityRoles.map((r) => r.title).join(" and ")}.`,
     "",
     `Contact: ${site.email}. LinkedIn: ${site.social.linkedin}`,
     "",

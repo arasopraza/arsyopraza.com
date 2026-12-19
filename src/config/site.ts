@@ -5,7 +5,7 @@ export const site = {
   shortName: "arsy",
   url: "https://arsyopraza.dev",
   description:
-    "Arsy Opraza Akma: back-end and cloud engineer who teaches and speaks on back-end, cloud and AI, with Dicoding classes that have reached 816k+ developers.",
+    "Arsy Opraza Akma is a back-end and cloud engineer and Lead Curriculum Developer at Dicoding who writes developer classes, trains teams and speaks on cloud and AI.",
   // Written for employers (engineer first) and training/speaking clients (teaches).
   headline: "Back-end and cloud engineer who can teach it, too.",
   // One line under the headline: current role only.
