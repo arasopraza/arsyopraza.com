@@ -11,6 +11,7 @@ const upcoming = isUpcoming(d.date);
 const facts = [
   { value: d.attendees, label: "Attendees" },
   { value: d.speakers, label: "Speakers" },
+  { value: d.volunteers, label: "Volunteers" },
 ].filter((f) => f.value);
 ---
 
@@ -19,7 +20,7 @@ const facts = [
     d.photo && (
       <img
         src={d.photo}
-        alt={`${d.title}, ${d.city}`}
+        alt={`Group photo of attendees, speakers and the team at ${d.title}`}
         loading="lazy"
         class="aspect-[16/10] w-full object-cover sm:aspect-auto sm:w-[45%]"
       />
@@ -42,6 +43,13 @@ const facts = [
             </p>
           ))}
         </div>
+      )
+    }
+    {
+      d.partners && d.partners.length > 0 && (
+        <p class="text-sm text-muted">
+          <span class="font-semibold text-fg">Partners</span> · {d.partners.join(" · ")}
+        </p>
       )
     }
     {

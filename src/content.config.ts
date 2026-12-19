@@ -68,10 +68,13 @@ const community = defineCollection({
     title: z.string().max(120),
     date: z.coerce.date(),
     type: z.enum(["meetup", "community-day", "other"]),
-    role: z.enum(["organizer", "co-organizer", "MC"]),
+    role: z.enum(["lead-organizer", "organizer", "co-organizer", "MC"]),
     city: z.string().max(60),
     attendees: z.number().int().positive().optional(),
     speakers: z.number().int().positive().optional(),
+    volunteers: z.number().int().positive().optional(),
+    // Funders, sponsors and supporters named on the recap card.
+    partners: z.array(z.string().max(60)).optional(),
     link: z.url().optional(),
     // Flagship event: shown as a recap card at the top of /community.
     highlight: z.boolean().default(false),

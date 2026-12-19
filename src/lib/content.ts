@@ -77,6 +77,7 @@ export const talkHeading = (t: { data: { talk_title?: string; title: string } })
   t.data.talk_title ?? t.data.title;
 
 export const roleLabel: Record<string, string> = {
+  "lead-organizer": "Lead organizer",
   organizer: "Organizer",
   "co-organizer": "Co-organizer",
   MC: "MC",
