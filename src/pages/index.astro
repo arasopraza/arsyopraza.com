@@ -34,8 +34,12 @@ const talks = allTalks.slice(0, 3);
 // Picked at build time; the relative date ("3 days ago") updates in the browser.
 const nextTalk = allTalks.filter((t) => isUpcoming(t.data.date)).at(-1);
 const onStage = nextTalk ?? allTalks[0];
+// Venue counts use talks already given, matching the "talks given" stat and passport.
 const venues = spokenAt
-  .map((v) => ({ name: v.name, n: allTalks.filter((t) => v.match.test(t.data.event_name)).length }))
+  .map((v) => ({
+    name: v.name,
+    n: allTalks.filter((t) => !isUpcoming(t.data.date) && v.match.test(t.data.event_name)).length,
+  }))
   .filter((v) => v.n > 0);
 const community = (await getCommunity()).slice(0, 3);
 const { classes, trainings } = await getTeaching();
