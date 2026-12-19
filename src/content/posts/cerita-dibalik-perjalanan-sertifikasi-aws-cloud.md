@@ -1,5 +1,5 @@
 ---
-title: "Cerita dibalik perjalanan sertifikasi AWS Cloud"
+title: "Cerita di balik perjalanan sertifikasi AWS Cloud"
 description: "Pengalaman mengambil AWS Certified Cloud Practitioner: persiapan, materi belajar dari AWS Skill Builder, dan cerita di hari ujian."
 date: 2024-07-14T00:00:00Z
 categories: ["Tech"]

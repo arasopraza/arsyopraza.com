@@ -1,5 +1,5 @@
 ---
-title: "Cara mengelola diri untuk seorang longlife learner"
+title: "Cara mengelola diri untuk seorang lifelong learner"
 description: "Sebagai knowledge worker (pekerja yang menggunakan pengetahuan atau keahlian) belajar di sepanjang hayat dan up to date perlu dan wajib dilakukan."
 date: 2024-03-31T00:00:00Z
 pubDate: 2024-03-31T00:00:00Z
