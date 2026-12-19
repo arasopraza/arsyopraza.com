@@ -21,6 +21,8 @@ export const site = {
     twitter: "https://twitter.com/arsyopraza",
     tiktok: "https://www.tiktok.com/@arasopraza",
   },
+  // All certification badges in one place, so visitors can verify them with one link.
+  credly: "https://www.credly.com/users/arsy-opraza",
   awsugBandung: "https://www.meetup.com/aws-user-group-bandung/",
   // CV for recruiters, e.g. "/arsy-opraza-akma-cv.pdf" in public/. The About page shows
   // a "Download my CV" button only when this is set.

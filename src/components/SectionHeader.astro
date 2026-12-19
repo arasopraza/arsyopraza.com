@@ -3,8 +3,10 @@ interface Props {
   title: string;
   href?: string;
   linkLabel?: string;
+  // Links to another site get "↗" instead of "→".
+  external?: boolean;
 }
-const { title, href, linkLabel } = Astro.props;
+const { title, href, linkLabel, external = false } = Astro.props;
 ---
 
 <div class="mb-7 flex flex-wrap items-baseline justify-between gap-3">
@@ -12,7 +14,7 @@ const { title, href, linkLabel } = Astro.props;
   {
     href && (
       <a href={href} class="font-semibold text-accent-fg no-underline hover:underline">
-        {linkLabel} →
+        {linkLabel} {external ? "↗" : "→"}
       </a>
     )
   }

@@ -42,7 +42,7 @@ export async function personSchema() {
         recognizedBy: { "@type": "Organization", name: c.data.organization },
       }),
     })),
-    sameAs: Object.values(site.social).filter(Boolean),
+    sameAs: [...Object.values(site.social), site.credly].filter(Boolean),
   };
 }
 
