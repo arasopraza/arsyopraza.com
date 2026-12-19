@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import profile from "@/assets/profile.webp";
+import heroPhoto from "@/assets/talks/ddc-2026-closeup.jpg";
 import Base from "@/layouts/Base.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import StatsRow from "@/components/StatsRow.astro";
@@ -91,13 +91,13 @@ const experiences = (await getCollection("experiences"))
     <div class="relative overflow-hidden rounded-3xl bg-[#0e1116] text-[#f4f4f5] lg:h-[600px]">
       <div class="relative aspect-[4/3] sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[62%]">
         <Image
-          src={profile}
-          alt="Arsy speaking on stage at Badan Ekraf Developer Day 2025"
+          src={heroPhoto}
+          alt="Arsy speaking on stage at Dicoding Developer Conference 2026"
           widths={[640, 960, 1280, 1920]}
           sizes="(min-width: 1024px) 720px, 100vw"
           loading="eager"
           fetchpriority="high"
-          class="size-full object-cover object-[50%_35%]"
+          class="size-full object-cover object-[58%_30%]"
         />
         <div
           class="absolute inset-0 bg-linear-to-t from-[#0e1116] via-transparent via-40% lg:bg-linear-to-r lg:via-[#0e1116]/30 lg:via-25%"
