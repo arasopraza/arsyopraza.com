@@ -8,10 +8,8 @@ import TalkCard from "@/components/TalkCard.astro";
 import CommunityRow from "@/components/CommunityRow.astro";
 import ClassCard from "@/components/ClassCard.astro";
 import ContactBand from "@/components/ContactBand.astro";
-import OrgLogo from "@/components/OrgLogo.astro";
 import { communityRoles, site, spokenAt, trainedWith } from "@/config/site";
 import WritingRow from "@/components/WritingRow.astro";
-import { getCollection } from "astro:content";
 import { graph, personSchema, websiteSchema } from "@/lib/schema";
 import ProjectCard from "@/components/ProjectCard.astro";
 import {
@@ -85,9 +83,6 @@ const allWriting = await getWriting();
 const writing = [...allWriting.filter((w) => w.featured), ...allWriting.filter((w) => !w.featured)].slice(0, 4);
 const projects = (await getProjects()).filter((p) => p.data.featured);
 const jsonLd = graph(websiteSchema(), await personSchema());
-const experiences = (await getCollection("experiences"))
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 4);
 ---
 
 <Base jsonLd={jsonLd}>
@@ -290,21 +285,6 @@ const experiences = (await getCollection("experiences"))
     )
   }
 
-  <section class="container-page pt-22">
-    <SectionHeader title="Experience" href="/about#experience" linkLabel="Full experience" />
-    <ul class="flex flex-col border-t border-line">
-      {
-        experiences.map((e) => (
-          <li class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-4">
-            <OrgLogo src={e.data.icon} name={e.data.company} class="size-11" />
-            <span class="min-w-0 flex-[1_1_280px] font-display text-lg font-medium">{e.data.title}</span>
-            <span class="flex-[0_1_180px] text-[15px] text-muted">{e.data.company}</span>
-            <span class="flex-[0_0_190px] text-sm text-muted sm:text-right">{e.data.duration}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
 
   {
     projects.length > 0 && (
