@@ -183,34 +183,6 @@ const jsonLd = graph(websiteSchema(), await personSchema());
     }
   </section>
 
-  <section class="container-page pt-22">
-    <SectionHeader title="Community" href="/community" linkLabel="All community work" />
-    <div class="flex flex-wrap gap-6">
-      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
-        {
-          communityRoles.map((r) => (
-            <div class="rounded-2xl border border-line bg-surface p-6">
-              {r.since && (
-                <div class="text-[13px] font-semibold text-accent-fg">Since {r.since}</div>
-              )}
-              <div class="mt-1.5 font-display text-[22px] font-bold">{r.title}</div>
-              {r.detail && <p class="mt-1.5 text-[15px] leading-normal text-muted">{r.detail}</p>}
-            </div>
-          ))
-        }
-      </div>
-      {
-        community.length > 0 && (
-          <ul class="flex min-w-0 flex-[2_1_520px] flex-col self-start border-t border-line">
-            {community.map((c) => (
-              <CommunityRow item={c} />
-            ))}
-          </ul>
-        )
-      }
-    </div>
-  </section>
-
   {
     classes.length > 0 && (
       <section class="container-page pt-22">
@@ -284,6 +256,34 @@ const jsonLd = graph(websiteSchema(), await personSchema());
       </section>
     )
   }
+
+  <section class="container-page pt-22">
+    <SectionHeader title="Community" href="/community" linkLabel="All community work" />
+    <div class="flex flex-wrap gap-6">
+      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
+        {
+          communityRoles.map((r) => (
+            <div class="rounded-2xl border border-line bg-surface p-6">
+              {r.since && (
+                <div class="text-[13px] font-semibold text-accent-fg">Since {r.since}</div>
+              )}
+              <div class="mt-1.5 font-display text-[22px] font-bold">{r.title}</div>
+              {r.detail && <p class="mt-1.5 text-[15px] leading-normal text-muted">{r.detail}</p>}
+            </div>
+          ))
+        }
+      </div>
+      {
+        community.length > 0 && (
+          <ul class="flex min-w-0 flex-[2_1_520px] flex-col self-start border-t border-line">
+            {community.map((c) => (
+              <CommunityRow item={c} />
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
 
 
   {
