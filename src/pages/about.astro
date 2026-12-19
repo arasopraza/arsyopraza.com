@@ -1,5 +1,7 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import stagePhoto from "@/assets/talks/aws-summit-sg-2026-stage.jpg";
 import { site } from "@/config/site";
 import { graph, personId, personSchema } from "@/lib/schema";
 import Base from "@/layouts/Base.astro";
@@ -28,23 +30,36 @@ const issuedLabel = (ym: string) =>
 ---
 
 <Base title="About" description="Experience, projects and certifications of Arsy Opraza Akma." jsonLd={jsonLd}>
-  <section class="container-page pt-14">
-    <h1 class="font-display text-4xl font-bold tracking-tighter sm:text-[56px]">About</h1>
-    <p class="mt-5 max-w-[720px] text-lg leading-relaxed text-muted">
-      I'm a back-end and cloud engineer and Lead Curriculum Developer at Dicoding. I write and
-      maintain classes and give conference talks on back-end, cloud and AI, and I run AWS User
-      Group Bandung.
-    </p>
-    <p class="mt-5 flex flex-wrap gap-x-2.5 gap-y-1 text-[15px] font-semibold">
-      {
-        ["AWS Community Builder", "AWS UG Bandung Leader", "GCP Professional Cloud Architect"].map((h, i) => (
-          <>
-            {i > 0 && <span aria-hidden="true" class="text-muted">·</span>}
-            <span>{h}</span>
-          </>
-        ))
-      }
-    </p>
+  <section class="container-page grid items-center gap-10 pt-14 lg:grid-cols-[1fr_400px]">
+    <div>
+      <h1 class="font-display text-4xl font-bold tracking-tighter sm:text-[56px]">About</h1>
+      <p class="mt-5 max-w-[720px] text-lg leading-relaxed text-muted">
+        I'm a back-end and cloud engineer and Lead Curriculum Developer at Dicoding. I write and
+        maintain classes and give conference talks on back-end, cloud and AI, and I run AWS User
+        Group Bandung.
+      </p>
+      <p class="mt-5 flex flex-wrap gap-x-2.5 gap-y-1 text-[15px] font-semibold">
+        {
+          ["AWS Community Builder", "AWS UG Bandung Leader", "GCP Professional Cloud Architect"].map((h, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true" class="text-muted">·</span>}
+              <span>{h}</span>
+            </>
+          ))
+        }
+      </p>
+    </div>
+    <figure>
+      <Image
+        src={stagePhoto}
+        alt="Arsy Opraza Akma speaking on stage at AWS Summit Singapore 2026"
+        widths={[400, 800]}
+        sizes="(min-width: 1024px) 400px, 100vw"
+        loading="eager"
+        class="aspect-[4/3] w-full rounded-2xl object-cover object-top"
+      />
+      <figcaption class="mt-2 text-[13px] text-muted">Speaking at AWS Summit Singapore 2026</figcaption>
+    </figure>
   </section>
 
   <section id="experience" class="container-page scroll-mt-8 pt-18">
