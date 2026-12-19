@@ -20,6 +20,7 @@ export async function personSchema() {
     knowsAbout: [
       "Cloud computing",
       "Amazon Web Services",
+      "Google Cloud",
       "Back-end development",
       "Artificial intelligence",
       "Go",
