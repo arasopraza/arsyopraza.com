@@ -189,7 +189,24 @@ const certifications = defineCollection({
   }),
 });
 
+// Recommendations from people Arsy worked with, copied by hand from LinkedIn.
+// `quote` is an excerpt, word for word; the card links to the full recommendations.
+const recommendations = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/recommendations" }),
+  schema: z.object({
+    name: z.string().max(80),
+    // Their title as shown on the recommendation, e.g. "Senior Software Engineer at bitbybit Studio".
+    title: z.string().max(120),
+    // How they know Arsy, e.g. "Worked on the same team", "Managed Arsy directly".
+    relationship: z.string().max(60),
+    date: z.coerce.date(),
+    quote: z.string().max(500),
+    source: z.enum(["LinkedIn"]).default("LinkedIn"),
+  }),
+});
+
 export const collections = {
+  recommendations,
   posts,
   medium,
   talks,

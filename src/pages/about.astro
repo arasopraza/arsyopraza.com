@@ -9,6 +9,7 @@ import SectionHeader from "@/components/SectionHeader.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import OrgLogo from "@/components/OrgLogo.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
+import RecommendationCard from "@/components/RecommendationCard.astro";
 import { getProjects } from "@/lib/content";
 import { tenure } from "@/lib/tenure";
 
@@ -22,6 +23,9 @@ const from = current.at(-1)!.data.duration.split(" - ")[0];
 const to = current[0].data.duration.split(" - ")[1] ?? current[0].data.duration;
 const promotions = ["", "Promoted once", "Promoted twice"][current.length - 1] ?? `Promoted ${current.length - 1} times`;
 const dash = (d: string) => d.replace(" - ", " – ");
+const recommendations = (await getCollection("recommendations")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
 const projects = await getProjects();
 const jsonLd = graph(
   { "@type": "ProfilePage", url: `${site.url}/about`, mainEntity: { "@id": personId } },
@@ -124,6 +128,20 @@ const issuedLabel = (ym: string) =>
       )
     }
   </section>
+
+  {
+    recommendations.length > 0 && (
+      <section id="recommendations" class="container-page scroll-mt-8 pt-18">
+        <SectionHeader title="Recommendations" />
+        {/* auto-fill keeps a lone card at half width instead of stretching it. */}
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,420px),1fr))] gap-6">
+          {recommendations.map((r) => (
+            <RecommendationCard item={r} />
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <section id="projects" class="container-page scroll-mt-8 pt-18">
     <SectionHeader title="Projects" />
