@@ -35,6 +35,16 @@ const issuedLabel = (ym: string) =>
       maintain classes and give conference talks on back-end, cloud and AI, and I run AWS User
       Group Bandung.
     </p>
+    <p class="mt-5 flex flex-wrap gap-x-2.5 gap-y-1 text-[15px] font-semibold">
+      {
+        ["AWS Community Builder", "AWS UG Bandung Leader", "GCP Professional Cloud Architect"].map((h, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true" class="text-muted">·</span>}
+            <span>{h}</span>
+          </>
+        ))
+      }
+    </p>
   </section>
 
   <section id="experience" class="container-page scroll-mt-8 pt-18">
