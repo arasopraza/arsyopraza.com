@@ -23,3 +23,6 @@ package-lock.json
 
 # ignore .astro directory
 .astro
+
+# Wrangler local dev cache (wrangler dev)
+.wrangler/
