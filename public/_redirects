@@ -1,0 +1,3 @@
+# Cloudflare static-assets redirects (https://developers.cloudflare.com/workers/static-assets/redirects/)
+# /cv: always the latest CV, exported as PDF from the Google Doc. Edit the Doc; no deploy needed.
+/cv https://docs.google.com/document/d/1srViiIzX2OwY2FAedB6nkOflB_RQ4AvrrSg0JJT2w4Q/export?format=pdf 302

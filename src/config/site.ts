@@ -23,9 +23,9 @@ export const site = {
   // All certification badges in one place, so visitors can verify them with one link.
   credly: "https://www.credly.com/users/arsy-opraza",
   awsugBandung: "https://www.meetup.com/aws-user-group-bandung/",
-  // CV for recruiters, e.g. "/arsy-opraza-akma-cv.pdf" in public/. The About page shows
-  // a "Download my CV" button only when this is set.
-  cv: undefined as string | undefined,
+  // CV for recruiters. /cv redirects (public/_redirects) to a PDF export of the Google Doc,
+  // so it is always current. The CV buttons only show when this is set.
+  cv: "/cv" as string | undefined,
 };
 
 // Role cards at the top of /community. Fill in `since` and `detail`
