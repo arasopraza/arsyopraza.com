@@ -46,6 +46,10 @@ const jsonLd = graph(
       "@type": "Event",
       name: e.data.title,
       startDate: e.data.date.toISOString().slice(0, 10),
+      endDate: e.data.date.toISOString().slice(0, 10),
+      eventStatus: "https://schema.org/EventScheduled",
+      ...(e.data.recap && { description: e.data.recap }),
+      ...(e.data.photo && { image: new URL(e.data.photo, site.url).toString() }),
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       ...(e.data.link && { url: e.data.link }),
       location: {
