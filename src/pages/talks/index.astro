@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import profile from "@/assets/profile.webp";
 import Base from "@/layouts/Base.astro";
 import TalkCard from "@/components/TalkCard.astro";
@@ -7,7 +7,7 @@ import TalkPassport from "@/components/TalkPassport.astro";
 import ContactBand from "@/components/ContactBand.astro";
 import { site } from "@/config/site";
 import { getTalks, isUpcoming, talkHeading } from "@/lib/content";
-import { collectionPageSchema, graph, personRef } from "@/lib/schema";
+import { collectionPageSchema, graph, talkEventSchema } from "@/lib/schema";
 
 const talks = await getTalks();
 const pageDescription =
@@ -15,15 +15,20 @@ const pageDescription =
 const jsonLd = graph(
   collectionPageSchema(
     { url: `${site.url}/talks`, name: "Talks by Arsy Opraza Akma", description: pageDescription },
-    talks.map((t) => ({
-      "@type": "Event",
-      "@id": `${site.url}/talks/${t.id}#event`,
-      name: talkHeading(t),
-      url: `${site.url}/talks/${t.id}`,
-      startDate: t.data.date.toISOString().slice(0, 10),
-      performer: personRef,
-      superEvent: { "@type": "Event", name: t.data.title },
-    })),
+    // Same Event node as each talk page, so Google sees every required field here too.
+    await Promise.all(
+      talks.map(async (t) =>
+        talkEventSchema({
+          heading: talkHeading(t),
+          eventTitle: t.data.title,
+          date: t.data.date,
+          url: `${site.url}/talks/${t.id}`,
+          image: (await getImage({ src: (t.data.photo ?? t.data.image)!, width: 1200, format: "jpg" })).src,
+          description: t.data.description,
+          location: t.data.location,
+        }),
+      ),
+    ),
   ),
 );
 
