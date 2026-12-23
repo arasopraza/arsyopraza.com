@@ -118,6 +118,8 @@ export function talkEventSchema(talk: {
     name: talk.heading,
     description: talk.description,
     startDate: talk.date.toISOString().slice(0, 10),
+    // The session itself is a single day, even when the conference runs longer.
+    endDate: talk.date.toISOString().slice(0, 10),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     url: talk.url,
@@ -128,6 +130,9 @@ export function talkEventSchema(talk: {
       "@type": "Event",
       name: talk.eventTitle,
       startDate: talk.date.toISOString().slice(0, 10),
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      image: new URL(talk.image, site.url).toString(),
       ...(place && { location: place }),
     },
   };
