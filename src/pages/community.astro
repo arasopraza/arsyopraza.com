@@ -57,7 +57,7 @@ const jsonLd = graph(
         name: e.data.city,
         address: { "@type": "PostalAddress", addressLocality: e.data.city, addressCountry: "Indonesia" },
       },
-      organizer: [personRef, { "@type": "Organization", name: "AWS User Group Bandung" }],
+      organizer: [personRef, { "@type": "Organization", name: "AWS User Group Bandung", url: site.awsugBandung }],
       // Arsy also spoke at this event.
       ...(e.data.spoke && { performer: personRef }),
     })),
