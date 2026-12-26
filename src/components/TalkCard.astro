@@ -56,7 +56,12 @@ const alt = talk.data.photo
   <span class="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-accent-fg">
     {
       upcoming && (
-        <span class="rounded-full bg-accent px-2.5 py-0.5 text-xs text-on-accent">Upcoming · {dayMonth}</span>
+        <span
+          data-upcoming={talk.data.date.toISOString().slice(0, 10)}
+          class="rounded-full bg-accent px-2.5 py-0.5 text-xs text-on-accent"
+        >
+          Upcoming · {dayMonth}
+        </span>
       )
     }
     {talk.data.event_name} · {monthYear(talk.data.date)}
@@ -65,3 +70,11 @@ const alt = talk.data.photo
     {talkHeading(talk)}
   </span>
 </a>
+
+<script>
+  // The badge is decided at build time; drop it in the browser once the talk's day has
+  // passed for the visitor (same rounding as the homepage's "yesterday").
+  document.querySelectorAll<HTMLElement>("[data-upcoming]").forEach((el) => {
+    if (Math.round((Date.parse(el.dataset.upcoming!) - Date.now()) / 86_400_000) < 0) el.remove();
+  });
+</script>
