@@ -28,8 +28,8 @@ const facts = [
   }
   <div class="flex flex-1 flex-col gap-4 p-8">
     <div class="flex flex-wrap items-center gap-2 text-[13px] font-semibold">
-      <span class="text-accent-fg">{upcoming ? "Upcoming" : "Recap"}</span>
-      <span class="text-muted">· {fullDate(d.date)} · {d.city} · {roleLabel[d.role]}</span>
+      {upcoming && <span class="text-accent-fg">Upcoming ·</span>}
+      <span class="text-muted">{fullDate(d.date)} · {d.city} · {roleLabel[d.role]}</span>
     </div>
     <h3 class="font-display text-[28px] leading-tight font-bold">{d.title}</h3>
     {d.recap && <p class="leading-relaxed text-muted">{d.recap}</p>}

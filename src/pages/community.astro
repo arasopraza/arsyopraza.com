@@ -67,7 +67,6 @@ const jsonLd = graph(
 
 <Base title="Community" description={pageDescription} jsonLd={jsonLd}>
   <section class="container-page pt-14">
-    <p class="mb-3 text-sm font-semibold text-accent-fg">Community</p>
     <h1
       class="max-w-[820px] font-display text-4xl leading-[1.05] font-bold tracking-tighter sm:text-[56px]"
     >
@@ -83,8 +82,8 @@ const jsonLd = graph(
       {
         communityRoles.map((r) => (
           <div class="rounded-[20px] border border-line bg-surface p-8">
-            {r.since && <div class="text-[13px] font-semibold text-accent-fg">Since {r.since}</div>}
-            <div class="mt-2 font-display text-[28px] font-bold">{r.title}</div>
+            <div class="font-display text-[28px] font-bold">{r.title}</div>
+            {r.since && <div class="text-sm text-muted">Since {r.since}</div>}
             {r.detail && <p class="mt-2.5 leading-relaxed text-muted">{r.detail}</p>}
           </div>
         ))
@@ -139,7 +138,7 @@ const jsonLd = graph(
         <div id="events" class="flex flex-col gap-10">
           {lists.map((l) => (
             <div data-list>
-              <h3 class="mb-3 text-sm font-semibold tracking-wide text-muted uppercase">{l.title}</h3>
+              <h3 class="mb-3 font-display text-lg font-bold">{l.title}</h3>
               <ul class="flex flex-col border-t border-line">
                 {l.items.map((e) => (
                   <CommunityRow item={e} />
