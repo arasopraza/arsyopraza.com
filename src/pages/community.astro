@@ -136,7 +136,7 @@ const jsonLd = graph(
               <h3 class="mb-3 font-display text-lg font-bold">{l.title}</h3>
               <ul class="flex flex-col border-t border-line">
                 {l.items.map((e) => (
-                  <CommunityRow item={e} />
+                  <CommunityRow item={e} showAttendees={!highlights.includes(e)} />
                 ))}
               </ul>
             </div>
