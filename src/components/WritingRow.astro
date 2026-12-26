@@ -1,5 +1,6 @@
 ---
 import { monthYear, type WritingItem } from "@/lib/content";
+import PlatformIcon from "@/components/PlatformIcon.astro";
 
 interface Props {
   item: WritingItem;
@@ -26,6 +27,7 @@ const when = monthOnly
       </span>
     )
   }
+  <PlatformIcon source={item.external ? item.source : undefined} />
   <span class="min-w-0 flex-[1_1_400px]">
     <span class="block font-display text-xl font-medium group-hover:underline">{item.title}</span>
     {
