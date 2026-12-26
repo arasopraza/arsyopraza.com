@@ -139,7 +139,7 @@ const jsonLd = graph(websiteSchema(), await personSchema());
         {
           onStage && (
             <p class="mt-8 text-sm text-[#a1a5ad]">
-              {nextTalk ? "Next on stage" : "Last on stage"} at{" "}
+              <span data-stage-label>{nextTalk ? "Next on stage" : "Last on stage"}</span> at{" "}
               <a href={`/talks/${onStage.id}`} class="font-semibold text-[#f4f4f5] underline-offset-4 hover:underline">
                 {onStage.data.title}
               </a>
@@ -325,6 +325,12 @@ const jsonLd = graph(websiteSchema(), await personSchema());
             ? rtf.format(Math.round(days / 30), "month")
             : rtf.format(Math.round(days / 365), "year");
   });
+  // The next talk is picked at build time; once its day has passed, say so without a rebuild.
+  const stage = document.querySelector<HTMLTimeElement>("[data-stage-label] ~ time[data-relative]");
+  // Same rounding as the relative date above, so "yesterday" never sits next to "Next".
+  if (stage && Math.round((Date.parse(stage.dateTime) - Date.now()) / 86_400_000) < 0) {
+    document.querySelector("[data-stage-label]")!.textContent = "Last on stage";
+  }
 </script>
 
 <style>
