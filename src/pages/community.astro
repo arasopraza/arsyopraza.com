@@ -152,15 +152,25 @@ const jsonLd = graph(
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
   const cards = document.querySelectorAll<HTMLElement>("#events [data-type]");
+  const apply = (f: string) => {
+    buttons.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.filter === f)));
+    cards.forEach((c) => (c.hidden = f !== "all" && c.dataset.type !== f));
+    // Hide a list heading when the filter leaves its list empty.
+    document.querySelectorAll<HTMLElement>("[data-list]").forEach((l) => {
+      l.hidden = !l.querySelector("[data-type]:not([hidden])");
+    });
+  };
+  // Keep the filter in the URL (?type=meetup) so it survives a refresh and can be shared.
+  const initial = new URLSearchParams(location.search).get("type");
+  if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial);
   buttons.forEach((b) =>
     b.addEventListener("click", () => {
-      const f = b.dataset.filter;
-      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      cards.forEach((c) => (c.hidden = f !== "all" && c.dataset.type !== f));
-      // Hide a list heading when the filter leaves its list empty.
-      document.querySelectorAll<HTMLElement>("[data-list]").forEach((l) => {
-        l.hidden = !l.querySelector("[data-type]:not([hidden])");
-      });
+      const f = b.dataset.filter!;
+      apply(f);
+      const url = new URL(location.href);
+      if (f === "all") url.searchParams.delete("type");
+      else url.searchParams.set("type", f);
+      history.replaceState(null, "", url);
     }),
   );
 </script>

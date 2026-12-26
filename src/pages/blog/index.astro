@@ -79,17 +79,27 @@ const jsonLd = graph(
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-lang-filter]");
+  const apply = (lang: string) => {
+    buttons.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.langFilter === lang)));
+    document.querySelectorAll<HTMLElement>("#posts [data-lang]").forEach((row) => {
+      row.hidden = lang !== "all" && row.dataset.lang !== lang;
+    });
+    // Hide a year when the filter leaves it empty.
+    document.querySelectorAll<HTMLElement>("#posts [data-year]").forEach((y) => {
+      y.hidden = !y.querySelector("[data-lang]:not([hidden])");
+    });
+  };
+  // Keep the filter in the URL (?lang=id) so it survives a refresh and can be shared.
+  const initial = new URLSearchParams(location.search).get("lang");
+  if (initial && [...buttons].some((b) => b.dataset.langFilter === initial)) apply(initial);
   buttons.forEach((b) =>
     b.addEventListener("click", () => {
-      const lang = b.dataset.langFilter;
-      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      document.querySelectorAll<HTMLElement>("#posts [data-lang]").forEach((row) => {
-        row.hidden = lang !== "all" && row.dataset.lang !== lang;
-      });
-      // Hide a year when the filter leaves it empty.
-      document.querySelectorAll<HTMLElement>("#posts [data-year]").forEach((y) => {
-        y.hidden = !y.querySelector("[data-lang]:not([hidden])");
-      });
+      const lang = b.dataset.langFilter!;
+      apply(lang);
+      const url = new URL(location.href);
+      if (lang === "all") url.searchParams.delete("lang");
+      else url.searchParams.set("lang", lang);
+      history.replaceState(null, "", url);
     }),
   );
 </script>
