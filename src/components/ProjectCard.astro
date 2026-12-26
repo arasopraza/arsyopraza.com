@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { yearMonthLabel } from "@/lib/content";
+import { techIcons } from "@/lib/techIcons";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -24,7 +25,14 @@ const meta = [p.context, p.date && yearMonthLabel(p.date)].filter(Boolean).join(
     p.technologies && (
       <span class="mt-auto flex flex-wrap gap-2 pt-2">
         {p.technologies.map((t) => (
-          <span class="rounded-full bg-chip px-2.5 py-1 text-xs font-semibold">{t}</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-chip px-2.5 py-1 text-xs font-semibold">
+            {techIcons[t] && (
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5 flex-none" fill="currentColor">
+                <path d={techIcons[t]} />
+              </svg>
+            )}
+            {t}
+          </span>
         ))}
       </span>
     )
