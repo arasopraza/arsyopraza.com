@@ -19,14 +19,9 @@ const lists = [
   { title: "Past events", items: past },
 ].filter((l) => l.items.length > 0);
 const meetups = items.filter((i) => i.data.type === "meetup").length;
-// Only community days have attendee counts so far, so the stat is scoped to them.
-const attendees = items
-  .filter((i) => i.data.type === "community-day")
-  .reduce((s, i) => s + (i.data.attendees ?? 0), 0);
 const stats = [
   { value: meetups, label: "Meetups organized" },
   { value: items.length - meetups, label: "Community events" },
-  { value: attendees, label: "Community Day attendees" },
   // A count of 1 reads weaker than leaving the stat out.
 ].filter((s) => s.value > 1);
 const filters = [
@@ -73,7 +68,7 @@ const jsonLd = graph(
       Running AWS User Group Bandung.
     </h1>
     <p class="mt-5 max-w-[640px] text-lg leading-relaxed text-muted">
-      A meetup most months, plus the community days we build up to. Every event below links to its Meetup page.
+      A meetup most months, plus the community days we build up to.
     </p>
   </section>
 

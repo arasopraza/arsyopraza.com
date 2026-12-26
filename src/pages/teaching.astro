@@ -61,8 +61,7 @@ const learnersAsOf = monthYear(
       Classes, trainings and mentoring.
     </h1>
     <p class="mt-5 max-w-[720px] text-lg leading-relaxed text-muted">
-      Classes I wrote or maintain, and trainings I delivered, as part of my role at Dicoding. Each
-      class links to its official Dicoding page.
+      Classes I wrote or maintain, and trainings I delivered, as part of my role at Dicoding.
     </p>
   </section>
 
@@ -137,7 +136,6 @@ const learnersAsOf = monthYear(
                       d.client ?? "Private client",
                       d.format,
                       d.learners !== undefined && `${d.learners.toLocaleString("en-US")} participants`,
-                      `delivered as trainer at ${d.org}`,
                     ]
                       .filter(Boolean)
                       .join(" · ")}
