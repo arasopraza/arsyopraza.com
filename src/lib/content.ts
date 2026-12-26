@@ -12,7 +12,9 @@ export async function getPosts() {
 }
 
 // Build time is "now": a static site re-labels events on the next deploy.
-export const isUpcoming = (d: Date) => d.getTime() + 86_400_000 > Date.now();
+// Dates are UTC midnight; an event stays upcoming until the day ends in WIB (UTC+7),
+// i.e. 17:00 UTC on its date.
+export const isUpcoming = (d: Date) => d.getTime() + 17 * 3_600_000 > Date.now();
 
 export async function getCommunity() {
   return (await getCollection("community")).sort(byDateDesc);
